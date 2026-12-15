@@ -1,0 +1,257 @@
+/**
+ * Typed event data. Facts come from `event.source.ts`, which is generated from the kit's
+ * donnees_site_web.json. This file only adds structure: ids, session types, artist
+ * links, exhibitor categories and sponsoring content from the dossier.
+ * Components must read event facts from here, never hard-code them.
+ */
+import { eventSource as src } from "./event.source";
+
+// ---------------------------------------------------------------- helpers
+/** "16h00 – 21h00" → { from: "16:00", to: "21:00" } */
+function parseRange(s: string): { from: string; to: string } | null {
+  const m = s.match(/(\d{1,2})h(\d{2})\s*[–-]\s*(\d{1,2})h(\d{2})/);
+  if (!m) return null;
+  return { from: `${m[1]!.padStart(2, "0")}:${m[2]}`, to: `${m[3]!.padStart(2, "0")}:${m[4]}` };
+}
+
+// ---------------------------------------------------------------- event
+export const TZ_OFFSET = "+01:00"; // Africa/Algiers, no DST
+
+const programDays = src.full_program_jan_2027;
+const dayHours = programDays.map((d) => parseRange(d.hours)!);
+
+export const event = {
+  name: src.event.name,
+  editionNumber: 2,
+  dates: src.event.dates_iso, // ["2027-01-07", "2027-01-08", "2027-01-09"]
+  start: `${src.event.dates_iso[0]}T${dayHours[0]!.from}:00${TZ_OFFSET}`,
+  end: `${src.event.dates_iso[2]}T${dayHours[2]!.to}:00${TZ_OFFSET}`,
+  setupDate: src.event.setup_date,
+  teardownDate: src.event.teardown_date,
+  expectedVisitors: src.event.expected_visitors,
+  registrationFormUrl: src.event.registration_url, // the organiser's existing Google Form
+  communityFollowers: 27000,
+  masterclassCount: 4,
+  concertCount: 3,
+  entryPriceDA: 0,
+  firstEdition: { city: "Constantine", partner: "Institut Français d'Algérie" }, // no date in the kit
+  officialVenueRefs: src.event.official_venue_refs,
+  sourceText: {
+    taglineFr: src.event.tagline_fr,
+    taglineAr: src.event.tagline_ar,
+    datesFr: src.event.dates_fr,
+    datesAr: src.event.dates_ar,
+    venueFr: src.event.venue_fr,
+    venueAr: src.event.venue_ar,
+    admissionFr: src.event.admission_fr,
+    admissionAr: src.event.admission_ar,
+    summaryFr: src.project_presentation.summary_fr,
+    summaryAr: src.project_presentation.summary_ar,
+  },
+} as const;
+
+export const socialAudience = { tiktok: 12000, facebook: 10000, instagram: 5000 } as const; // dossier p.6
+
+// ---------------------------------------------------------------- venue
+export const venue = {
+  name: "Palais de la Culture Moufdi Zakaria",
+  nameAr: "قصر الثقافة مفدي زكريا",
+  district: "Kouba",
+  districtAr: "القبة",
+  city: "Alger",
+  country: "DZ",
+  mapsQuery: "Palais de la Culture Moufdi Zakaria, Kouba, Alger",
+  get directionsUrl() {
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(this.mapsQuery)}`;
+  },
+  get embedUrl() {
+    return `https://www.google.com/maps?q=${encodeURIComponent(this.mapsQuery)}&output=embed`;
+  },
+  logo: "/brand/palais-de-la-culture.webp",
+} as const;
+
+// ---------------------------------------------------------------- program
+export type SessionType = "exhibition" | "masterclass" | "showcase" | "ceremony";
+export type Slot = { kind: "range"; from: string; to: string } | { kind: "daypart"; part: "day" | "evening" };
+export type DayId = "d07" | "d08" | "d09";
+
+export interface Session {
+  id: string;
+  /** Translation key under `sessions` in messages; FR wording is verbatim from the kit. */
+  slot: Slot;
+  types: SessionType[];
+  artistIds: ArtistId[];
+  sourceTitleFr: string;
+}
+export interface Day {
+  id: DayId;
+  date: string; // ISO date
+  numeral: string; // "07"
+  opens: string;
+  closes: string;
+  sessions: Session[];
+}
+
+function toSlot(s: string): Slot {
+  const r = parseRange(s);
+  if (r) return { kind: "range", ...r };
+  return { kind: "daypart", part: /soir/i.test(s) ? "evening" : "day" };
+}
+
+/** Enrichment per session, in kit order. Titles and slots still come from the kit. */
+const sessionMeta: { id: string; types: SessionType[]; artistIds: ArtistId[] }[][] = [
+  [
+    { id: "s07_1", types: ["exhibition"], artistIds: [] },
+    { id: "s07_2", types: ["masterclass", "showcase"], artistIds: ["mehdi"] },
+  ],
+  [
+    { id: "s08_1", types: ["exhibition"], artistIds: [] },
+    { id: "s08_2", types: ["masterclass"], artistIds: ["nazim", "yani"] },
+    { id: "s08_3", types: ["showcase"], artistIds: ["bbblues"] },
+  ],
+  [
+    { id: "s09_1", types: ["exhibition"], artistIds: [] },
+    { id: "s09_2", types: ["masterclass"], artistIds: ["kamal"] },
+    { id: "s09_3", types: ["masterclass"], artistIds: ["lotfi"] },
+    { id: "s09_4", types: ["ceremony", "showcase"], artistIds: ["rainarai"] },
+  ],
+];
+
+const dayIds: DayId[] = ["d07", "d08", "d09"];
+
+export const days: Day[] = programDays.map((d, i) => ({
+  id: dayIds[i]!,
+  date: src.event.dates_iso[i]!,
+  numeral: src.event.dates_iso[i]!.slice(8, 10),
+  opens: dayHours[i]!.from,
+  closes: dayHours[i]!.to,
+  sessions: d.sessions.map((s, j) => {
+    const meta = sessionMeta[i]![j]!;
+    return { ...meta, slot: toSlot(s.slot), sourceTitleFr: s.title };
+  }),
+}));
+
+export const allSessions = days.flatMap((d) => d.sessions.map((s) => ({ ...s, dayId: d.id })));
+export const masterclassSessions = allSessions.filter((s) => s.types.includes("masterclass"));
+
+// ---------------------------------------------------------------- artists
+export type ArtistId = "mehdi" | "nazim" | "yani" | "bbblues" | "kamal" | "lotfi" | "rainarai";
+export type Discipline = "guitar" | "mandole" | "flamenco" | "blues" | "rai";
+export type Instrument = "acoustic" | "electric" | "mandole" | "mic";
+
+export interface Artist {
+  id: ArtistId;
+  /** Display name. Mehdi must always appear with "(Groupe Nessma)" or as "Nessma Flamenco". */
+  name: string;
+  project?: string;
+  alias?: string;
+  discipline: Discipline;
+  instrument: Instrument;
+  dayId: DayId;
+  sessionId: string;
+  group: "masterclass" | "showcase";
+  featured?: boolean;
+  /** Optional photo path in /public. When set, the card renders it with the emerald duotone. */
+  photo?: string;
+}
+
+export const artists: Artist[] = [
+  { id: "mehdi", name: "Mehdi", project: "Groupe Nessma", alias: "Nessma Flamenco", discipline: "flamenco", instrument: "acoustic", dayId: "d07", sessionId: "s07_2", group: "masterclass" },
+  { id: "nazim", name: "Nazim Mohammedi", project: "Babylone", discipline: "guitar", instrument: "acoustic", dayId: "d08", sessionId: "s08_2", group: "masterclass" },
+  { id: "yani", name: "Yani Ait Menguelat", project: "Freaklane", discipline: "guitar", instrument: "electric", dayId: "d08", sessionId: "s08_2", group: "masterclass" },
+  { id: "kamal", name: "Kamal Aziz", discipline: "mandole", instrument: "mandole", dayId: "d09", sessionId: "s09_2", group: "masterclass" },
+  { id: "lotfi", name: "Lotfi", project: "Raïna Raï", discipline: "guitar", instrument: "electric", dayId: "d09", sessionId: "s09_3", group: "masterclass" },
+  { id: "bbblues", name: "BB Blues & Guests", discipline: "blues", instrument: "electric", dayId: "d08", sessionId: "s08_3", group: "showcase" },
+  { id: "rainarai", name: "Raïna Raï", discipline: "rai", instrument: "mic", dayId: "d09", sessionId: "s09_4", group: "showcase", featured: true },
+];
+
+export const artistById = Object.fromEntries(artists.map((a) => [a.id, a])) as Record<ArtistId, Artist>;
+
+/** Full credit line, e.g. "Mehdi (Groupe Nessma) / Nessma Flamenco", "Nazim Mohammedi (Babylone)". */
+export function artistCredit(a: Artist): string {
+  const base = a.project ? `${a.name} (${a.project})` : a.name;
+  return a.alias ? `${base} / ${a.alias}` : base;
+}
+
+// ---------------------------------------------------------------- exhibitors
+export type ExhibitorCategory = "lutherie" | "pedals" | "audio" | "instruments" | "events" | "wellbeing";
+/** Surface behind the logo inside the white sticker: matches the logo file's own background. */
+export type LogoSurface = "black" | "white" | "cream" | "forest";
+
+export interface Exhibitor {
+  id: string;
+  name: string;
+  categories: ExhibitorCategory[];
+  logo: string;
+  logoSurface: LogoSurface;
+  /** Logo intrinsic size, for next/image. */
+  w: number;
+  h: number;
+  url?: string;
+}
+
+const logoBySourceFile: Record<string, Omit<Exhibitor, "name" | "categories" | "url">> = {
+  "01_Farid_Taleb_Lutherie.png": { id: "taleb-lutherie", logo: "/exhibitors/taleb-lutherie.webp", logoSurface: "black", w: 640, h: 606 },
+  "02_PLUG_dz.jpg": { id: "plug", logo: "/exhibitors/plug.webp", logoSurface: "black", w: 640, h: 650 },
+  "03_LOCAL_Studio.jpg": { id: "local-studio", logo: "/exhibitors/local-studio.webp", logoSurface: "black", w: 640, h: 210 },
+  "04_YAC_Events.png": { id: "yac-events", logo: "/exhibitors/yac-events.webp", logoSurface: "black", w: 640, h: 778 },
+  "05_Sidman_Effects.png": { id: "sidman-effects", logo: "/exhibitors/sidman-effects.webp", logoSurface: "white", w: 640, h: 290 },
+  "06_RG_Electronics.png": { id: "rg-electronics", logo: "/exhibitors/rg-electronics.webp", logoSurface: "forest", w: 640, h: 269 },
+  "07_EchoRoots.png": { id: "echoroots", logo: "/exhibitors/echoroots.webp", logoSurface: "cream", w: 492, h: 667 },
+  "08_CaraFen.png": { id: "carafen", logo: "/exhibitors/carafen.webp", logoSurface: "cream", w: 492, h: 667 },
+  // The kit JSON points at the light-background file; on our dark sticker field we use the
+  // official white version supplied in the same folder (no modification).
+  "09_Larbaa_Music_Fond_Clair.png": { id: "larbaa-music", logo: "/exhibitors/larbaa-music.webp", logoSurface: "forest", w: 640, h: 344 },
+};
+
+const categoriesById: Record<string, ExhibitorCategory[]> = {
+  "taleb-lutherie": ["lutherie"],
+  plug: ["audio"],
+  "local-studio": ["audio"],
+  "yac-events": ["events"],
+  "sidman-effects": ["pedals"],
+  "rg-electronics": ["pedals", "audio"],
+  echoroots: ["wellbeing"],
+  carafen: ["wellbeing"],
+  "larbaa-music": ["instruments"],
+};
+
+/** Display names: the presentation MD names the workshop "Taleb Lutherie" (Farid Taleb). */
+const displayName: Record<string, string> = { "taleb-lutherie": "Taleb Lutherie" };
+const urls: Record<string, string> = { plug: "https://www.plug.dz" };
+
+export const exhibitors: Exhibitor[] = src.confirmed_exhibitors_and_partners
+  .filter((e) => !e.logo.startsWith("01_Logos_Officiels"))
+  .map((e) => {
+    const file = e.logo.split("/").pop()!;
+    const base = logoBySourceFile[file];
+    if (!base) throw new Error(`Unknown exhibitor logo: ${file}`);
+    return {
+      ...base,
+      name: displayName[base.id] ?? e.name,
+      categories: categoriesById[base.id] ?? [],
+      url: urls[base.id],
+    };
+  });
+
+export const exhibitorCategories: ExhibitorCategory[] = ["lutherie", "pedals", "audio", "instruments", "events", "wellbeing"];
+
+// ---------------------------------------------------------------- sponsoring (dossier)
+export type PackId = "premium" | "official" | "associate";
+export const packs: { id: PackId; number: 1 | 2 | 3; highlighted?: boolean }[] = [
+  { id: "premium", number: 1, highlighted: true },
+  { id: "official", number: 2 },
+  { id: "associate", number: 3 },
+];
+export const matrixRows = ["status", "logo", "video", "stand", "stage", "web"] as const;
+export const channels = ["signage", "video", "web", "press"] as const;
+export const inKindRows = ["transport", "hotel", "catering", "drinks", "soundLight", "communication", "techPrizes"] as const;
+export const processSteps = ["talk", "choose", "sign", "activate"] as const;
+
+/** Sponsors by tier, shown only when features.showSponsors is on and this list is non-empty. */
+export const sponsors: { name: string; tier: PackId; logo: string; url?: string }[] = [];
+
+// ---------------------------------------------------------------- misc
+export const pillars = ["exhibition", "masterclasses", "concerts"] as const;
+export const objectivesCount = src.project_presentation.objectives.length; // 4
+export const audiencesCount = src.project_presentation.target_audiences.length; // 4

@@ -1,0 +1,44 @@
+{
+  "name": "guitarna-expo",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "assets": "node scripts/prepare-assets.mjs",
+    "check:copy": "node scripts/copy-check.mjs",
+    "check:messages": "node scripts/check-messages.mjs",
+    "qa:shots": "node scripts/qa-screenshots.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.17",
+    "lenis": "^1.3.30",
+    "motion": "^15.0.2",
+    "next": "^16.5.1",
+    "next-intl": "^4.17.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "playwright": "^1.66.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

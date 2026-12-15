@@ -1,0 +1,878 @@
+{
+  "meta": {
+    "siteName": "GuitarNA Expo",
+    "defaultTitle": "GuitarNA Expo 2027 · Rencontre nationale de la guitare · Alger, 07–09 janvier",
+    "defaultDescription": "Premier salon national dédié à la guitare, à la lutherie et aux technologies musicales en Algérie. 2ᵉ édition, du 07 au 09 janvier 2027 au Palais de la Culture Moufdi Zakaria, Alger. Entrée 100 % gratuite sur inscription.",
+    "titleTemplate": "%s · GuitarNA Expo 2027",
+    "pages": {
+      "program": {
+        "title": "Programme",
+        "description": "Trois jours d'exposition, de masterclasses et de concerts, du 07 au 09 janvier 2027 au Palais de la Culture Moufdi Zakaria, Alger."
+      },
+      "artists": {
+        "title": "Artistes & masterclasses",
+        "description": "Mehdi (Groupe Nessma), Nazim Mohammedi, Yani Ait Menguelat, BB Blues, Kamal Aziz, Lotfi Raïna Raï et Raïna Raï à GuitarNA Expo 2027."
+      },
+      "exhibitors": {
+        "title": "Exposants & partenaires",
+        "description": "Luthiers, fabricants de pédales, pros du son et du studio : les exposants de GuitarNA Expo 2027 à Alger."
+      },
+      "exhibit": {
+        "title": "Devenir exposant",
+        "description": "Présentez votre savoir-faire à 2 000 visiteurs pendant trois jours à GuitarNA Expo 2027, Palais de la Culture Moufdi Zakaria, Alger."
+      },
+      "partners": {
+        "title": "Partenaires & sponsors",
+        "description": "Placez votre marque au cœur de la scène guitare algérienne : packs sponsoring, partenariats en nature et visibilité à 360°."
+      },
+      "register": {
+        "title": "Inscription gratuite",
+        "description": "Entrée 100 % gratuite sur inscription. Obtenez votre pass visiteur pour GuitarNA Expo 2027, du 07 au 09 janvier, Alger."
+      },
+      "visit": {
+        "title": "Préparer sa visite",
+        "description": "Lieu, horaires et infos pratiques de GuitarNA Expo 2027 au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
+      },
+      "about": {
+        "title": "À propos",
+        "description": "Le concept, la vision et l'équipe de GuitarNA Expo, rencontre nationale de la guitare, de la lutherie et des technologies musicales."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Contactez l'organisation de GuitarNA Expo et la régie partenariats & sponsoring."
+      },
+      "privacy": {
+        "title": "Confidentialité",
+        "description": "Comment GuitarNA Expo traite les données d'inscription."
+      },
+      "legal": {
+        "title": "Mentions légales",
+        "description": "Organisateur et lieu de GuitarNA Expo 2027."
+      },
+      "notFound": {
+        "title": "Page introuvable",
+        "description": "Cette corde est désaccordée."
+      }
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "program": "Programme",
+    "artists": "Artistes",
+    "exhibitors": "Exposants",
+    "partners": "Partenaires",
+    "visit": "Visite",
+    "about": "À propos",
+    "contact": "Contact",
+    "register": "Inscription",
+    "exhibit": "Exposer",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skip": "Aller au contenu",
+    "mainNav": "Navigation principale",
+    "footerNav": "Pied de page",
+    "language": "Langue",
+    "languages": {
+      "en": "English",
+      "fr": "Français",
+      "ar": "العربية"
+    }
+  },
+  "common": {
+    "registerFree": "Inscription gratuite",
+    "becomeExhibitor": "Devenir exposant",
+    "partnerWithUs": "Devenir partenaire",
+    "seeProgram": "Voir le programme",
+    "allArtists": "Tous les artistes",
+    "learnMore": "En savoir plus",
+    "aboutUs": "À propos du salon",
+    "freeEntry": "Entrée gratuite",
+    "freeEntryBadge": "Entrée 100 % gratuite · Sur inscription",
+    "edition": "2ᵉ édition",
+    "dateRange": "07 — 09.01.2027",
+    "dateRangeLong": "07 – 09 janvier 2027",
+    "venueShort": "Palais de la Culture Moufdi Zakaria",
+    "venueCity": "Kouba, Alger",
+    "venueFull": "Palais de la Culture Moufdi Zakaria – Kouba, Alger",
+    "provisional": "Programme prévisionnel susceptible de légers ajustements horaires.",
+    "getDirections": "Itinéraire",
+    "call": "Appeler",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "website": "Site web",
+    "backHome": "Retour à l'accueil",
+    "opensNewTab": "(nouvel onglet)",
+    "officialVenue": "Lieu officiel",
+    "comingSoon": "Bientôt",
+    "photoSoon": "Photo à venir",
+    "hours": "{from}–{to}",
+    "tagTitle": "Entrée gratuite",
+    "tagSub": "Sur inscription",
+    "tagCurrency": "DA"
+  },
+  "calendar": {
+    "add": "Ajouter au calendrier",
+    "google": "Google Agenda",
+    "ics": "Apple / Outlook (.ics)",
+    "eventTitle": "GuitarNA Expo 2027, 2ᵉ édition",
+    "eventDetails": "Rencontre nationale de la guitare. Jeu. 07 : 16h00–21h00 · Ven. 08 : 10h00–21h00 · Sam. 09 : 10h00–21h30. Entrée 100 % gratuite sur inscription."
+  },
+  "days": {
+    "d07": {
+      "weekday": "Jeudi",
+      "short": "Jeu.",
+      "date": "07 janvier 2027",
+      "label": "Jour 1"
+    },
+    "d08": {
+      "weekday": "Vendredi",
+      "short": "Ven.",
+      "date": "08 janvier 2027",
+      "label": "Jour 2"
+    },
+    "d09": {
+      "weekday": "Samedi",
+      "short": "Sam.",
+      "date": "09 janvier 2027",
+      "label": "Jour 3"
+    },
+    "month": "Janvier",
+    "monthShort": "Janv."
+  },
+  "dayparts": {
+    "day": "Journée",
+    "evening": "Soirée"
+  },
+  "sessionTypes": {
+    "exhibition": "Exposition",
+    "masterclass": "Masterclass",
+    "showcase": "Showcase",
+    "ceremony": "Cérémonie"
+  },
+  "sessions": {
+    "s07_1": "Inauguration officielle et ouverture de l'exposition",
+    "s07_2": "Masterclass et showcase live de Mehdi (Groupe Nessma) / Nessma Flamenco",
+    "s08_1": "Exposition en continu (stands luthiers, pédales, audio, démonstrations)",
+    "s08_2": "Masterclass guitare avec Nazim Mohammedi (Babylone) et Yani Ait Menguelat (Freaklane)",
+    "s08_3": "Showcase live de BB Blues & Guests",
+    "s09_1": "Exposition en continu",
+    "s09_2": "Masterclass mandole chaâbi avec Kamal Aziz",
+    "s09_3": "Masterclass guitare avec Lotfi Raïna Raï",
+    "s09_4": "Cérémonie de remise des prix et grand concert de clôture de Raïna Raï"
+  },
+  "disciplines": {
+    "guitar": "Guitare",
+    "mandole": "Mandole chaâbi",
+    "flamenco": "Flamenco",
+    "blues": "Blues",
+    "rai": "Raï"
+  },
+  "hero": {
+    "kicker": "Alger · 2ᵉ édition",
+    "titleA": "La rencontre nationale de la",
+    "titleB": "guitare",
+    "titleC": "",
+    "subline": "Guitare, lutherie & technologies musicales : trois jours d'exposition, de masterclasses et de concerts.",
+    "photoAlt": "Cinq guitares et un mandole alignés sur une terrasse en zellige face à la baie d'Alger et au Maqam Echahid",
+    "countdown": {
+      "label": "Ouverture dans",
+      "days": "jours",
+      "hours": "h",
+      "minutes": "min",
+      "seconds": "s",
+      "live": "En direct : jour {day}",
+      "liveSub": "Les portes sont ouvertes au Palais de la Culture",
+      "over": "Merci, à la prochaine édition",
+      "overSub": "GuitarNA Expo 2027 est terminé. Merci d'avoir fait partie du son."
+    }
+  },
+  "marquee": [
+    "Entrée gratuite",
+    "07–09 janv. 2027",
+    "Palais de la Culture Moufdi Zakaria",
+    "Lutherie",
+    "Masterclasses",
+    "Concerts"
+  ],
+  "stats": {
+    "kicker": "En chiffres",
+    "title": "L'édition 2027 en chiffres",
+    "visitors": "visiteurs prévus",
+    "days": "jours",
+    "masterclasses": "masterclasses",
+    "exhibitors": "exposants",
+    "followers": "abonnés de la communauté",
+    "entry": "prix d'entrée"
+  },
+  "aboutBrief": {
+    "kicker": "Le salon",
+    "statementA": "Faire d'Alger le rendez-vous annuel de",
+    "statementB": "la guitare, de la lutherie",
+    "statementC": "et des métiers du son.",
+    "body": "Après le succès de sa première édition à Constantine, GuitarNA Expo s'installe à Alger, en ouverture de l'année culturelle 2027 (week-end précédant Yennayer). Pendant trois jours, luthiers, fabricants de pédales, pros de l'audio, écoles et musiciens rencontrent le public autour de leur instrument.",
+    "madeIn": "Une scène pour le savoir-faire « Made in Algeria » : artisans, fabricants locaux et jeunes talents.",
+    "link": "À propos du salon"
+  },
+  "pillars": {
+    "kicker": "Les 3 piliers du salon",
+    "titleA": "Trois façons",
+    "titleB": "de se brancher",
+    "exhibition": {
+      "name": "Exposition",
+      "code": "EXP-01",
+      "desc": "Luthiers et fabricants d'instruments, fabricants de pédales d'effets, magasins et distribution musicale, écoles, associations culturelles et fournisseurs d'équipements audio.",
+      "knobA": "Artisanat",
+      "knobB": "Matériel",
+      "cta": "Voir les exposants"
+    },
+    "masterclasses": {
+      "name": "Masterclasses",
+      "code": "MCL-02",
+      "desc": "Transmission directe et gratuite par des musiciens reconnus (guitare, mandole chaâbi) et rencontres entre artisans, musiciens et visiteurs.",
+      "knobA": "Technique",
+      "knobB": "Partage",
+      "cta": "Voir les masterclasses"
+    },
+    "concerts": {
+      "name": "Concerts & Remise des prix",
+      "code": "LIV-03",
+      "desc": "Showcases live quotidiens et grand concert de clôture avec cérémonie de remise des prix sur la grande scène.",
+      "knobA": "Live",
+      "knobB": "Scène",
+      "cta": "Voir le programme"
+    },
+    "toStage": "Vers la grande scène",
+    "input": "Entrée"
+  },
+  "programTeaser": {
+    "kicker": "Programme",
+    "titleA": "Trois jours,",
+    "titleB": "trois soirées",
+    "more": "Voir le programme"
+  },
+  "artistsPreview": {
+    "kicker": "Artistes & masterclasses",
+    "titleA": "Sur scène",
+    "titleB": "et de près"
+  },
+  "why": {
+    "kicker": "Pourquoi participer",
+    "titleA": "Trouvez",
+    "titleB": "votre place",
+    "visitors": {
+      "title": "Visiteurs",
+      "text": "Un week-end gratuit de guitares, d'artisans et de musique live, ouvert à tous.",
+      "benefits": [
+        "Entrée 100 % gratuite, sur inscription",
+        "Rencontrez luthiers et fabricants, essayez le matériel",
+        "Démonstrations live, masterclasses et concerts"
+      ],
+      "cta": "Inscription gratuite"
+    },
+    "exhibitors": {
+      "title": "Exposants",
+      "text": "Trois jours face à ceux qui jouent ce que vous fabriquez.",
+      "benefits": [
+        "Exposez devant 2 000 visiteurs prévus",
+        "Vendez en direct et prenez des commandes",
+        "Faites des démonstrations live dans le hall"
+      ],
+      "cta": "Devenir exposant"
+    },
+    "sponsors": {
+      "title": "Sponsors",
+      "text": "Placez votre marque là où se réunit la communauté guitare algérienne.",
+      "benefits": [
+        "Visibilité à 360° avant, pendant et après",
+        "Moments sur scène, vidéo 4K et Reels quotidiens",
+        "Une communauté de +27 000 abonnés"
+      ],
+      "cta": "Devenir partenaire"
+    }
+  },
+  "exhibitorsBlock": {
+    "kicker": "Exposants & partenaires",
+    "titleA": "Fait par",
+    "titleB": "des artisans",
+    "listLabel": "Exposants et partenaires confirmés",
+    "venueLabel": "Lieu officiel",
+    "become": "Devenir exposant",
+    "all": "Tous les exposants"
+  },
+  "roles": {
+    "taleb-lutherie": "Exposant – Lutherie (Farid Taleb, lutherie artisanale)",
+    "plug": "Exposant – Musique & câbles pro",
+    "local-studio": "Exposant – Studio & son",
+    "yac-events": "Partenaire technique événementiel",
+    "sidman-effects": "Exposant – Pédales d'effets",
+    "rg-electronics": "Exposant – Pédales & électronique audio",
+    "echoroots": "Exposant – Musicothérapie & soundhealing",
+    "carafen": "Exposant – Projet mobile & art-thérapie",
+    "larbaa-music": "Exposant – Instruments de musique"
+  },
+  "venue": {
+    "kicker": "Le lieu",
+    "titleA": "Palais de la Culture",
+    "titleB": "Moufdi Zakaria",
+    "address": "Kouba, Alger",
+    "hoursTitle": "Horaires d'ouverture",
+    "loadMap": "Afficher la carte",
+    "mapNote": "La carte est fournie par Google Maps et ne se charge qu'à votre demande.",
+    "mapTitle": "Carte du Palais de la Culture Moufdi Zakaria"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Bon à savoir",
+    "items": [
+      {
+        "q": "L'entrée est-elle gratuite ?",
+        "a": "Oui. L'entrée est 100 % gratuite les trois jours, sur inscription préalable : les places sont limitées."
+      },
+      {
+        "q": "Dois-je m'inscrire ?",
+        "a": "Oui. Inscrivez-vous gratuitement en ligne et recevez un pass visiteur avec QR code, à présenter à l'entrée."
+      },
+      {
+        "q": "Quand et où ?",
+        "a": "Jeudi 07 janvier 2027 de 16h00 à 21h00, vendredi 08 de 10h00 à 21h00 et samedi 09 de 10h00 à 21h30, au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
+      },
+      {
+        "q": "Puis-je exposer ?",
+        "a": "Oui. Luthiers et fabricants d'instruments, fabricants de pédales d'effets, magasins et distribution musicale, écoles, associations culturelles et fournisseurs d'équipements audio peuvent candidater via le formulaire exposant."
+      },
+      {
+        "q": "Comment devenir sponsor ?",
+        "a": "Trois packs sponsoring, une option exclusive « présenté par » et des partenariats en nature sont proposés. Contactez notre régie partenariats & sponsoring ou envoyez le formulaire sponsor."
+      },
+      {
+        "q": "Les masterclasses sont-elles gratuites ?",
+        "a": "Oui. Les masterclasses sont gratuites et ouvertes aux visiteurs inscrits, assurées par des musiciens reconnus (guitare, mandole chaâbi)."
+      },
+      {
+        "q": "Puis-je venir en famille ?",
+        "a": "Bien sûr. GuitarNA Expo est ouvert aux familles et au grand public, et l'entrée est gratuite."
+      }
+    ]
+  },
+  "finalCta": {
+    "titleA": "Faites partie",
+    "titleB": "du son",
+    "text": "07 – 09 janvier 2027 · Palais de la Culture Moufdi Zakaria, Alger · Entrée 100 % gratuite"
+  },
+  "footer": {
+    "tagline": "Rencontre nationale de la guitare, de la lutherie et des technologies musicales.",
+    "explore": "Explorer",
+    "takePart": "Participer",
+    "organisation": "Organisation",
+    "partnerships": "Partenariats & sponsoring",
+    "follow": "Suivre",
+    "venue": "Lieu officiel",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales",
+    "developedBy": "Développé par",
+    "rights": "© 2027 GuitarNA Expo. Tous droits réservés."
+  },
+  "whatsapp": {
+    "label": "Discuter sur WhatsApp",
+    "message": "Bonjour ! J'ai une question sur GuitarNA Expo 2027."
+  },
+  "programPage": {
+    "kicker": "07 · 08 · 09 janvier 2027",
+    "titleA": "Le",
+    "titleB": "programme",
+    "intro": "Exposition en continu, masterclasses en journée, musique live le soir. Voici le déroulé des trois jours.",
+    "dayTabs": "Jours du programme",
+    "legend": "Types de sessions",
+    "with": "Avec"
+  },
+  "artistsPage": {
+    "kicker": "Line-up 2027",
+    "titleA": "Artistes &",
+    "titleB": "masterclasses",
+    "intro": "Des musiciens reconnus transmettent leur savoir-faire en masterclasses gratuites, puis montent sur scène le soir.",
+    "masterclasses": "Masterclasses",
+    "showcases": "Showcases & concerts",
+    "featured": "Soirée de clôture",
+    "featuredText": "La cérémonie de remise des prix, puis Raïna Raï referment GuitarNA Expo 2027 sur la grande scène."
+  },
+  "exhibitorsPage": {
+    "kicker": "Exposants & partenaires",
+    "titleA": "Rencontrez",
+    "titleB": "les artisans",
+    "intro": "Lutherie, pédales d'effets, studio et son, instruments et bien-être : la scène artisanale algérienne réunie dans un même hall.",
+    "directory": "Annuaire",
+    "filterLabel": "Filtrer par activité",
+    "filters": {
+      "all": "Tous",
+      "lutherie": "Lutherie",
+      "pedals": "Pédales d'effets",
+      "audio": "Audio & studio",
+      "instruments": "Instruments",
+      "events": "Événementiel",
+      "wellbeing": "Bien-être & art-thérapie"
+    },
+    "count": "{count, plural, one {# exposant} other {# exposants}}",
+    "visit": "Voir le site",
+    "ctaTitle": "Votre stand a sa place ici.",
+    "ctaText": "Candidatures ouvertes aux luthiers, fabricants, magasins, écoles et pros de l'audio."
+  },
+  "exhibitPage": {
+    "kicker": "Exposer à GuitarNA Expo",
+    "titleA": "Présentez votre savoir-faire",
+    "titleB": "à 2 000 visiteurs",
+    "intro": "Trois jours face aux guitaristes, élèves, familles et professionnels. Faites essayer vos instruments, vendez en direct et rencontrez les artisans et musiciens qui façonnent le son algérien.",
+    "why": [
+      {
+        "title": "2 000 visiteurs",
+        "text": "Prévus sur trois jours, entrée gratuite."
+      },
+      {
+        "title": "Démonstrations live",
+        "text": "Faites jouer, écouter et essayer votre matériel."
+      },
+      {
+        "title": "Vente directe",
+        "text": "Vendez sur place et prenez des commandes."
+      },
+      {
+        "title": "Rencontres",
+        "text": "Artisans, musiciens, écoles et marques réunis."
+      }
+    ],
+    "whoTitle": "Qui peut exposer",
+    "who": [
+      "Luthiers & fabricants d'instruments",
+      "Fabricants de pédales d'effets",
+      "Magasins & distribution musicale",
+      "Écoles",
+      "Associations culturelles",
+      "Fournisseurs d'équipements audio"
+    ],
+    "practicalTitle": "Infos pratiques",
+    "setup": "Montage",
+    "setupDate": "Mercredi 06 janvier 2027",
+    "teardown": "Démontage",
+    "teardownDate": "Dimanche 10 janvier 2027",
+    "openDays": "Ouvert au public",
+    "formTitle": "Demander un stand",
+    "formIntro": "Présentez-nous votre marque. Nous revenons vers vous pour discuter de votre stand.",
+    "contactTitle": "Nous parler directement"
+  },
+  "partnersPage": {
+    "kicker": "Partenaires & sponsors",
+    "titleA": "Placez votre marque au cœur de",
+    "titleB": "la scène guitare algérienne",
+    "intro": "Un partenaire bénéficie d'une exposition à 360° avant, pendant et après l'événement : 2 000 visiteurs attendus sur site, couverture presse, radio et télévision, et l'écosystème digital GuitarNA.",
+    "channelsTitle": "Canaux de visibilité",
+    "channels": {
+      "signage": {
+        "title": "Signalétique & scène",
+        "items": [
+          "Bâche de scène et photocall officiel",
+          "Kakémonos dans le hall d'exposition",
+          "Affiches officielles et mur des partenaires",
+          "Badges et accréditations",
+          "Mentions régulières par l'animateur officiel",
+          "Remise des prix sur la grande scène"
+        ]
+      },
+      "video": {
+        "title": "Vidéo",
+        "items": [
+          "Production vidéo 4K et Reels quotidiens",
+          "Interviews et aftermovie HD",
+          "Génériques et signature « Présenté avec »",
+          "Lower thirds et écrans de fin 16:9 et 9:16"
+        ]
+      },
+      "web": {
+        "title": "Web & réseaux sociaux",
+        "items": [
+          "Présence sur le site officiel de GuitarNA",
+          "Publications sur la page GuitarNA Expo",
+          "Relais sur la page Nacereddine Abidi Guitar Coach (+27 000 abonnés)"
+        ]
+      },
+      "press": {
+        "title": "Presse, radio & TV",
+        "items": [
+          "Couverture presse, radio et télévision",
+          "Photos et vidéos des trois jours exploitables pour votre propre communication"
+        ]
+      }
+    },
+    "audience": "Audience digitale",
+    "audienceTotal": "Abonnés cumulés",
+    "packsTitle": "Trois packs",
+    "packsIntro": "Chaque pack finance un pôle structurant de l'événement. Tarifs communiqués sur demande.",
+    "recommended": "Visibilité maximale",
+    "packs": {
+      "premium": {
+        "label": "Pack 1 · Premium",
+        "name": "Sponsor principal & Grande scène",
+        "focus": "Pôle artistique et grande scène : concerts, masterclasses, cérémonie de clôture."
+      },
+      "official": {
+        "label": "Pack 2 · Officiel",
+        "name": "Sponsor officiel & Médias",
+        "focus": "Pôle communication, production vidéo 4K et influence."
+      },
+      "associate": {
+        "label": "Pack 3 · Associé",
+        "name": "Partenaire Logistique, Accueil & Prix",
+        "focus": "Pôle technique et logistique : sonorisation, backline, stands clés en main, hébergement, restauration, transport, remise des prix."
+      }
+    },
+    "matrixTitle": "Comparer les packs",
+    "matrixCaption": "Contreparties par pack sponsoring",
+    "benefit": "Contrepartie",
+    "matrix": {
+      "status": {
+        "label": "Statut",
+        "premium": "Sponsor principal, exclusivité sectorielle",
+        "official": "Sponsor officiel",
+        "associate": "Partenaire officiel"
+      },
+      "logo": {
+        "label": "Logo scène et salon",
+        "premium": "Grand format : bâche scène, photocall, 6 kakémonos",
+        "official": "Bâche de scène, affiches, mur des partenaires",
+        "associate": "Mur des partenaires, affiches, badges"
+      },
+      "video": {
+        "label": "Vidéo et Reels",
+        "premium": "Logo sur 100 % des vidéos, Reels et aftermovie HD",
+        "official": "Signature « Présenté avec » sur les contenus 4K, Reels et aftermovie",
+        "associate": "Génériques vidéo et Reels"
+      },
+      "stand": {
+        "label": "Stand",
+        "premium": "Stand VIP dédié, 3 jours, avec activation et sampling",
+        "official": "Stand d'activation dédié au cœur du hall, 3 jours",
+        "associate": "Stand d'exposition, 3 jours"
+      },
+      "stage": {
+        "label": "Prise de parole",
+        "premium": "Prise de parole officielle au concert de clôture",
+        "official": "Mentions régulières par l'animateur officiel",
+        "associate": "Remise officielle des prix sur la grande scène"
+      },
+      "web": {
+        "label": "Web, médias & réseaux",
+        "premium": "Site GuitarNA, pages GuitarNA Expo & Nacereddine Abidi (+27 000), campagnes dédiées, presse/radio/TV",
+        "official": "Site GuitarNA, relais GuitarNA Expo & Nacereddine Abidi (+27 000), visibilité presse/radio/TV",
+        "associate": "Site GuitarNA, mentions GuitarNA Expo & Nacereddine Abidi (+27 000)"
+      }
+    },
+    "exclusiveKicker": "Option sponsoring exclusif intégral",
+    "exclusiveTitle": "GuitarNA Expo présenté par [Votre Marque]",
+    "exclusiveText": "Un partenaire peut cumuler les trois packs et prendre le naming de l'événement.",
+    "inKindTitle": "Partenariats en nature",
+    "inKindIntro": "Un partenariat en nature est une porte d'entrée directe : l'entreprise apporte un produit, un lot ou un service, et bénéficie d'une visibilité proportionnée à sa valeur.",
+    "inKindHead": {
+      "partner": "Partenaire",
+      "contribution": "Apport possible",
+      "credit": "Contreparties proposées"
+    },
+    "inKind": {
+      "transport": {
+        "partner": "Transport",
+        "contribution": "Navettes des artistes, transport du matériel",
+        "credit": "Mention « Transporteur officiel », logo, remerciements en scène"
+      },
+      "hotel": {
+        "partner": "Hôtel",
+        "contribution": "Nuitées pour les artistes et invités hors wilaya",
+        "credit": "Mention « Hôtel partenaire », logo, contenu vidéo"
+      },
+      "catering": {
+        "partner": "Restauration",
+        "contribution": "Repas des artistes, des bénévoles et du staff",
+        "credit": "Mention « Traiteur officiel », logo, remerciements"
+      },
+      "drinks": {
+        "partner": "Boissons",
+        "contribution": "Boissons pour les coulisses, les bénévoles et les espaces d'accueil",
+        "credit": "Présence de la marque dans l'espace partenaires"
+      },
+      "soundLight": {
+        "partner": "Sonorisation et éclairage",
+        "contribution": "Matériel ou prestation technique pour la scène",
+        "credit": "Mention « Partenaire technique son et lumière », démonstration"
+      },
+      "communication": {
+        "partner": "Communication",
+        "contribution": "Impression, relais médias, captation",
+        "credit": "Logo sur les supports, mention dans le bilan"
+      },
+      "techPrizes": {
+        "partner": "Technologie & Lots",
+        "contribution": "Écrans, équipements, outils numériques, coffrets cadeaux",
+        "credit": "Espace de démonstration, remise des prix sur scène, visibilité vidéo"
+      }
+    },
+    "inKindHow": [
+      {
+        "title": "Valeur déclarée",
+        "text": "L'apport est valorisé d'un commun accord, au prix du marché."
+      },
+      {
+        "title": "Déduction unique",
+        "text": "Le poste couvert en nature est déduit du besoin de financement direct."
+      },
+      {
+        "title": "Convention écrite",
+        "text": "Les apports, les contreparties et les délais sont précisés par convention."
+      }
+    ],
+    "processTitle": "Comment ça marche",
+    "process": {
+      "talk": {
+        "title": "Échange",
+        "text": "Présentation de l'événement et de vos objectifs de visibilité."
+      },
+      "choose": {
+        "title": "Choix du pack",
+        "text": "Pack 1, 2 ou 3, option exclusive intégrale, ou apport en nature."
+      },
+      "sign": {
+        "title": "Convention",
+        "text": "Contreparties, emplacement du stand, modalités techniques, signature."
+      },
+      "activate": {
+        "title": "Mise en œuvre et bilan",
+        "text": "Visibilité pendant les trois jours, puis rapport photo et vidéo."
+      }
+    },
+    "formTitle": "Parlons partenariat",
+    "formIntro": "Présentez-nous votre marque et ce qui vous intéresse. Notre régie sponsoring revient vers vous.",
+    "contactTitle": "Régie partenariats & sponsoring",
+    "sponsorsTitle": "Nos sponsors",
+    "tiers": {
+      "premium": "Sponsor principal",
+      "official": "Sponsors officiels",
+      "associate": "Partenaires"
+    }
+  },
+  "registerPage": {
+    "kicker": "Entrée 100 % gratuite · Sur inscription",
+    "titleA": "Obtenez votre",
+    "titleB": "pass visiteur",
+    "intro": "L'entrée est gratuite les trois jours, mais les places sont limitées. Inscrivez-vous en une minute et présentez votre pass à l'entrée.",
+    "googleFormNote": "Déjà inscrit via notre précédent formulaire en ligne ? Votre inscription reste valable.",
+    "formTitle": "Vos informations"
+  },
+  "pass": {
+    "title": "Pass visiteur",
+    "admit": "Entrée gratuite · 1 personne",
+    "name": "Nom",
+    "days": "Jour(s)",
+    "id": "N° d'inscription",
+    "dates": "Dates",
+    "venue": "Lieu",
+    "showAtEntrance": "Présentez ce pass à l'entrée, sur votre téléphone ou imprimé.",
+    "download": "Télécharger le pass",
+    "downloading": "Préparation…",
+    "another": "Inscrire une autre personne",
+    "success": "C'est noté ! Votre inscription est confirmée.",
+    "qrAlt": "QR code de l'inscription {id}"
+  },
+  "visitPage": {
+    "kicker": "Préparer sa visite",
+    "titleA": "Rendez-vous",
+    "titleB": "au Palais",
+    "intro": "Tout ce qu'il faut savoir pour votre visite à GuitarNA Expo 2027.",
+    "address": "Adresse",
+    "addressValue": "Palais de la Culture Moufdi Zakaria – Kouba, Alger",
+    "hours": "Horaires d'ouverture",
+    "gettingThere": "Comment venir",
+    "gettingThereText": "Utilisez le lien d'itinéraire pour préparer votre trajet jusqu'au Palais de la Culture Moufdi Zakaria, à Kouba.",
+    "access": "Pour tous",
+    "accessText": "Familial, entrée 100 % gratuite. Inscription obligatoire : les places sont limitées.",
+    "faqTitle": "Questions fréquentes"
+  },
+  "aboutPage": {
+    "kicker": "À propos",
+    "titleA": "La maison de",
+    "titleB": "la guitare",
+    "conceptTitle": "Le concept",
+    "conceptText": "GuitarNA Expo est le premier salon national dédié à la guitare, à la lutherie et aux technologies musicales en Algérie. Après le succès de sa première édition à Constantine, la 2ᵉ édition s'installe à Alger, au Palais de la Culture Moufdi Zakaria, en ouverture de l'année culturelle 2027 (week-end précédant Yennayer). Pendant trois jours, l'événement réunit 2 000 visiteurs prévus autour de la musique, de l'artisanat, de l'entrepreneuriat culturel et de l'économie créative.",
+    "visionTitle": "Vision & objectifs",
+    "objectives": [
+      "Faire d'Alger le rendez-vous annuel de référence de la lutherie, de la guitare et des technologies musicales.",
+      "Valoriser les artisans, fabricants locaux (« Made in Algeria ») et jeunes talents.",
+      "Rapprocher luthiers, marques, musiciens, écoles et professionnels du marché.",
+      "Contribuer activement au développement de l'économie créative et culturelle en Algérie."
+    ],
+    "audiencesTitle": "Pour qui",
+    "audiences": [
+      "Familles et grand public (entrée 100 % gratuite)",
+      "Musiciens amateurs et professionnels, guitaristes et élèves",
+      "Luthiers, fabricants de pédales/accessoires et professionnels de l'audio",
+      "Jeunes talents, créateurs de contenu et amateurs de patrimoine (raï, chaâbi, flamenco, blues, musiques actuelles)"
+    ],
+    "firstTitle": "1ʳᵉ édition",
+    "firstText": "GuitarNA Expo est né à Constantine, co-organisé avec l'Institut Français d'Algérie. Son succès a ouvert la voie à cette édition nationale à Alger.",
+    "organiserTitle": "L'organisateur",
+    "organiserRole": "Fondateur & organisateur de GuitarNA Expo",
+    "organiserBio": "Nacereddine Abidi (Nacereddine Abidi Guitar Coach) est créateur de contenu lié à la guitare et à l'audio, suivi par plus de 27 000 abonnés sur TikTok, Facebook et Instagram. Il a fondé GuitarNA Expo et en assure l'organisation.",
+    "partnershipsTitle": "Partenariats",
+    "partnershipsText": "Les partenariats et le sponsoring sont assurés par notre mandataire commercial et régie sponsoring officielle."
+  },
+  "contactPage": {
+    "kicker": "Contact",
+    "titleA": "Parlons",
+    "titleB": "musique",
+    "intro": "Une question sur votre visite, un stand ou un partenariat ? Contactez directement la bonne personne.",
+    "organisation": "Organisation",
+    "organisationRole": "Fondateur & organisateur",
+    "partnerships": "Partenariats & sponsoring",
+    "partnershipsRole": "Mandataire commercial & régie sponsoring officielle",
+    "socials": "Suivre GuitarNA",
+    "formTitle": "Envoyer un message"
+  },
+  "privacyPage": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 14/12/2026",
+    "sections": [
+      {
+        "h": "Qui sommes-nous",
+        "p": "GuitarNA Expo est organisé par Nacereddine Abidi (NA Guitar Coach). Cette notice explique comment nous traitons les données personnelles que vous nous transmettez via ce site."
+      },
+      {
+        "h": "Ce que nous collectons",
+        "p": "Lors de l'inscription visiteur : nom et prénom, e-mail, téléphone, wilaya, tranche d'âge, profil, jour(s) de visite et masterclasses qui vous intéressent. Les formulaires exposant, sponsor et contact collectent les coordonnées et informations que vous choisissez de nous envoyer."
+      },
+      {
+        "h": "Pourquoi",
+        "p": "Pour gérer les inscriptions et l'accès (places limitées), vous contacter au sujet de l'événement, traiter les demandes d'exposants et de partenariat, et produire des statistiques de fréquentation anonymes. Nous ne vendons pas vos données."
+      },
+      {
+        "h": "Qui y a accès",
+        "p": "Uniquement l'équipe d'organisation de GuitarNA Expo et, pour les demandes exposants et sponsors, notre régie partenariats & sponsoring. Les prestataires techniques qui hébergent le site ou stockent les formulaires traitent les données uniquement pour notre compte."
+      },
+      {
+        "h": "Durée de conservation",
+        "p": "Les données d'inscription sont conservées le temps nécessaire à l'organisation de l'événement et à son suivi, puis supprimées ou anonymisées."
+      },
+      {
+        "h": "Vos droits",
+        "p": "Conformément à la loi algérienne relative à la protection des données à caractère personnel (loi n° 18-07), vous pouvez demander à tout moment l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse ci-dessous."
+      }
+    ],
+    "contact": "Demandes relatives aux données :"
+  },
+  "legalPage": {
+    "title": "Mentions légales",
+    "organiserTitle": "Organisateur",
+    "organiserText": "GuitarNA Expo est fondé et organisé par ABIDI Nacereddine (NA Guitar Coach).",
+    "organiserId": "Carte auto-entrepreneur N° 27971410",
+    "contactTitle": "Contact",
+    "venueTitle": "Lieu",
+    "venueText": "Palais de la Culture Moufdi Zakaria – Kouba, Alger.",
+    "venueRefs": "Accords officiels du lieu : N° 111/DAC/2026 (17 nov. 2026) et N° 121/DAC/2026 (09 déc. 2026).",
+    "siteTitle": "Site web",
+    "siteText": "Conception et développement :"
+  },
+  "notFound": {
+    "kicker": "Erreur 404",
+    "title": "Cette corde est désaccordée",
+    "text": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  },
+  "forms": {
+    "required": "Obligatoire",
+    "optional": "facultatif",
+    "submit": "Envoyer",
+    "submitting": "Envoi…",
+    "select": "Choisir…",
+    "successTitle": "Message envoyé",
+    "successText": "Merci ! Nous revenons vers vous rapidement.",
+    "sendAnother": "Envoyer un autre message",
+    "errorTitle": "Une erreur est survenue",
+    "errorText": "Votre formulaire n'a pas pu être envoyé. Réessayez dans un instant.",
+    "rateLimited": "Trop de tentatives. Patientez une minute puis réessayez.",
+    "fixErrors": "Merci de vérifier les champs signalés.",
+    "consent": "J'accepte que GuitarNA Expo traite mes données pour gérer cette demande, comme décrit dans la <link>politique de confidentialité</link>.",
+    "honeypot": "Laissez ce champ vide",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "phone": "Saisissez un numéro algérien, ex. 0661 23 45 67 ou +213 661 23 45 67.",
+      "minDays": "Choisissez au moins un jour.",
+      "minInterest": "Choisissez au moins une option.",
+      "consent": "Merci d'accepter pour continuer.",
+      "tooLong": "Ce texte est trop long.",
+      "url": "Saisissez un lien valide ou un @compte."
+    },
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "name": "Nom complet",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "phoneWhatsapp": "Téléphone / WhatsApp",
+      "wilaya": "Wilaya",
+      "outsideAlgeria": "Hors Algérie",
+      "ageRange": "Tranche d'âge",
+      "profile": "Vous êtes…",
+      "days": "Jour(s) de visite",
+      "masterclasses": "Masterclasses qui vous intéressent",
+      "masterclassesHint": "Facultatif. Nous aide à organiser les salles.",
+      "company": "Entreprise / marque",
+      "activity": "Activité",
+      "contactPerson": "Personne à contacter",
+      "website": "Site web ou Instagram",
+      "exhibits": "Qu'allez-vous exposer ?",
+      "standSize": "Taille de stand souhaitée",
+      "standSizeHint": "ex. 3 × 2 m",
+      "standPower": "J'ai besoin d'électricité",
+      "standTable": "J'ai besoin d'une table",
+      "standNeeds": "Besoins du stand",
+      "message": "Message",
+      "sector": "Secteur d'activité",
+      "role": "Votre fonction",
+      "interest": "Intéressé par",
+      "subject": "Objet"
+    },
+    "ageRanges": {
+      "under18": "Moins de 18 ans",
+      "18-24": "18–24",
+      "25-34": "25–34",
+      "35-44": "35–44",
+      "45-54": "45–54",
+      "55plus": "55 et +"
+    },
+    "profiles": {
+      "visitor": "Visiteur",
+      "musician": "Musicien",
+      "student": "Élève / étudiant",
+      "professional": "Professionnel",
+      "creator": "Créateur de contenu"
+    },
+    "activities": {
+      "luthier": "Luthier / fabricant d'instruments",
+      "pedals": "Pédales d'effets",
+      "shop": "Magasin / distribution musicale",
+      "school": "École",
+      "association": "Association culturelle",
+      "audio": "Équipements audio",
+      "other": "Autre"
+    },
+    "interests": {
+      "premium": "Pack 1 · Premium",
+      "official": "Pack 2 · Officiel",
+      "associate": "Pack 3 · Associé",
+      "exclusive": "Option exclusive",
+      "inkind": "Partenariat en nature"
+    },
+    "masterclassOptions": {
+      "s07_2": "Mehdi (Groupe Nessma) · Jeu. 07",
+      "s08_2": "Nazim Mohammedi & Yani Ait Menguelat · Ven. 08",
+      "s09_2": "Kamal Aziz, mandole chaâbi · Sam. 09",
+      "s09_3": "Lotfi Raïna Raï · Sam. 09"
+    },
+    "contactPrivacy": "Vos coordonnées servent uniquement à répondre à votre message. Voir notre <link>politique de confidentialité</link>."
+  }
+}

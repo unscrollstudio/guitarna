@@ -1,0 +1,33 @@
+# Source kit (never shipped)
+_kit/
+*.zip
+
+# Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies
+/node_modules
+
+# Env
+.env
+.env*.local
+
+# Testing / QA
+/test-results/
+/playwright-report/
+/qa-screenshots/
+
+# Misc
+.DS_Store
+*.log
+
+_backup/
+
+# Internal working docs (not part of the site)
+PROMPT_CLAUDE_CODE_GuitarNA.md
+PLAN.md
+refs/

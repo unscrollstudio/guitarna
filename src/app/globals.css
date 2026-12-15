@@ -1,0 +1,620 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ------------------------------------------------------------------ tokens */
+@theme {
+  /* Charter colours + derived tints only. No gold, no yellow, no metallic gradients. */
+  --color-forest-950: #060b08;
+  --color-forest-900: #0a120e; /* Charbon Forêt: main canvas */
+  --color-forest-800: #101c16;
+  --color-forest-700: #18291f;
+  --color-forest-600: #22382b;
+  --color-emerald-700: #006b36; /* small green text on paper (AA) */
+  --color-emerald-500: #008744; /* Vert Émeraude: large type, fills, glows */
+  --color-emerald-300: #4cc38a; /* small text & icons on dark (AA) */
+  --color-crimson-600: #a50d26;
+  --color-crimson-500: #c8102e; /* Rouge Carmin: CTAs, free-entry, live dot */
+  --color-crimson-300: #ff8a9b; /* derived tint: error text on dark (AA) */
+  --color-paper: #f2f8f4;
+  --color-ink: #0a120e;
+  --color-mist: #b9c7bf; /* secondary text on dark (≈10:1 on forest-900) */
+  --color-slate: #44544a; /* secondary text on paper (≈7.5:1) */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --ease-stage: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 25rem;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-h: 4.5rem;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --section-y: clamp(5rem, 10vw, 9rem);
+  }
+
+  html {
+    background: var(--color-forest-900);
+    color: #fff;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.7;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-300);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-paper :focus-visible {
+    outline-color: var(--color-emerald-700);
+  }
+
+  ::selection {
+    background: var(--color-emerald-500);
+    color: #fff;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ type */
+@layer components {
+  .kicker {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-emerald-300);
+  }
+  .on-paper .kicker {
+    color: var(--color-emerald-700);
+  }
+
+  .display {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+  .display b,
+  .display strong {
+    font-weight: 900;
+  }
+  .display-xl {
+    font-size: clamp(2.75rem, 6.5vw + 0.5rem, 7.25rem);
+  }
+  .display-l {
+    font-size: clamp(2.4rem, 5.4vw + 0.4rem, 6rem);
+  }
+  .display-m {
+    font-size: clamp(1.9rem, 3.2vw + 0.6rem, 3.5rem);
+  }
+
+  /* Arabic: no uppercase, no tracking, roomier leading, 400 + 700 */
+  [dir="rtl"] .display {
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.15;
+    font-weight: 400;
+  }
+  [dir="rtl"] .display b,
+  [dir="rtl"] .display strong {
+    font-weight: 700;
+  }
+  [dir="rtl"] .kicker {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.875rem;
+  }
+  [dir="rtl"] .uppercase {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lede {
+    font-size: clamp(1.05rem, 0.4vw + 0.95rem, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-mist);
+  }
+  .on-paper .lede {
+    color: var(--color-slate);
+  }
+
+  .container-x {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section-y {
+    padding-block: var(--section-y);
+  }
+
+  /* -------------------------------------------------------------- buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.375rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--ease-stage),
+      color 0.25s var(--ease-stage),
+      border-color 0.25s var(--ease-stage),
+      transform 0.25s var(--ease-stage),
+      box-shadow 0.25s var(--ease-stage);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  /* Primary CTA = an entry ticket: two punched notches, a perforation and a tear-off stub with an arrow.
+     The mask clips anything outside the shape, so focus is drawn inside (outline-offset < 0). */
+  .btn-primary {
+    --stub: 2.9rem;
+    --notch: 6px;
+    --cut-x: calc(100% - var(--stub));
+    position: relative;
+    border-radius: 0.375rem;
+    padding-inline-end: calc(var(--stub) + 1.25rem);
+    background: var(--color-crimson-500);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at var(--cut-x) 0, #0000 95%, #000 100%),
+      radial-gradient(circle var(--notch) at var(--cut-x) 100%, #0000 95%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--notch) at var(--cut-x) 0, #0000 95%, #000 100%),
+      radial-gradient(circle var(--notch) at var(--cut-x) 100%, #0000 95%, #000 100%);
+    mask-composite: intersect;
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--notch) + 3px);
+    inset-inline-end: var(--stub);
+    border-inline-start: 1.5px dashed rgb(255 255 255 / 0.55);
+    pointer-events: none;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--stub);
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
+    transition: transform 0.35s var(--ease-stage);
+    pointer-events: none;
+  }
+  .btn-primary:hover {
+    background: var(--color-crimson-600);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(3px);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -5px;
+  }
+  .btn-primary.btn-sm {
+    --stub: 2.4rem;
+    --notch: 5px;
+    font-size: 0.74rem;
+    padding-inline-end: calc(var(--stub) + 1rem);
+  }
+  [dir="rtl"] .btn-primary {
+    --cut-x: var(--stub);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  [dir="rtl"] .btn-primary::after {
+    transform: scaleX(-1);
+  }
+  [dir="rtl"] .btn-primary:hover::after {
+    transform: translateX(-3px) scaleX(-1);
+  }
+
+  /* Free-entry badge = a shop price tag hanging on its cord: "0 DA". */
+  .price-tag {
+    display: inline-flex;
+    align-items: center;
+    transform: rotate(-2.5deg);
+    transform-origin: 1.4rem 50%;
+    transition: transform 0.7s var(--ease-stage);
+  }
+  .price-tag:hover {
+    transform: rotate(1.5deg);
+  }
+  .price-tag__cord {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 1.875rem;
+    margin-inline-end: -1.3rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .price-tag__body {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-block: 0.55rem;
+    padding-inline: 2.05rem 1.15rem;
+    background: var(--color-crimson-500);
+    color: #fff;
+    clip-path: polygon(1rem 0, 100% 0, 100% 100%, 1rem 100%, 0 50%);
+    -webkit-mask: radial-gradient(circle 5px at 1.05rem 50%, #0000 95%, #000 100%);
+    mask: radial-gradient(circle 5px at 1.05rem 50%, #0000 95%, #000 100%);
+  }
+  .price-tag__amount {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.15rem;
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-tag__cur {
+    margin-top: 0.1rem;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .price-tag__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-inline-start: 0.85rem;
+    border-inline-start: 1px dashed rgb(255 255 255 / 0.55);
+    line-height: 1.15;
+  }
+  .price-tag__title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .price-tag__sub {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.85);
+  }
+  [dir="rtl"] .price-tag {
+    transform: rotate(2.5deg);
+    transform-origin: calc(100% - 1.4rem) 50%;
+  }
+  [dir="rtl"] .price-tag:hover {
+    transform: rotate(-1.5deg);
+  }
+  [dir="rtl"] .price-tag__cord {
+    transform: scaleX(-1);
+  }
+  [dir="rtl"] .price-tag__body {
+    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
+    -webkit-mask: radial-gradient(circle 5px at calc(100% - 1.05rem) 50%, #0000 95%, #000 100%);
+    mask: radial-gradient(circle 5px at calc(100% - 1.05rem) 50%, #0000 95%, #000 100%);
+  }
+  [dir="rtl"] .price-tag__title {
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  [dir="rtl"] .price-tag__sub {
+    font-size: 0.8rem;
+  }
+
+  /* Small crimson label = a mini ticket with a notch on each end. */
+  .ticket-label {
+    display: inline-block;
+    padding: 0.35rem 0.95rem;
+    background: var(--color-crimson-500);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    -webkit-mask:
+      radial-gradient(circle 4px at 0 50%, #0000 95%, #000 100%),
+      radial-gradient(circle 4px at 100% 50%, #0000 95%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle 4px at 0 50%, #0000 95%, #000 100%),
+      radial-gradient(circle 4px at 100% 50%, #0000 95%, #000 100%);
+    mask-composite: intersect;
+  }
+  [dir="rtl"] .ticket-label {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+    transform: rotate(2deg);
+  }
+  .btn-outline {
+    border: 1.5px solid rgb(255 255 255 / 0.85);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .btn-outline.btn-sm {
+    font-size: 0.74rem;
+  }
+  [dir="rtl"] .btn-outline {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .btn-outline:hover {
+    background: #fff;
+    color: var(--color-forest-900);
+  }
+  .on-paper .btn-outline {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .on-paper .btn-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 700;
+    color: var(--color-emerald-300);
+    text-underline-offset: 0.3em;
+  }
+  .link-arrow:hover {
+    text-decoration: underline;
+  }
+  .on-paper .link-arrow {
+    color: var(--color-emerald-700);
+  }
+
+  /* Directional icons flip in RTL */
+  [dir="rtl"] .flip-rtl {
+    transform: scaleX(-1);
+  }
+
+  /* -------------------------------------------------------------- surfaces */
+  .card {
+    background: var(--color-forest-800);
+    border: 1px solid var(--color-forest-700);
+    border-radius: 1.25rem;
+  }
+
+  .hairline {
+    border-color: var(--color-forest-700);
+  }
+
+  /* Emerald "stage spotlight" glow */
+  .spotlight {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 999px;
+    background: radial-gradient(closest-side, rgb(0 135 68 / 0.28), rgb(0 135 68 / 0.08) 55%, transparent);
+    filter: blur(24px);
+  }
+
+  /* Film grain (dark sections) */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Zellige: 8-point star line pattern, emerald at low opacity */
+  .zellige {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23008744' stroke-opacity='.55' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l11 11M56 0L45 11M0 56l11-11M56 56L45 45M28 0v11M28 56V45M0 28h11M56 28H45'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+
+  .on-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    color-scheme: light;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Scrollbars on horizontal rows */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ misc keyframes */
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(200 16 46 / 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(200 16 46 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(200 16 46 / 0);
+  }
+}
+.live-dot {
+  animation: live-pulse 1.6s ease-out infinite;
+}
+
+@keyframes wave-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgb(76 195 138 / 0.65));
+  }
+}
+.wave-pulse {
+  animation: wave-pulse 2.8s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .price-tag,
+  .btn-primary::after {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  /* Waveform: show the line fully drawn and still (motion's inline pathLength/opacity are overridden). */
+  .wave-draw {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ word reveal
+   Titles reveal word by word (mask slide-up). Hidden state only applies when JS is
+   running (@media scripting) and motion is allowed, so text is never lost without JS. */
+.reveal .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.06em 0.16em;
+  margin-block: -0.06em -0.16em;
+}
+[dir="rtl"] .reveal .w {
+  padding-block: 0.2em 0.45em;
+  margin-block: -0.2em -0.45em;
+}
+.reveal .w > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal:not([data-inview]) .w > span {
+    transform: translateY(108%);
+  }
+  .reveal .w > span {
+    transition: transform 0.85s var(--ease-stage);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise .w > span {
+    animation: hero-rise 0.9s var(--ease-stage) both;
+    animation-delay: calc(120ms + var(--i, 0) * 70ms);
+  }
+  .fade-up {
+    animation: fade-up 0.8s var(--ease-stage) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
