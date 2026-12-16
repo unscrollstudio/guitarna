@@ -32,9 +32,15 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --header-h: 4.5rem;
+    /* Slim bar on phones/tablets, full bar from lg. Everything offset by the header follows. */
+    --header-h: 3.5rem;
     --gutter: clamp(1.25rem, 4vw, 3rem);
     --section-y: clamp(5rem, 10vw, 9rem);
+  }
+  @media (width >= 64rem) {
+    :root {
+      --header-h: 4.5rem;
+    }
   }
 
   html {
@@ -105,11 +111,13 @@
   .display strong {
     font-weight: 900;
   }
+  /* On narrow phones the floor follows the viewport (9.6vw / 8.6vw) so one long word
+     (MASTERCLASSES, PARTENARIATSâ€¦) still fits; from ~460px up the sizes are unchanged. */
   .display-xl {
-    font-size: clamp(2.75rem, 6.5vw + 0.5rem, 7.25rem);
+    font-size: clamp(2.1rem, max(min(9.6vw, 2.75rem), 6.5vw + 0.5rem), 7.25rem);
   }
   .display-l {
-    font-size: clamp(2.4rem, 5.4vw + 0.4rem, 6rem);
+    font-size: clamp(1.9rem, max(min(8.6vw, 2.4rem), 5.4vw + 0.4rem), 6rem);
   }
   .display-m {
     font-size: clamp(1.9rem, 3.2vw + 0.6rem, 3.5rem);
@@ -254,97 +262,6 @@
   }
   [dir="rtl"] .btn-primary:hover::after {
     transform: translateX(-3px) scaleX(-1);
-  }
-
-  /* Free-entry badge = a shop price tag hanging on its cord: "0 DA". */
-  .price-tag {
-    display: inline-flex;
-    align-items: center;
-    transform: rotate(-2.5deg);
-    transform-origin: 1.4rem 50%;
-    transition: transform 0.7s var(--ease-stage);
-  }
-  .price-tag:hover {
-    transform: rotate(1.5deg);
-  }
-  .price-tag__cord {
-    position: relative;
-    z-index: 1;
-    flex-shrink: 0;
-    width: 2.75rem;
-    height: 1.875rem;
-    margin-inline-end: -1.3rem;
-    color: rgb(255 255 255 / 0.6);
-  }
-  .price-tag__body {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding-block: 0.55rem;
-    padding-inline: 2.05rem 1.15rem;
-    background: var(--color-crimson-500);
-    color: #fff;
-    clip-path: polygon(1rem 0, 100% 0, 100% 100%, 1rem 100%, 0 50%);
-    -webkit-mask: radial-gradient(circle 5px at 1.05rem 50%, #0000 95%, #000 100%);
-    mask: radial-gradient(circle 5px at 1.05rem 50%, #0000 95%, #000 100%);
-  }
-  .price-tag__amount {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 0.15rem;
-    font-size: 1.75rem;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-  .price-tag__cur {
-    margin-top: 0.1rem;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-  }
-  .price-tag__text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    padding-inline-start: 0.85rem;
-    border-inline-start: 1px dashed rgb(255 255 255 / 0.55);
-    line-height: 1.15;
-  }
-  .price-tag__title {
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .price-tag__sub {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: rgb(255 255 255 / 0.85);
-  }
-  [dir="rtl"] .price-tag {
-    transform: rotate(2.5deg);
-    transform-origin: calc(100% - 1.4rem) 50%;
-  }
-  [dir="rtl"] .price-tag:hover {
-    transform: rotate(-1.5deg);
-  }
-  [dir="rtl"] .price-tag__cord {
-    transform: scaleX(-1);
-  }
-  [dir="rtl"] .price-tag__body {
-    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
-    -webkit-mask: radial-gradient(circle 5px at calc(100% - 1.05rem) 50%, #0000 95%, #000 100%);
-    mask: radial-gradient(circle 5px at calc(100% - 1.05rem) 50%, #0000 95%, #000 100%);
-  }
-  [dir="rtl"] .price-tag__title {
-    font-size: 0.85rem;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  [dir="rtl"] .price-tag__sub {
-    font-size: 0.8rem;
   }
 
   /* Small crimson label = a mini ticket with a notch on each end. */
@@ -546,7 +463,6 @@
 
 /* ------------------------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .price-tag,
   .btn-primary::after {
     transition: none;
   }

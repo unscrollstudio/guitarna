@@ -24,6 +24,8 @@ Requires Node 20 or later.
 | `npm run check:copy` | Editorial guard-rails: forbidden wording and any gold or yellow colour in `src/` and `messages/` |
 | `npm run check:messages` | Checks that EN, FR and AR have the same translation keys |
 | `npm run qa:shots` | Playwright screenshots, horizontal-overflow check and console errors (see below) |
+| `npm run test:e2e` | Builds the site twice (normal + artists flag off), then runs the Playwright end-to-end suite against the production builds |
+| `npm run test:e2e:run` | Runs the suite again without rebuilding |
 | `npm run assets` | Regenerates optimised images from `_kit/` (only needed if the kit changes) |
 
 `node scripts/build-event-data.mjs` regenerates `src/content/event.source.ts` from the kit JSON.
@@ -39,6 +41,16 @@ npm run qa:shots -- http://localhost:3000 --widths=390,1440 --locales=en,ar --fu
 
 In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`, otherwise `/` routes are rewritten as Windows paths.
 
+### End-to-end tests (`tests/e2e/`)
+
+`npm run test:e2e` builds `.next` (normal) and `.next-flagoff` (artists flag off), starts both with `next start` and runs every spec on four viewports: iPhone 13 (WebKit, 390px), 360Ã—740, 768px tablet and 1440px desktop, in EN, FR and AR. It never reuses a running server, so a dev server can't be tested by mistake.
+
+- Ports: `E2E_PORT` (default 3000) for the normal build and `E2E_PORT + 1` for the flag-off build. Both must be free.
+- First run on a new machine: `npx playwright install chromium webkit`.
+- Report: `npx playwright show-report`. Failures keep a trace and a screenshot in `test-results/`.
+
+What it covers: every route (status, console and hydration errors, horizontal overflow and clipped content, images, failed requests, `lang`/`dir`), a crawl of every link, the header and mobile menu, the language switcher, hero (countdown, calendar, CTAs, strings), home sections, program tabs, exhibitor filters, FAQ, all four forms (errors, phone formats, honeypot, success, visitor pass QR and PNG), the forms API, the WhatsApp button and the artists flag both ways.
+
 ## Environment variables
 
 | Variable | Purpose |
@@ -47,6 +59,8 @@ In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`, otherwise 
 | `FORMS_PROVIDER` | `mock` (default), `google-sheets` or `custom` |
 | `GOOGLE_SHEETS_WEBHOOK_URL` | Used by `google-sheets`: the `/exec` URL of an Apps Script web app |
 | `CUSTOM_FORMS_ENDPOINT`, `CUSTOM_FORMS_API_KEY` | Used by `custom`: your own backend |
+| `NEXT_PUBLIC_FEATURE_SHOW_ARTISTS` | Build-time override for `features.showArtists`: `false` turns the artists section off. Leave unset in production. |
+| `NEXT_DIST_DIR` | Build folder, default `.next`. Only the e2e flag-off build changes it. |
 
 ## Where things live
 

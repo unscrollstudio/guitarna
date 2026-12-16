@@ -106,10 +106,7 @@
     "officialVenue": "Official venue",
     "comingSoon": "Coming soon",
     "photoSoon": "Photo coming soon",
-    "hours": "{from}–{to}",
-    "tagTitle": "Free entry",
-    "tagSub": "Registration required",
-    "tagCurrency": "DA"
+    "hours": "{from}–{to}"
   },
   "calendar": {
     "add": "Add to calendar",

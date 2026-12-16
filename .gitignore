@@ -4,6 +4,7 @@ _kit/
 
 # Next.js
 /.next/
+/.next-*/
 /out/
 /build
 next-env.d.ts
@@ -19,6 +20,8 @@ next-env.d.ts
 # Testing / QA
 /test-results/
 /playwright-report/
+/blob-report/
+/playwright/.cache/
 /qa-screenshots/
 
 # Misc
@@ -29,5 +32,6 @@ _backup/
 
 # Internal working docs (not part of the site)
 PROMPT_CLAUDE_CODE_GuitarNA.md
+PROMPT_02_mobile_navbar_and_full_QA.md
 PLAN.md
 refs/

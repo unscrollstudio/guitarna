@@ -13,12 +13,17 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ type: stri
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
   if (!rateLimit(`${ip}:${type}`)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
-  let body: Record<string, unknown>;
+  let parsedJson: unknown;
   try {
-    body = (await req.json()) as Record<string, unknown>;
+    parsedJson = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "bad_json" }, { status: 400 });
   }
+  // Only a plain JSON object is a form payload (null, arrays, stringsâ€¦ would crash or mislead below).
+  if (typeof parsedJson !== "object" || parsedJson === null || Array.isArray(parsedJson)) {
+    return NextResponse.json({ ok: false, error: "bad_payload" }, { status: 400 });
+  }
+  const body = parsedJson as Record<string, unknown>;
 
   // Honeypot: pretend success, store nothing.
   if (typeof body[HONEYPOT] === "string" && (body[HONEYPOT] as string).length > 0) {

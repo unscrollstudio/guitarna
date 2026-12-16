@@ -14,7 +14,8 @@ export function googleCalendarUrl(title: string, details: string, location: stri
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+/** RFC 5545 TEXT escaping: backslash, semicolon, comma, newline. */
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
 export function icsContent(title: string, details: string, location: string, url: string) {
   const now = toUtcStamp(new Date().toISOString());

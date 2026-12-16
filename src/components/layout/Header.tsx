@@ -7,8 +7,7 @@ import { cn } from "@/lib/cn";
 import { BrandMark } from "./BrandMark";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { mainNav, navHref } from "./navItems";
-import { CloseIcon, MenuIcon } from "@/components/ui/icons";
-import { SixStrings } from "@/components/motifs/SixStrings";
+import { ArrowIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
 
 const PAPER_TOP = new Set(["/program", "/privacy", "/legal"]);
 
@@ -90,7 +89,7 @@ export function Header() {
             : "border-b border-transparent bg-transparent",
         )}
       >
-        <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
+        <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-3">
           <BrandMark homeLabel={t("nav.home")} />
 
           <nav aria-label={t("nav.mainNav")} className="hidden lg:block">
@@ -115,21 +114,24 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <LocaleSwitcher className="hidden md:block" />
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+            {/* Phones/tablets: compact text switcher always visible next to the burger. */}
+            <LocaleSwitcher variant="compact" className="lg:hidden" />
+            {/* Desktop: unchanged pill switcher. */}
+            <LocaleSwitcher className="hidden lg:block" />
             <Link href="/register" className="btn btn-primary btn-sm hidden sm:inline-flex">
               {t("common.registerFree")}
             </Link>
             <button
               ref={menuBtn}
               type="button"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white lg:hidden"
+              className="ms-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-white/35 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
+              {open ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
             </button>
           </div>
         </div>
@@ -137,54 +139,69 @@ export function Header() {
 
       <AnimatePresence>
         {open ? (
-          <motion.div
-            ref={dialogRef}
-            id="mobile-menu"
-            data-lenis-prevent
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("nav.menu")}
-            className="fixed inset-0 z-40 overflow-y-auto bg-forest-950 pt-[var(--header-h)] lg:hidden"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-60">
-              <SixStrings />
-            </div>
-            <div className="container-x relative flex min-h-full flex-col justify-between gap-10 py-8">
-              <nav aria-label={t("nav.mainNav")}>
-                <ul className="flex flex-col">
-                  {[...mainNav, "contact" as const].map((k, i) => (
-                    <motion.li
-                      key={k}
-                      initial={reduce ? false : { opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.12 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                      className="border-b border-forest-700/80"
-                    >
-                      <Link
-                        href={navHref[k]}
-                        aria-current={isActive(navHref[k]) ? "page" : undefined}
-                        className="display flex items-center justify-between py-3.5 text-[clamp(2rem,9vw,3.25rem)] font-light"
-                      >
-                        <span className={isActive(navHref[k]) ? "font-black text-emerald-300" : undefined}>{t(`nav.${k}`)}</span>
-                        <span aria-hidden className="text-base font-medium text-mist tabular">0{i + 1}</span>
-                      </Link>
-                    </motion.li>
-                  ))}
+          <>
+            {/* Dimmed backdrop under the bar: tap to close. */}
+            <motion.div
+              key="menu-backdrop"
+              aria-hidden
+              data-testid="menu-backdrop"
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setOpen(false)}
+            />
+            {/* Compact dropdown card. */}
+            <motion.div
+              key="menu-card"
+              ref={dialogRef}
+              id="mobile-menu"
+              data-lenis-prevent
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("nav.menu")}
+              className="fixed inset-x-[var(--gutter)] top-[calc(var(--header-h)+0.5rem)] z-[45] max-h-[calc(100svh-var(--header-h)-1.5rem)] origin-top overflow-y-auto overscroll-contain rounded-2xl border border-forest-700 bg-forest-800 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.75)] lg:hidden"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+              animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <nav aria-label={t("nav.mainNav")} className="px-5 pt-2">
+                <ul className="divide-y divide-forest-700">
+                  {[...mainNav, "contact" as const].map((k) => {
+                    const active = isActive(navHref[k]);
+                    return (
+                      <li key={k}>
+                        <Link
+                          href={navHref[k]}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "group flex min-h-[3.25rem] items-center justify-between gap-4 text-[1.0625rem] font-semibold transition-colors",
+                            active ? "text-emerald-300" : "text-white hover:text-emerald-300",
+                          )}
+                        >
+                          <span className="relative">
+                            {t(`nav.${k}`)}
+                            {active ? <span aria-hidden className="absolute -bottom-1.5 start-0 h-0.5 w-6 rounded-full bg-emerald-300" /> : null}
+                          </span>
+                          <ArrowIcon size={16} className={cn("flip-rtl shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5", active ? "text-emerald-300" : "text-mist")} />
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </nav>
-              <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <Link href="/register" className="btn btn-primary">{t("common.registerFree")}</Link>
-                  <Link href="/exhibit" className="btn btn-outline">{t("common.becomeExhibitor")}</Link>
-                </div>
-                <LocaleSwitcher large />
+              <div className="flex flex-col items-stretch gap-3 border-t border-forest-700 p-5">
+                <Link href="/register" className="btn btn-primary w-full justify-center">
+                  {t("common.registerFree")}
+                </Link>
+                <Link href="/exhibit" className="link-arrow self-center py-2 text-sm font-semibold">
+                  {t("common.becomeExhibitor")} <ArrowIcon size={16} className="flip-rtl" />
+                </Link>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         ) : null}
       </AnimatePresence>
     </>

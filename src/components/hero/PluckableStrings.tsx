@@ -290,6 +290,7 @@ export function PluckableStrings({ className }: { className?: string }) {
       {/* Static strings (SSR + reduced motion). Positions drive the canvas. */}
       <div
         ref={staticRef}
+        data-testid="hero-strings"
         className="absolute inset-x-0 flex flex-col transition-opacity duration-300"
         style={{ top: "var(--strings-top, 62%)", gap: "var(--strings-gap, clamp(14px, 2.4vh, 24px))", transform: "translateY(-50%)" }}
       >

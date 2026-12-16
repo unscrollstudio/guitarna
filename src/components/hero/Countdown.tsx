@@ -46,7 +46,7 @@ export function Countdown({ className }: { className?: string }) {
 
   if (state.kind === "live") {
     return (
-      <div className={cn("flex items-center gap-4", className)} role="status">
+      <div data-testid="countdown" className={cn("flex items-center gap-4", className)} role="status">
         <span className="live-dot inline-block size-3 rounded-full bg-crimson-500" aria-hidden />
         <div>
           <p className="text-2xl font-black uppercase tracking-tight">{t("live", { day: state.day })}</p>
@@ -57,7 +57,7 @@ export function Countdown({ className }: { className?: string }) {
   }
   if (state.kind === "over") {
     return (
-      <div className={className} role="status">
+      <div data-testid="countdown" className={className} role="status">
         <p className="text-2xl font-black uppercase tracking-tight">{t("over")}</p>
         <p className="text-sm text-mist">{t("overSub")}</p>
       </div>
@@ -80,7 +80,7 @@ export function Countdown({ className }: { className?: string }) {
         ];
 
   return (
-    <div className={className}>
+    <div data-testid="countdown" className={className}>
       <p className="kicker mb-3">{t("label")}</p>
       <div className="flex items-stretch">
         {units.map(([v, label], i) => (

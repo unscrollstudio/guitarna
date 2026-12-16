@@ -40,8 +40,11 @@ export const siteConfig = {
   credits: { name: "Unscroll Studio", url: "" /* TODO: studio URL */ },
 
   features: {
-    /** Artists section + /artists page (editorial rule: switchable by one flag). */
-    showArtists: true,
+    /**
+     * Artists section + /artists page (editorial rule: switchable by one flag).
+     * On by default; a build with NEXT_PUBLIC_FEATURE_SHOW_ARTISTS=false turns it off (used by the e2e flag test).
+     */
+    showArtists: process.env.NEXT_PUBLIC_FEATURE_SHOW_ARTISTS !== "false",
     /** Sponsors-by-tier block on /partners (also needs entries in content/event.ts → sponsors). */
     showSponsors: false,
   },

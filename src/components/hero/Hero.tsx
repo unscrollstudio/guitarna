@@ -3,7 +3,6 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
 import { AddToCalendar } from "@/components/ui/AddToCalendar";
-import { FreeEntryTag } from "@/components/ui/FreeEntryTag";
 import { PinIcon } from "@/components/ui/icons";
 import { EditionNumeral } from "@/components/motifs/EditionNumeral";
 import { PluckableStrings } from "./PluckableStrings";
@@ -24,9 +23,9 @@ export function Hero() {
 
       <PluckableStrings className="z-20" />
 
-      <div className="container-x relative grid items-center gap-y-14 lg:grid-cols-12 lg:gap-x-10">
+      <div className="container-x relative grid grid-cols-1 items-center gap-y-14 lg:grid-cols-12 lg:gap-x-10">
         {/* Text column */}
-        <div className="relative z-30 lg:col-span-7">
+        <div className="relative z-30 min-w-0 lg:col-span-7">
           <p className="kicker fade-up mb-6 flex items-center gap-3" style={{ ["--d" as string]: "60ms" }}>
             <span aria-hidden className="inline-block h-px w-8 bg-current" />
             {t("hero.kicker")}
@@ -57,19 +56,16 @@ export function Hero() {
                 <span className="font-light text-white/60">.01.2027</span>
               </span>
             </p>
-            <p className="flex items-start gap-2 text-base font-medium text-white sm:items-center">
+            <p className="flex min-w-0 items-start gap-2 text-base font-medium text-white sm:items-center">
               <PinIcon size={20} className="mt-0.5 shrink-0 text-emerald-300 sm:mt-0" />
-              <span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">
                 {t("common.venueShort")}
                 <span className="text-mist"> · {t("common.venueCity")}</span>
               </span>
             </p>
-            <p className="pt-1">
-              <FreeEntryTag />
-            </p>
           </div>
 
-          <div className="fade-up mt-8 flex flex-col gap-3 xs:flex-row" style={{ ["--d" as string]: "560ms" }}>
+          <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ ["--d" as string]: "560ms" }}>
             <Link href="/register" className="btn btn-primary">
               {t("common.registerFree")}
             </Link>

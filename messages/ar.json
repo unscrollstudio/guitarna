@@ -107,10 +107,7 @@
     "officialVenue": "المكان الرسمي",
     "comingSoon": "قريبًا",
     "photoSoon": "الصورة قريبًا",
-    "hours": "{from}–{to}",
-    "tagTitle": "دخول مجاني",
-    "tagSub": "بالتسجيل المسبق",
-    "tagCurrency": "دج"
+    "hours": "{from}–{to}"
   },
   "calendar": {
     "add": "أضف إلى التقويم",

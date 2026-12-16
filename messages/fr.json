@@ -106,10 +106,7 @@
     "officialVenue": "Lieu officiel",
     "comingSoon": "Bientôt",
     "photoSoon": "Photo à venir",
-    "hours": "{from}–{to}",
-    "tagTitle": "Entrée gratuite",
-    "tagSub": "Sur inscription",
-    "tagCurrency": "DA"
+    "hours": "{from}–{to}"
   },
   "calendar": {
     "add": "Ajouter au calendrier",
