@@ -29,7 +29,17 @@ for (const locale of LOCALES) {
       await settled(page);
       expectNoOverflow(await overflowReport(page));
 
-      // Every rendered image actually loaded.
+      // Every rendered image actually loaded. A lazy image the browser hasn't fetched yet (WebKit may
+      // skip one on a fast scroll) is brought into view like a visitor would, then given time to finish.
+      // A broken image still ends up "complete" with naturalWidth 0, so it fails below.
+      const pending = page.locator("img").filter({ visible: true });
+      for (let i = 0, n = await pending.count(); i < n; i++) {
+        const img = pending.nth(i);
+        if (await img.evaluate((el: HTMLImageElement) => el.complete)) continue;
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate((el: HTMLImageElement) => (el.complete ? null : el.decode().catch(() => null)));
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete), { timeout: 15_000 }).toBe(true);
+      }
       const broken = await page.evaluate(() =>
         Array.from(document.images)
           .filter((img) => {

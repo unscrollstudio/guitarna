@@ -3,22 +3,38 @@
 
 /* ------------------------------------------------------------------ tokens */
 @theme {
-  /* Charter colours + derived tints only. No gold, no yellow, no metallic gradients. */
+  /* Charter colours + derived tints only. No gold, no yellow, no metallic gradients.
+     Light theme: white / paper / mint canvases, ink text. Contrast ratios (WCAG 2.x) are
+     measured, not estimated. AA = 4.5 for body text, 3 for large text (≥24px, or ≥18.7px bold). */
+
+  /* light surfaces */
+  --color-white: #ffffff; /* main canvas, cards */
+  --color-paper: #f2f8f4; /* charter surface: alternate sections */
+  --color-mint-100: #e6f3ec; /* light green sections, chips, soft tiles */
+  --color-mint-200: #cfe8da; /* hairlines / borders on green-tinted surfaces, hover fills */
+
+  /* text on light */
+  --color-ink: #0a120e; /* headings + body: 18.99 white · 17.64 paper · 16.64 mint-100 · 14.66 mint-200 */
+  --color-slate: #44544a; /* secondary text: 8.04 white · 7.47 paper · 7.04 mint-100 · 6.20 mint-200 */
+
+  /* greens */
+  --color-emerald-700: #006b36; /* ALL small green text/icons on light: 6.65 white · 6.18 paper · 5.83 mint-100 · 5.14 mint-200. White on it: 6.65 */
+  --color-emerald-500: #008744; /* Vert Émeraude: large display type, fills, glows. 4.62 white · 4.29 paper · 4.04 mint-100 → large text only on paper/mint. White on it: 4.62 */
+  --color-emerald-300: #4cc38a; /* dark scopes only (.on-dark): 8.57 forest-900 · 7.90 forest-800. Never on light. */
+
+  /* reds */
+  --color-crimson-700: #9e0c24; /* form error text on light: 8.29 white · 7.71 paper · 7.27 mint-100 */
+  --color-crimson-600: #a50d26; /* ticket CTA hover: white on it 7.82 */
+  --color-crimson-500: #c8102e; /* Rouge Carmin: ticket CTAs, live dot. White on it 5.88; on white 5.88 · paper 5.47 */
+  --color-crimson-300: #ff8a9b; /* dark scopes only. Never on light. */
+
+  /* dark anchor: footer + physical objects (pedals, flight-case) */
   --color-forest-950: #060b08;
-  --color-forest-900: #0a120e; /* Charbon Forêt: main canvas */
-  --color-forest-800: #101c16;
+  --color-forest-900: #0a120e; /* Charbon Forêt: footer. White on it 18.99 */
+  --color-forest-800: #101c16; /* dark objects. White on it 17.50 */
   --color-forest-700: #18291f;
   --color-forest-600: #22382b;
-  --color-emerald-700: #006b36; /* small green text on paper (AA) */
-  --color-emerald-500: #008744; /* Vert Émeraude: large type, fills, glows */
-  --color-emerald-300: #4cc38a; /* small text & icons on dark (AA) */
-  --color-crimson-600: #a50d26;
-  --color-crimson-500: #c8102e; /* Rouge Carmin: CTAs, free-entry, live dot */
-  --color-crimson-300: #ff8a9b; /* derived tint: error text on dark (AA) */
-  --color-paper: #f2f8f4;
-  --color-ink: #0a120e;
-  --color-mist: #b9c7bf; /* secondary text on dark (≈10:1 on forest-900) */
-  --color-slate: #44544a; /* secondary text on paper (≈7.5:1) */
+  --color-mist: #b9c7bf; /* secondary text in dark scopes only: 10.84 forest-900 · 9.99 forest-800. Never on light. */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, sans-serif;
@@ -31,7 +47,11 @@
 /* ------------------------------------------------------------------ base */
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    /* Depth through soft shadows, not dark fills. */
+    --shadow-card: 0 18px 40px -24px rgb(10 18 14 / 0.22);
+    --shadow-card-hover: 0 26px 52px -26px rgb(10 18 14 / 0.3);
+    --border-card: rgb(10 18 14 / 0.08);
     /* Slim bar on phones/tablets, full bar from lg. Everything offset by the header follows. */
     --header-h: 3.5rem;
     --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -44,8 +64,8 @@
   }
 
   html {
-    background: var(--color-forest-900);
-    color: #fff;
+    background: #fff;
+    color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
@@ -65,12 +85,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-emerald-300);
+    outline: 2px solid var(--color-emerald-700);
     outline-offset: 2px;
     border-radius: 2px;
   }
-  .on-paper :focus-visible {
-    outline-color: var(--color-emerald-700);
+  .on-dark :focus-visible {
+    outline-color: var(--color-emerald-300);
   }
 
   ::selection {
@@ -94,10 +114,10 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: var(--color-emerald-300);
-  }
-  .on-paper .kicker {
     color: var(--color-emerald-700);
+  }
+  .on-dark .kicker {
+    color: var(--color-emerald-300);
   }
 
   .display {
@@ -112,7 +132,7 @@
     font-weight: 900;
   }
   /* On narrow phones the floor follows the viewport (9.6vw / 8.6vw) so one long word
-     (MASTERCLASSES, PARTENARIATSâ€¦) still fits; from ~460px up the sizes are unchanged. */
+     (MASTERCLASSES, PARTENARIATS…) still fits; from ~460px up the sizes are unchanged. */
   .display-xl {
     font-size: clamp(2.1rem, max(min(9.6vw, 2.75rem), 6.5vw + 0.5rem), 7.25rem);
   }
@@ -151,10 +171,10 @@
   .lede {
     font-size: clamp(1.05rem, 0.4vw + 0.95rem, 1.25rem);
     line-height: 1.6;
-    color: var(--color-mist);
-  }
-  .on-paper .lede {
     color: var(--color-slate);
+  }
+  .on-dark .lede {
+    color: var(--color-mist);
   }
 
   .container-x {
@@ -291,8 +311,8 @@
     transform: rotate(2deg);
   }
   .btn-outline {
-    border: 1.5px solid rgb(255 255 255 / 0.85);
-    color: #fff;
+    border: 1.5px solid var(--color-ink);
+    color: var(--color-ink);
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -307,16 +327,16 @@
     text-transform: none;
   }
   .btn-outline:hover {
-    background: #fff;
-    color: var(--color-forest-900);
-  }
-  .on-paper .btn-outline {
-    border-color: var(--color-ink);
-    color: var(--color-ink);
-  }
-  .on-paper .btn-outline:hover {
     background: var(--color-ink);
     color: #fff;
+  }
+  .on-dark .btn-outline {
+    border-color: rgb(255 255 255 / 0.85);
+    color: #fff;
+  }
+  .on-dark .btn-outline:hover {
+    background: #fff;
+    color: var(--color-forest-900);
   }
   .btn-sm {
     min-height: 2.5rem;
@@ -329,14 +349,14 @@
     align-items: center;
     gap: 0.5em;
     font-weight: 700;
-    color: var(--color-emerald-300);
+    color: var(--color-emerald-700);
     text-underline-offset: 0.3em;
   }
   .link-arrow:hover {
     text-decoration: underline;
   }
-  .on-paper .link-arrow {
-    color: var(--color-emerald-700);
+  .on-dark .link-arrow {
+    color: var(--color-emerald-300);
   }
 
   /* Directional icons flip in RTL */
@@ -345,26 +365,50 @@
   }
 
   /* -------------------------------------------------------------- surfaces */
+  /* White card: hairline border + soft shadow (depth without dark fills). */
   .card {
-    background: var(--color-forest-800);
-    border: 1px solid var(--color-forest-700);
+    background: #fff;
+    border: 1px solid var(--border-card);
     border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+  /* Hover: the shadow grows a little and the border turns emerald-500/30. */
+  .card-hover {
+    transition:
+      border-color 0.3s var(--ease-stage),
+      box-shadow 0.3s var(--ease-stage),
+      transform 0.3s var(--ease-stage);
+  }
+  .card-hover:hover,
+  .card-hover:focus-within {
+    border-color: rgb(0 135 68 / 0.3);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .on-dark .card {
+    background: var(--color-forest-800);
+    border-color: var(--color-forest-700);
+    box-shadow: none;
   }
 
   .hairline {
-    border-color: var(--color-forest-700);
+    border-color: rgb(10 18 14 / 0.1);
   }
 
-  /* Emerald "stage spotlight" glow */
+  /* Soft emerald wash: daylight through stained glass, not neon (emerald-500 at ~11%, large blur). */
   .spotlight {
     position: absolute;
     pointer-events: none;
     border-radius: 999px;
+    background: radial-gradient(closest-side, rgb(0 135 68 / 0.11), rgb(0 135 68 / 0.04) 55%, transparent);
+    filter: blur(40px);
+  }
+  /* The original stage glow, for dark scopes. */
+  .on-dark .spotlight {
     background: radial-gradient(closest-side, rgb(0 135 68 / 0.28), rgb(0 135 68 / 0.08) 55%, transparent);
     filter: blur(24px);
   }
 
-  /* Film grain (dark sections) */
+  /* Film grain: 2% dark noise, multiplied. Used on paper / mint sections only, never on white. */
   .grain {
     position: relative;
     isolation: isolate;
@@ -375,20 +419,43 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    opacity: 0.02;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Dark scopes keep the original light grain. */
+  .on-dark.grain::after {
     opacity: 0.045;
+    mix-blend-mode: normal;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* Zellige: 8-point star line pattern, emerald at low opacity */
+  /* Zellige: 8-point star line pattern, 1px emerald-500 at full strength;
+     the element's opacity sets the final strength (0.07–0.09 on paper / mint). */
   .zellige {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23008744' stroke-opacity='.55' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l11 11M56 0L45 11M0 56l11-11M56 56L45 45M28 0v11M28 56V45M0 28h11M56 28H45'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23008744' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l11 11M56 0L45 11M0 56l11-11M56 56L45 45M28 0v11M28 56V45M0 28h11M56 28H45'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 56px 56px;
   }
 
+  /* White zellige lines, for the rare solid-emerald panels. */
+  .zellige-white {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l11 11M56 0L45 11M0 56l11-11M56 56L45 45M28 0v11M28 56V45M0 28h11M56 28H45'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Section canvases */
   .on-paper {
     background: var(--color-paper);
     color: var(--color-ink);
-    color-scheme: light;
+  }
+  .on-mint {
+    background: var(--color-mint-100);
+    color: var(--color-ink);
+  }
+  /* Dark scope: the footer and physical objects (pedals, flight-case). Sets the text colour;
+     the dark-only tokens (mist, emerald-300, crimson-300) may only be used inside it. */
+  .on-dark {
+    color: #fff;
+    color-scheme: dark;
   }
 
   .sr-only-focusable:not(:focus) {
@@ -431,6 +498,80 @@
   animation-play-state: paused;
 }
 
+/* ------------------------------------------------------------------ key numbers (ECSEL-style cards) */
+.stat-card {
+  transition:
+    transform 0.35s var(--ease-stage),
+    border-color 0.3s var(--ease-stage),
+    box-shadow 0.3s var(--ease-stage);
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+/* Icon tile: emerald-500 → emerald-700 (our version of ECSEL's two-hue gradient; greens only). */
+.stat-tile {
+  background: linear-gradient(160deg, var(--color-emerald-500), var(--color-emerald-700));
+  box-shadow: 0 12px 24px -12px rgb(0 107 54 / 0.55);
+}
+/* Big number: solid emerald-700 (AA on white), upgraded to a subtle vertical emerald gradient
+   where background-clip:text is supported. Both ends pass AA for large text on white (≥4.62). */
+.stat-number {
+  display: inline-flex;
+  align-items: flex-start;
+  font-size: clamp(2.75rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-emerald-700);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .stat-number {
+    background: linear-gradient(180deg, var(--color-emerald-500), var(--color-emerald-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+/* Ordinal suffix ("nd", "e") from the messages: small and raised, via CSS. */
+.stat-ord {
+  font-size: 0.42em;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: 0.18em;
+  margin-inline-start: 0.06em;
+}
+/* The string segment behind each card; hovering the card plucks its own segment once (damped). */
+.stat-seg {
+  display: block;
+  height: 1.5px;
+  border-radius: 1px;
+}
+@keyframes string-pluck {
+  0% { transform: translateY(0); }
+  12% { transform: translateY(-3px); }
+  28% { transform: translateY(2.2px); }
+  44% { transform: translateY(-1.4px); }
+  60% { transform: translateY(0.8px); }
+  78% { transform: translateY(-0.35px); }
+  100% { transform: translateY(0); }
+}
+.stats:has(.stat-card:nth-child(1):hover) .stat-seg-1,
+.stats:has(.stat-card:nth-child(2):hover) .stat-seg-2,
+.stats:has(.stat-card:nth-child(3):hover) .stat-seg-3 {
+  animation: string-pluck 0.9s ease-out 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-card:hover {
+    transform: none;
+  }
+  .stat-seg {
+    animation: none !important;
+  }
+}
+
 /* ------------------------------------------------------------------ misc keyframes */
 @keyframes live-pulse {
   0% {
@@ -454,7 +595,7 @@
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 6px rgb(76 195 138 / 0.65));
+    filter: drop-shadow(0 0 6px rgb(0 135 68 / 0.35));
   }
 }
 .wave-pulse {

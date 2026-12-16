@@ -26,11 +26,11 @@ export default async function VisitPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero kicker={t(`${V}.kicker`)} titleA={t(`${V}.titleA`)} titleB={t(`${V}.titleB`)} intro={t(`${V}.intro`)} />
 
-      <Section tone="darker">
+      <Section tone="white">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-5">
             <div className="card flex items-start gap-5 p-6 md:p-7">
-              <PinIcon size={24} className="mt-1 shrink-0 text-emerald-300" />
+              <PinIcon size={24} className="mt-1 shrink-0 text-emerald-700" />
               <div className="min-w-0 flex-1">
                 <h2 className="kicker">{t(`${V}.address`)}</h2>
                 <p className="mt-2 text-xl font-bold">{t(`${V}.addressValue`)}</p>
@@ -50,11 +50,11 @@ export default async function VisitPage({ params }: { params: Promise<{ locale: 
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="card p-6">
                 <h2 className="text-lg font-black">{t(`${V}.gettingThere`)}</h2>
-                <p className="mt-2 text-mist">{t(`${V}.gettingThereText`)}</p>
+                <p className="mt-2 text-slate">{t(`${V}.gettingThereText`)}</p>
               </div>
               <div className="card p-6">
-                <h2 className="flex items-center gap-2 text-lg font-black"><CheckIcon size={18} className="text-emerald-300" /> {t(`${V}.access`)}</h2>
-                <p className="mt-2 text-mist">{t(`${V}.accessText`)}</p>
+                <h2 className="flex items-center gap-2 text-lg font-black"><CheckIcon size={18} className="text-emerald-700" /> {t(`${V}.access`)}</h2>
+                <p className="mt-2 text-slate">{t(`${V}.accessText`)}</p>
               </div>
             </div>
           </div>

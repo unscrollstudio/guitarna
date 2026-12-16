@@ -15,11 +15,11 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="grain relative isolate overflow-hidden bg-forest-900 pt-[calc(var(--header-h)+2.5rem)] pb-16 [--strings-top:47%] md:pb-24 lg:min-h-[100svh] lg:[--strings-top:66%] lg:pt-[calc(var(--header-h)+3.5rem)]"
+      className="on-paper grain relative isolate overflow-hidden pt-[calc(var(--header-h)+2.5rem)] pb-16 [--strings-top:47%] md:pb-24 lg:min-h-[100svh] lg:[--strings-top:66%] lg:pt-[calc(var(--header-h)+3.5rem)]"
     >
-      {/* Stage lighting */}
-      <div aria-hidden className="spotlight -top-48 end-[-10%] h-[720px] w-[720px] opacity-90 lg:end-[2%]" />
-      <div aria-hidden className="spotlight -bottom-64 start-[-20%] h-[560px] w-[760px] opacity-50" />
+      {/* Daylight: two soft emerald washes */}
+      <div aria-hidden className="spotlight -top-48 end-[-10%] h-[720px] w-[720px] lg:end-[2%]" />
+      <div aria-hidden className="spotlight -bottom-64 start-[-20%] h-[560px] w-[760px] opacity-80" />
 
       <PluckableStrings className="z-20" />
 
@@ -50,17 +50,17 @@ export function Hero() {
           <div className="fade-up mt-7 flex flex-col gap-3.5" style={{ ["--d" as string]: "480ms" }}>
             <p className="tabular text-[clamp(2rem,4.2vw,3.5rem)] font-black leading-none tracking-[-0.03em]">
               <span dir="ltr" className="inline-block">
-                <span className="text-white">07</span>
-                <span className="mx-3 font-light text-emerald-300">—</span>
-                <span className="text-white">09</span>
-                <span className="font-light text-white/60">.01.2027</span>
+                <span className="text-ink">07</span>
+                <span className="mx-3 font-light text-emerald-500">—</span>
+                <span className="text-ink">09</span>
+                <span className="font-light text-slate">.01.2027</span>
               </span>
             </p>
-            <p className="flex min-w-0 items-start gap-2 text-base font-medium text-white sm:items-center">
-              <PinIcon size={20} className="mt-0.5 shrink-0 text-emerald-300 sm:mt-0" />
+            <p className="flex min-w-0 items-start gap-2 text-base font-medium text-ink sm:items-center">
+              <PinIcon size={20} className="mt-0.5 shrink-0 text-emerald-700 sm:mt-0" />
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 {t("common.venueShort")}
-                <span className="text-mist"> · {t("common.venueCity")}</span>
+                <span className="text-slate"> · {t("common.venueCity")}</span>
               </span>
             </p>
           </div>

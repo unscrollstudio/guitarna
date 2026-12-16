@@ -50,7 +50,7 @@ export function Countdown({ className }: { className?: string }) {
         <span className="live-dot inline-block size-3 rounded-full bg-crimson-500" aria-hidden />
         <div>
           <p className="text-2xl font-black uppercase tracking-tight">{t("live", { day: state.day })}</p>
-          <p className="text-sm text-mist">{t("liveSub")}</p>
+          <p className="text-sm text-slate">{t("liveSub")}</p>
         </div>
       </div>
     );
@@ -59,7 +59,7 @@ export function Countdown({ className }: { className?: string }) {
     return (
       <div data-testid="countdown" className={className} role="status">
         <p className="text-2xl font-black uppercase tracking-tight">{t("over")}</p>
-        <p className="text-sm text-mist">{t("overSub")}</p>
+        <p className="text-sm text-slate">{t("overSub")}</p>
       </div>
     );
   }
@@ -84,11 +84,11 @@ export function Countdown({ className }: { className?: string }) {
       <p className="kicker mb-3">{t("label")}</p>
       <div className="flex items-stretch">
         {units.map(([v, label], i) => (
-          <div key={i} className={cn("flex flex-col pe-4 sm:pe-6", i > 0 && "border-s border-white/15 ps-4 sm:ps-6")}>
-            <span className="tabular text-[clamp(1.9rem,3.4vw,2.75rem)] font-black leading-none tracking-tight" aria-hidden={v === null}>
+          <div key={i} className={cn("flex flex-col pe-4 sm:pe-6", i > 0 && "border-s border-ink/15 ps-4 sm:ps-6")}>
+            <span className="tabular text-[clamp(1.9rem,3.4vw,2.75rem)] font-black leading-none tracking-tight text-ink" aria-hidden={v === null}>
               {v === null ? "--" : String(v).padStart(2, "0")}
             </span>
-            <span className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-mist">{label as string}</span>
+            <span className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-slate">{label as string}</span>
           </div>
         ))}
       </div>

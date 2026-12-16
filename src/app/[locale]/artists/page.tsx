@@ -28,7 +28,7 @@ export default async function ArtistsPage({ params }: { params: Promise<{ locale
       <DuotoneDefs />
       <PageHero kicker={t("artistsPage.kicker")} titleA={t("artistsPage.titleA")} titleB={t("artistsPage.titleB")} intro={t("artistsPage.intro")} numeral="02" />
 
-      <section aria-labelledby="mc-title" className="grain bg-forest-900 py-16 md:py-24">
+      <section aria-labelledby="mc-title" className="bg-white py-16 md:py-24">
         <div className="container-x">
           <h2 id="mc-title" className="kicker mb-8 text-sm">{t("artistsPage.masterclasses")}</h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -41,7 +41,7 @@ export default async function ArtistsPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section aria-labelledby="sc-title" className="grain bg-forest-950 py-16 md:py-24">
+      <section aria-labelledby="sc-title" className="on-paper grain relative py-16 md:py-24">
         <div className="container-x">
           <h2 id="sc-title" className="kicker mb-8 text-sm">{t("artistsPage.showcases")}</h2>
           <ul className="grid gap-5 lg:grid-cols-3">
@@ -52,12 +52,12 @@ export default async function ArtistsPage({ params }: { params: Promise<{ locale
             ))}
             {featured ? (
               <li className="lg:col-span-2">
-                <p className="kicker mb-3 !text-crimson-500 [filter:brightness(1.6)]">{t("artistsPage.featured")}</p>
-                <ArtistCard artist={featured} locale={locale} featured className="border-emerald-500/50 shadow-[0_0_80px_-30px_rgb(0_135_68/0.7)]" />
+                <p className="kicker mb-3 !text-crimson-700">{t("artistsPage.featured")}</p>
+                <ArtistCard artist={featured} locale={locale} featured className="!border-emerald-500/50 shadow-[0_30px_70px_-34px_rgb(0_107_54/0.45)]" />
               </li>
             ) : null}
           </ul>
-          <p className="mt-8 text-sm text-mist">{t("common.provisional")}</p>
+          <p className="mt-8 text-sm text-slate">{t("common.provisional")}</p>
         </div>
       </section>
 

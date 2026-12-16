@@ -3,13 +3,14 @@ import { Link } from "@/i18n/navigation";
 import { days } from "@/content/event";
 import { DayCard } from "@/components/shared/DayCard";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
-import { SectionHead } from "@/components/ui/Section";
+import { SectionHead, toneClass, type Tone } from "@/components/ui/Section";
+import { cn } from "@/lib/cn";
 import { ArrowIcon } from "@/components/ui/icons";
 
-export async function ProgramTeaser({ locale }: { locale: string }) {
+export async function ProgramTeaser({ locale, tone = "white" }: { locale: string; tone?: Tone }) {
   const t = await getTranslations({ locale });
   return (
-    <section aria-labelledby="program-teaser" className="grain relative bg-forest-900 section-y">
+    <section aria-labelledby="program-teaser" className={cn("relative section-y", toneClass(tone))}>
       <div className="container-x">
         <SectionHead
           kicker={t("programTeaser.kicker")}
@@ -28,7 +29,7 @@ export async function ProgramTeaser({ locale }: { locale: string }) {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-mist">{t("common.provisional")}</p>
+        <p className="mt-6 text-sm text-slate">{t("common.provisional")}</p>
       </div>
     </section>
   );

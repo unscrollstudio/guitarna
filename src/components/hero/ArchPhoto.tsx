@@ -7,7 +7,7 @@ export const ARCH_PATH =
 
 export function ArchPhoto({ alt, className }: { alt: string; className?: string }) {
   return (
-    <div className={cn("relative aspect-[560/450] w-full", className)}>
+    <div className={cn("relative aspect-[560/450] w-full [filter:drop-shadow(0_24px_34px_rgb(10_18_14/0.18))]", className)}>
       <svg width="0" height="0" className="absolute" aria-hidden focusable={false}>
         <defs>
           <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
@@ -27,17 +27,15 @@ export function ArchPhoto({ alt, className }: { alt: string; className?: string 
           className="object-cover"
           style={{ objectPosition: "80% 100%" }}
         />
-        {/* Night grade: keeps the photo inside the dark stage without recolouring it heavily */}
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-900/55 via-transparent to-forest-900/25" />
       </div>
-      {/* Thin emerald border following the arch */}
+      {/* Emerald frame following the arch (+ an echo line) */}
       <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden focusable={false}>
-        <path d={ARCH_PATH} fill="none" stroke="#4CC38A" strokeOpacity="0.85" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+        <path d={ARCH_PATH} fill="none" stroke="#008744" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
         <path
           d={ARCH_PATH}
           fill="none"
           stroke="#008744"
-          strokeOpacity="0.45"
+          strokeOpacity="0.35"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
           transform="translate(-0.025 -0.03) scale(1.05 1.045)"

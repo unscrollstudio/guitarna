@@ -19,7 +19,7 @@
       },
       "exhibit": {
         "title": "Devenir exposant",
-        "description": "Présentez votre savoir-faire à 2 000 visiteurs pendant trois jours à GuitarNA Expo 2027, Palais de la Culture Moufdi Zakaria, Alger."
+        "description": "Présentez votre savoir-faire à 1 000 visiteurs pendant trois jours à GuitarNA Expo 2027, Palais de la Culture Moufdi Zakaria, Alger."
       },
       "partners": {
         "title": "Partenaires & sponsors",
@@ -195,12 +195,10 @@
   "stats": {
     "kicker": "En chiffres",
     "title": "L'édition 2027 en chiffres",
-    "visitors": "visiteurs prévus",
-    "days": "jours",
-    "masterclasses": "masterclasses",
-    "exhibitors": "exposants",
-    "followers": "abonnés de la communauté",
-    "entry": "prix d'entrée"
+    "visitors": "Visiteurs attendus",
+    "exhibitors": "Exposants",
+    "edition": "Édition",
+    "editionSuffix": "e"
   },
   "aboutBrief": {
     "kicker": "Le salon",
@@ -271,7 +269,7 @@
       "title": "Exposants",
       "text": "Trois jours face à ceux qui jouent ce que vous fabriquez.",
       "benefits": [
-        "Exposez devant 2 000 visiteurs prévus",
+        "Exposez devant 1 000 visiteurs prévus",
         "Vendez en direct et prenez des commandes",
         "Faites des démonstrations live dans le hall"
       ],
@@ -417,11 +415,11 @@
   "exhibitPage": {
     "kicker": "Exposer à GuitarNA Expo",
     "titleA": "Présentez votre savoir-faire",
-    "titleB": "à 2 000 visiteurs",
+    "titleB": "à 1 000 visiteurs",
     "intro": "Trois jours face aux guitaristes, élèves, familles et professionnels. Faites essayer vos instruments, vendez en direct et rencontrez les artisans et musiciens qui façonnent le son algérien.",
     "why": [
       {
-        "title": "2 000 visiteurs",
+        "title": "1 000 visiteurs",
         "text": "Prévus sur trois jours, entrée gratuite."
       },
       {
@@ -460,7 +458,7 @@
     "kicker": "Partenaires & sponsors",
     "titleA": "Placez votre marque au cœur de",
     "titleB": "la scène guitare algérienne",
-    "intro": "Un partenaire bénéficie d'une exposition à 360° avant, pendant et après l'événement : 2 000 visiteurs attendus sur site, couverture presse, radio et télévision, et l'écosystème digital GuitarNA.",
+    "intro": "Un partenaire bénéficie d'une exposition à 360° avant, pendant et après l'événement : 1 000 visiteurs attendus sur site, couverture presse, radio et télévision, et l'écosystème digital GuitarNA.",
     "channelsTitle": "Canaux de visibilité",
     "channels": {
       "signage": {
@@ -694,7 +692,7 @@
     "titleA": "La maison de",
     "titleB": "la guitare",
     "conceptTitle": "Le concept",
-    "conceptText": "GuitarNA Expo est le premier salon national dédié à la guitare, à la lutherie et aux technologies musicales en Algérie. Après le succès de sa première édition à Constantine, la 2ᵉ édition s'installe à Alger, au Palais de la Culture Moufdi Zakaria, en ouverture de l'année culturelle 2027 (week-end précédant Yennayer). Pendant trois jours, l'événement réunit 2 000 visiteurs prévus autour de la musique, de l'artisanat, de l'entrepreneuriat culturel et de l'économie créative.",
+    "conceptText": "GuitarNA Expo est le premier salon national dédié à la guitare, à la lutherie et aux technologies musicales en Algérie. Après le succès de sa première édition à Constantine, la 2ᵉ édition s'installe à Alger, au Palais de la Culture Moufdi Zakaria, en ouverture de l'année culturelle 2027 (week-end précédant Yennayer). Pendant trois jours, l'événement réunit 1 000 visiteurs prévus autour de la musique, de l'artisanat, de l'entrepreneuriat culturel et de l'économie créative.",
     "visionTitle": "Vision & objectifs",
     "objectives": [
       "Faire d'Alger le rendez-vous annuel de référence de la lutherie, de la guitare et des technologies musicales.",

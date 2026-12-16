@@ -1,17 +1,19 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Tone = "dark" | "darker" | "raised" | "paper" | "emerald";
+/** Light rhythm: white → paper → white → mint (sparingly). Grain only on paper / mint, never on white. */
+export type Tone = "white" | "paper" | "mint" | "emerald";
 const tones: Record<Tone, string> = {
-  dark: "bg-forest-900 text-white grain",
-  darker: "bg-forest-950 text-white grain",
-  raised: "bg-forest-800 text-white grain",
-  paper: "on-paper",
+  white: "bg-white text-ink",
+  paper: "on-paper grain",
+  mint: "on-mint grain",
   emerald: "bg-emerald-500 text-white",
 };
 
+export const toneClass = (tone: Tone) => tones[tone];
+
 export function Section({
-  tone = "dark",
+  tone = "white",
   className,
   children,
   id,

@@ -20,12 +20,12 @@ export default async function ProgramPage({ params }: { params: Promise<{ locale
   return (
     <>
       <EventJsonLd locale={locale} />
-      <PageHero tone="paper" kicker={t("programPage.kicker")} titleA={t("programPage.titleA")} titleB={t("programPage.titleB")} intro={t("programPage.intro")}>
+      <PageHero kicker={t("programPage.kicker")} titleA={t("programPage.titleA")} titleB={t("programPage.titleB")} intro={t("programPage.intro")}>
         <div className="mt-8">
-          <AddToCalendar tone="paper" />
+          <AddToCalendar />
         </div>
       </PageHero>
-      <section className="on-paper pb-24 pt-10 md:pb-32">
+      <section className="on-paper grain relative pb-24 pt-10 md:pb-32">
         <div className="container-x">
           <ProgramBoard />
           <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-sm text-slate">

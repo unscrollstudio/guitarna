@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 /**
  * Language switcher. Keeps the current route (href={pathname} + locale).
  * - "default": desktop pills (lg and up).
- * - "compact": mobile bar text style `EN · FR · ع`, 40×40 tap targets, emerald underline on the active one.
+ * - "compact": mobile bar text style `EN · FR · ع`, 40×40 tap targets, emerald underline on the active one. Ink / slate on the light bar.
  */
 export function LocaleSwitcher({ className, variant = "default" }: { className?: string; variant?: "default" | "compact" }) {
   const locale = useLocale();
@@ -24,7 +24,7 @@ export function LocaleSwitcher({ className, variant = "default" }: { className?:
           return (
             <Fragment key={l}>
               {compact && i > 0 ? (
-                <li aria-hidden className="select-none text-[0.6rem] leading-none text-mist/60">
+                <li aria-hidden className="select-none text-[0.6rem] leading-none text-slate">
                   ·
                 </li>
               ) : null}
@@ -43,16 +43,16 @@ export function LocaleSwitcher({ className, variant = "default" }: { className?:
                       : "h-9 min-w-9 rounded-full px-2.5 text-xs tracking-[0.08em]",
                     compact
                       ? active
-                        ? "text-white"
-                        : "text-mist hover:text-white"
+                        ? "text-ink"
+                        : "text-slate hover:text-ink"
                       : active
-                        ? "bg-white/10 text-white"
-                        : "text-mist hover:text-white",
+                        ? "bg-ink/[0.07] text-ink"
+                        : "text-slate hover:text-ink",
                   )}
                 >
                   <span className={cn(l === "ar" && compact && "text-[0.95rem] leading-none")}>{l === "ar" ? "ع" : l.toUpperCase()}</span>
                   {compact && active ? (
-                    <span aria-hidden className="absolute inset-x-3 bottom-[0.55rem] h-0.5 rounded-full bg-emerald-300" />
+                    <span aria-hidden className="absolute inset-x-3 bottom-[0.55rem] h-0.5 rounded-full bg-emerald-500" />
                   ) : null}
                 </Link>
               </li>

@@ -7,7 +7,7 @@ import { CalendarIcon } from "./icons";
 import { cn } from "@/lib/cn";
 
 /** "Add to calendar": Google Calendar link + .ics download, in a small disclosure menu. */
-export function AddToCalendar({ className, tone = "dark" }: { className?: string; tone?: "dark" | "paper" }) {
+export function AddToCalendar({ className }: { className?: string }) {
   const t = useTranslations("calendar");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -41,10 +41,7 @@ export function AddToCalendar({ className, tone = "dark" }: { className?: string
     setOpen(false);
   };
 
-  const itemCls = cn(
-    "flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-start text-sm font-medium",
-    tone === "dark" ? "hover:bg-white/10" : "hover:bg-ink/5",
-  );
+  const itemCls = "flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-start text-sm font-medium hover:bg-mint-100";
 
   return (
     <div ref={wrap} className={cn("relative inline-block", className)}>
@@ -53,10 +50,7 @@ export function AddToCalendar({ className, tone = "dark" }: { className?: string
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold underline-offset-4 hover:underline",
-          tone === "dark" ? "text-emerald-300" : "text-emerald-700",
-        )}
+        className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-emerald-700 underline-offset-4 hover:underline"
       >
         <CalendarIcon size={18} />
         {t("add")}
@@ -64,10 +58,7 @@ export function AddToCalendar({ className, tone = "dark" }: { className?: string
       {open ? (
         <div
           id={id}
-          className={cn(
-            "absolute start-0 top-full z-30 mt-2 w-60 rounded-xl border p-1.5 shadow-2xl",
-            tone === "dark" ? "border-forest-700 bg-forest-800 text-white" : "border-ink/10 bg-white text-ink",
-          )}
+          className="absolute start-0 top-full z-30 mt-2 w-60 rounded-xl border border-ink/10 bg-white p-1.5 text-ink shadow-[0_18px_40px_-20px_rgb(10_18_14/0.35)]"
         >
           <a
             className={itemCls}

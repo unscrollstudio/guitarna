@@ -2,13 +2,13 @@
 import { motion } from "motion/react";
 import { cn } from "@/lib/cn";
 
-/** The heartbeat / sound-wave line from the GuitarNA logo, redrawn as a path. */
+/** The heartbeat / sound-wave line from the GuitarNA logo, redrawn as a path. Stroke follows the text colour by default. */
 export const WAVE_PATH =
   "M0 40 H210 L222 40 L230 22 L240 62 L252 6 L266 74 L278 26 L288 48 L296 40 H330 L338 34 L346 46 L354 40 H600";
 
 export function Waveform({
   className,
-  stroke = "#4CC38A",
+  stroke = "currentColor",
   strokeWidth = 2,
   animate = true,
 }: {

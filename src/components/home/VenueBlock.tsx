@@ -4,11 +4,13 @@ import { DisplayTitle } from "@/components/ui/DisplayTitle";
 import { OpeningHours } from "@/components/shared/OpeningHours";
 import { MapEmbed } from "@/components/shared/MapEmbed";
 import { ExternalIcon, PinIcon } from "@/components/ui/icons";
+import { toneClass, type Tone } from "@/components/ui/Section";
+import { cn } from "@/lib/cn";
 
-export async function VenueBlock({ locale }: { locale: string }) {
+export async function VenueBlock({ locale, tone = "white" }: { locale: string; tone?: Tone }) {
   const t = await getTranslations({ locale });
   return (
-    <section aria-labelledby="venue-title" className="grain relative bg-forest-950 section-y">
+    <section aria-labelledby="venue-title" className={cn("relative section-y", toneClass(tone))}>
       <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col">
           <p className="kicker mb-6 flex items-center gap-3">
@@ -16,8 +18,8 @@ export async function VenueBlock({ locale }: { locale: string }) {
             {t("venue.kicker")}
           </p>
           <DisplayTitle id="venue-title" className="display-m" parts={[{ text: t("venue.titleA") }, { text: t("venue.titleB"), bold: true }]} />
-          <p className="mt-5 flex items-center gap-2 text-lg text-mist">
-            <PinIcon size={20} className="text-emerald-300" /> {t("venue.address")}
+          <p className="mt-5 flex items-center gap-2 text-lg text-slate">
+            <PinIcon size={20} className="shrink-0 text-emerald-700" /> {t("venue.address")}
           </p>
           <h3 className="kicker mt-10 mb-2">{t("venue.hoursTitle")}</h3>
           <OpeningHours locale={locale} />

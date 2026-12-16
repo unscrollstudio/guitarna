@@ -61,23 +61,24 @@ function Cable({ last }: { last?: boolean }) {
 export async function Pedalboard({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "pillars" });
   return (
-    <section aria-labelledby="pillars-title" className="grain relative overflow-hidden bg-forest-950 section-y">
-      <div aria-hidden className="spotlight start-1/2 top-24 h-[420px] w-[900px] -translate-x-1/2 opacity-60 rtl:translate-x-1/2" />
+    <section aria-labelledby="pillars-title" className="on-mint grain relative overflow-hidden section-y">
+      <div aria-hidden className="zellige pointer-events-none absolute inset-0 opacity-[0.08] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      <div aria-hidden className="spotlight start-1/2 top-24 h-[420px] w-[900px] -translate-x-1/2 rtl:translate-x-1/2" />
       <div className="container-x relative">
         <SectionHead kicker={t("kicker")}>
           <DisplayTitle id="pillars-title" className="display-l" parts={[{ text: t("titleA") }, { text: t("titleB"), bold: true }]} />
         </SectionHead>
 
-        {/* The board */}
-        <div className="relative rounded-[28px] border border-forest-700 bg-forest-900/80 p-5 shadow-[inset_0_2px_0_rgb(255_255_255/0.03)] [--gap:3.5rem] md:p-8 lg:[--gap:3rem]">
+        {/* The board: a light deck; the pedals on it stay dark physical objects. */}
+        <div className="relative rounded-[28px] border border-mint-200 bg-white/80 p-5 shadow-[var(--shadow-card)] [--gap:3.5rem] md:p-8 lg:[--gap:3rem]">
           {/* board rails */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-8 top-1/3 hidden h-px bg-white/5 lg:block" />
-          <div aria-hidden className="pointer-events-none absolute inset-x-8 top-2/3 hidden h-px bg-white/5 lg:block" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-8 top-1/3 hidden h-px bg-ink/[0.08] lg:block" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-8 top-2/3 hidden h-px bg-ink/[0.08] lg:block" />
 
           {/* input / output jacks labels (desktop) */}
-          <p aria-hidden className="mb-6 hidden items-center justify-between text-[0.65rem] font-bold uppercase tracking-[0.18em] text-mist lg:flex">
+          <p aria-hidden className="mb-6 hidden items-center justify-between text-[0.65rem] font-bold uppercase tracking-[0.18em] text-slate lg:flex">
             <span className="flex items-center gap-2"><span className="h-px w-10 bg-emerald-500" />{t("input")}</span>
-            <span className="flex items-center gap-2">{t("toStage")}<span className="h-px w-10 bg-emerald-500" /><ArrowIcon size={14} className="flip-rtl text-emerald-300" /></span>
+            <span className="flex items-center gap-2">{t("toStage")}<span className="h-px w-10 bg-emerald-500" /><ArrowIcon size={14} className="flip-rtl text-emerald-700" /></span>
           </p>
 
           <ul className="grid gap-[var(--gap)] lg:grid-cols-3">
@@ -86,7 +87,7 @@ export async function Pedalboard({ locale }: { locale: string }) {
                 <Cable last={i === pillars.length - 1} />
                 <Link
                   href={hrefs[p]}
-                  className="group relative z-10 flex h-full flex-col overflow-hidden rounded-[22px] border border-forest-700 bg-forest-800 p-6 shadow-[0_24px_50px_-24px_rgb(0_0_0/0.9)] transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-emerald-500/60 hover:shadow-[0_30px_60px_-24px_rgb(0_135_68/0.45)] focus-visible:-translate-y-1.5 md:p-7"
+                  className="on-dark group relative z-10 flex h-full flex-col overflow-hidden rounded-[22px] border border-forest-700 bg-forest-800 p-6 text-white shadow-[0_24px_44px_-22px_rgb(10_18_14/0.55)] transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-emerald-500/60 hover:shadow-[0_30px_56px_-24px_rgb(0_107_54/0.5)] focus-visible:-translate-y-1.5 md:p-7"
                 >
                   {/* screws */}
                   {["start-3 top-3", "end-3 top-3", "start-3 bottom-3", "end-3 bottom-3"].map((pos) => (

@@ -14,8 +14,9 @@ export async function Footer({ locale }: { locale: string }) {
   const { organiser, partnerships } = siteConfig.contacts;
   const socials = siteConfig.socials.filter((s) => s.url);
 
+  // The one dark anchor of the light site: charcoal footer, dark-scope tokens (mist, emerald-300) inside.
   return (
-    <footer className="grain relative overflow-hidden bg-forest-950 pt-20 text-white">
+    <footer className="on-dark grain relative overflow-hidden bg-forest-900 pt-20 text-white">
       <div className="container-x">
         <div className="grid gap-12 border-b border-forest-700 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -113,7 +114,7 @@ export async function Footer({ locale }: { locale: string }) {
         </div>
       </div>
 
-      <div aria-hidden className="pointer-events-none opacity-70">
+      <div aria-hidden className="pointer-events-none text-emerald-300 opacity-70">
         <Waveform className="h-16 md:h-24" strokeWidth={1.5} />
       </div>
 

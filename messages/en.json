@@ -19,7 +19,7 @@
       },
       "exhibit": {
         "title": "Become an exhibitor",
-        "description": "Show your craft to 2,000 visitors over three days at GuitarNA Expo 2027, Palais de la Culture Moufdi Zakaria, Algiers."
+        "description": "Show your craft to 1,000 visitors over three days at GuitarNA Expo 2027, Palais de la Culture Moufdi Zakaria, Algiers."
       },
       "partners": {
         "title": "Partners & sponsors",
@@ -195,12 +195,10 @@
   "stats": {
     "kicker": "In numbers",
     "title": "The 2027 edition in numbers",
-    "visitors": "visitors expected",
-    "days": "days",
-    "masterclasses": "masterclasses",
-    "exhibitors": "exhibitors",
-    "followers": "community followers",
-    "entry": "entry fee"
+    "visitors": "Expected visitors",
+    "exhibitors": "Exhibitors",
+    "edition": "Edition",
+    "editionSuffix": "nd"
   },
   "aboutBrief": {
     "kicker": "The expo",
@@ -271,7 +269,7 @@
       "title": "Exhibitors",
       "text": "Three days face to face with the people who play what you make.",
       "benefits": [
-        "Showcase to 2,000 expected visitors",
+        "Showcase to 1,000 expected visitors",
         "Sell directly and take orders",
         "Run live demos in the hall"
       ],
@@ -417,11 +415,11 @@
   "exhibitPage": {
     "kicker": "Exhibit at GuitarNA Expo",
     "titleA": "Show your craft",
-    "titleB": "to 2,000 visitors",
+    "titleB": "to 1,000 visitors",
     "intro": "Three days face to face with guitarists, students, families and professionals. Demo your instruments, sell directly and meet the makers and musicians who shape Algeria's sound.",
     "why": [
       {
-        "title": "2,000 visitors",
+        "title": "1,000 visitors",
         "text": "Expected over three days, with free entry."
       },
       {
@@ -460,7 +458,7 @@
     "kicker": "Partners & sponsors",
     "titleA": "Put your brand at the centre of",
     "titleB": "Algeria's guitar scene",
-    "intro": "A partner gets 360° exposure before, during and after the event: 2,000 expected visitors on site, press, radio and TV coverage, and the GuitarNA digital ecosystem.",
+    "intro": "A partner gets 360° exposure before, during and after the event: 1,000 expected visitors on site, press, radio and TV coverage, and the GuitarNA digital ecosystem.",
     "channelsTitle": "Visibility channels",
     "channels": {
       "signage": {
@@ -694,7 +692,7 @@
     "titleA": "The home of",
     "titleB": "the guitar",
     "conceptTitle": "The concept",
-    "conceptText": "GuitarNA Expo is the first national fair dedicated to the guitar, lutherie and music technology in Algeria. After the success of its first edition in Constantine, the 2nd edition comes to Algiers, at the Palais de la Culture Moufdi Zakaria, opening the 2027 cultural year on the weekend before Yennayer. For three days, it brings together 2,000 expected visitors around music, craftsmanship, cultural entrepreneurship and the creative economy.",
+    "conceptText": "GuitarNA Expo is the first national fair dedicated to the guitar, lutherie and music technology in Algeria. After the success of its first edition in Constantine, the 2nd edition comes to Algiers, at the Palais de la Culture Moufdi Zakaria, opening the 2027 cultural year on the weekend before Yennayer. For three days, it brings together 1,000 expected visitors around music, craftsmanship, cultural entrepreneurship and the creative economy.",
     "visionTitle": "Vision & objectives",
     "objectives": [
       "Make Algiers the annual reference meeting for lutherie, the guitar and music technology.",

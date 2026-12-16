@@ -7,16 +7,16 @@ import { cn } from "@/lib/cn";
 
 const instrumentIcon = { acoustic: AcousticIcon, electric: ElectricIcon, mandole: MandoleIcon, mic: MicIcon } as const;
 
-/** Emerald duotone filter for artist photos (never shown raw). */
+/** Emerald-on-paper duotone for artist photos (never shown raw): shadows #006B36, highlights paper #F2F8F4. */
 export function DuotoneDefs() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden focusable={false}>
       <filter id="emerald-duotone" colorInterpolationFilters="sRGB">
         <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
         <feComponentTransfer>
-          <feFuncR type="table" tableValues="0.024 0.30" />
-          <feFuncG type="table" tableValues="0.071 0.92" />
-          <feFuncB type="table" tableValues="0.055 0.55" />
+          <feFuncR type="table" tableValues="0 0.949" />
+          <feFuncG type="table" tableValues="0.42 0.973" />
+          <feFuncB type="table" tableValues="0.212 0.957" />
         </feComponentTransfer>
       </filter>
     </svg>
@@ -49,33 +49,33 @@ export async function ArtistCard({ artist, locale, featured = false, className }
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-forest-700 bg-forest-800 transition-colors duration-300 hover:border-emerald-500/60",
+        "card card-hover group relative flex h-full flex-col overflow-hidden !rounded-[1.5rem]",
         featured ? "min-h-[26rem] md:flex-row" : "min-h-[25rem]",
         className,
       )}
     >
       {artist.photo ? (
-        <div className={cn("relative overflow-hidden bg-forest-950", featured ? "aspect-[4/3] md:aspect-auto md:w-1/2" : "aspect-[4/3]")}>
-          <Image src={artist.photo} alt={artist.name} fill sizes="(min-width: 1024px) 33vw, 90vw" className="object-cover" style={{ filter: "url(#emerald-duotone) contrast(1.1)" }} />
-          <div aria-hidden className="absolute inset-0 opacity-40 mix-blend-multiply [background-image:radial-gradient(rgb(10_18_14)_1px,transparent_1.4px)] [background-size:4px_4px]" />
+        <div className={cn("relative overflow-hidden bg-mint-100", featured ? "aspect-[4/3] md:aspect-auto md:w-1/2" : "aspect-[4/3]")}>
+          <Image src={artist.photo} alt={artist.name} fill sizes="(min-width: 1024px) 33vw, 90vw" className="object-cover" style={{ filter: "url(#emerald-duotone) contrast(1.05)" }} />
+          <div aria-hidden className="absolute inset-0 opacity-20 mix-blend-multiply [background-image:radial-gradient(rgb(10_18_14)_1px,transparent_1.4px)] [background-size:4px_4px]" />
         </div>
       ) : null}
 
       <div className={cn("relative flex flex-1 flex-col p-6 md:p-8", featured && "md:justify-between")}>
-        <div aria-hidden className="zellige pointer-events-none absolute inset-0 opacity-[0.09] [mask-image:linear-gradient(to_bottom,transparent,black)]" />
+        <div aria-hidden className="zellige pointer-events-none absolute inset-0 opacity-[0.08] [mask-image:linear-gradient(to_bottom,transparent,black)]" />
         <div className="relative flex items-start justify-between gap-4">
           <p className="kicker">{types}</p>
-          <Icon size={featured ? 64 : 52} className="shrink-0 text-emerald-300/80 transition-transform duration-500 group-hover:-rotate-6" />
+          <Icon size={featured ? 64 : 52} className="shrink-0 text-emerald-500 transition-transform duration-500 group-hover:-rotate-6" />
         </div>
-        <h3 className={cn("relative mt-auto pt-10 text-white", featured ? "text-[clamp(2.75rem,6vw,5.5rem)]" : "text-[clamp(2rem,3.2vw,2.6rem)]")}>
+        <h3 className={cn("relative mt-auto pt-10 text-ink", featured ? "text-[clamp(2.75rem,6vw,5.5rem)]" : "text-[clamp(2rem,3.2vw,2.6rem)]")}>
           <NameLines name={artist.name} />
         </h3>
-        {artist.project ? <p className="relative mt-2 text-lg font-medium text-emerald-300">({artist.project})</p> : null}
-        {artist.alias ? <p className="relative text-sm text-mist">{artist.alias}</p> : null}
-        {featured ? <p className="relative mt-5 max-w-md text-mist">{t("artistsPage.featuredText")}</p> : null}
-        <p className="relative mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-forest-700 pt-5 text-sm">
-          <span className="font-semibold text-white">{t(`disciplines.${artist.discipline}`)}</span>
-          <span className="text-mist">
+        {artist.project ? <p className="relative mt-2 text-lg font-medium text-emerald-700">({artist.project})</p> : null}
+        {artist.alias ? <p className="relative text-sm text-slate">{artist.alias}</p> : null}
+        {featured ? <p className="relative mt-5 max-w-md text-slate">{t("artistsPage.featuredText")}</p> : null}
+        <p className="relative mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/[0.08] pt-5 text-sm">
+          <span className="font-semibold text-ink">{t(`disciplines.${artist.discipline}`)}</span>
+          <span className="text-slate">
             {t(`days.${artist.dayId}.weekday`)} {t(`days.${artist.dayId}.date`).split(" ")[0]} · {slotLabel(session.slot, locale, { day: t("dayparts.day"), evening: t("dayparts.evening") })}
           </span>
         </p>

@@ -24,10 +24,10 @@ export const eventSource = {
     "admission_fr": "Entrée 100 % gratuite sur inscription (places limitées)",
     "admission_ar": "الدخول مجاني 100% بالتسجيل المسبق (الأماكن محدودة)",
     "registration_url": "https://forms.gle/Q7gzqAjLJxaBPAsV7",
-    "expected_visitors": 2000
+    "expected_visitors": 1000
   },
   "project_presentation": {
-    "summary_fr": "Après le succès de sa première édition à Constantine, GuitarNA Expo s'installe à Alger, au Palais de la Culture Moufdi Zakaria (Kouba), en ouverture de l'année culturelle 2027 (week-end précédant Yennayer). Pendant trois jours, le salon réunit 2 000 visiteurs prévus autour de la guitare, de la lutherie, de l'audio, de l'artisanat et de l'économie créative en Algérie.",
+    "summary_fr": "Après le succès de sa première édition à Constantine, GuitarNA Expo s'installe à Alger, au Palais de la Culture Moufdi Zakaria (Kouba), en ouverture de l'année culturelle 2027 (week-end précédant Yennayer). Pendant trois jours, le salon réunit 1 000 visiteurs prévus autour de la guitare, de la lutherie, de l'audio, de l'artisanat et de l'économie créative en Algérie.",
     "summary_ar": "بعد نجاح الطبعة الأولى بقسنطينة، تحطّ GuitarNA Expo رحالها بالجزائر العاصمة في قصر الثقافة مفدي زكريا (القبة) أيام 07، 08 و09 جانفي 2027. يجمع الصالون لمدة ثلاثة أيام عشاق الغيتار، صانعي الآلات الوترية، المحترفين والجمهور العريض في تظاهرة ثقافية مجانية 100%.",
     "pillars": [
       {

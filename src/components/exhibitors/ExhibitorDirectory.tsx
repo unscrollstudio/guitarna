@@ -25,29 +25,29 @@ export function ExhibitorDirectory() {
             onClick={() => setFilter(c)}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
-              filter === c ? "border-emerald-300 bg-emerald-300 text-forest-900" : "border-forest-700 text-mist hover:border-emerald-300 hover:text-white",
+              filter === c ? "border-emerald-500 bg-emerald-500 text-white" : "border-mint-200 bg-mint-100 text-ink hover:border-emerald-500",
             )}
           >
             {t(`exhibitorsPage.filters.${c}`)}
           </button>
         ))}
       </div>
-      <p className="mb-6 text-sm text-mist" aria-live="polite">{t("exhibitorsPage.count", { count: list.length })}</p>
+      <p className="mb-6 text-sm text-slate" aria-live="polite">{t("exhibitorsPage.count", { count: list.length })}</p>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((ex) => (
           <li key={ex.id}>
-            <article className="card flex h-full items-center gap-5 p-5">
-              <div className="shrink-0 rounded-xl bg-white p-1.5">
+            <article className="card card-hover flex h-full items-center gap-5 p-5">
+              <div className="shrink-0 rounded-xl border border-ink/[0.08] bg-white p-1.5">
                 <div className={cn("relative size-20 overflow-hidden rounded-lg", surface[ex.logoSurface])}>
                   <Image src={ex.logo} alt={`${ex.name} logo`} fill sizes="80px" className="object-contain p-1.5" />
                 </div>
               </div>
               <div className="min-w-0">
                 <h3 className="text-lg font-bold">{ex.name}</h3>
-                <p className="mt-1 text-sm text-mist">{t(`roles.${ex.id}`)}</p>
+                <p className="mt-1 text-sm text-slate">{t(`roles.${ex.id}`)}</p>
                 <p className="mt-2 flex flex-wrap gap-1.5">
                   {ex.categories.map((c) => (
-                    <span key={c} className="rounded-full bg-forest-700 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                    <span key={c} className="rounded-full bg-mint-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                       {t(`exhibitorsPage.filters.${c}`)}
                     </span>
                   ))}

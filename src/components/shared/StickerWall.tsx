@@ -18,7 +18,8 @@ function rotationFor(id: string) {
 }
 
 /**
- * Exhibitor logos as white die-cut stickers on a dark flight-case.
+ * Exhibitor logos as white die-cut stickers on a dark flight-case (a physical object: it keeps
+ * its own dark colour as a rounded forest-800 panel inside the light section).
  * Each logo sits on an inner print field that matches its own file background,
  * so no logo is altered. The visual wall is decorative; an accessible list follows.
  */
@@ -28,12 +29,12 @@ export async function StickerWall({ locale, className }: { locale: string; class
     <div className={className}>
       <div
         aria-hidden
-        className="relative overflow-hidden rounded-[1.75rem] border border-forest-700 bg-forest-950 p-6 shadow-[inset_0_0_0_6px_rgb(16_28_22),inset_0_0_0_7px_rgb(255_255_255/0.05)] sm:p-10"
+        className="on-dark relative overflow-hidden rounded-[1.75rem] border border-forest-700 bg-forest-800 p-6 text-white shadow-[inset_0_0_0_6px_rgb(10_18_14),inset_0_0_0_7px_rgb(255_255_255/0.05),0_30px_60px_-30px_rgb(10_18_14/0.55)] sm:p-10"
       >
         {/* flight-case texture + corners */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1.3px)] [background-size:9px_9px]" />
         {["start-3 top-3", "end-3 top-3", "start-3 bottom-3", "end-3 bottom-3"].map((p) => (
-          <span key={p} className={`pointer-events-none absolute ${p} size-9 rounded-lg border border-white/10 bg-forest-800`}>
+          <span key={p} className={`pointer-events-none absolute ${p} size-9 rounded-lg border border-white/10 bg-forest-700`}>
             <span className="absolute inset-0 m-auto size-1.5 rounded-full bg-white/20" />
           </span>
         ))}

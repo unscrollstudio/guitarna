@@ -6,7 +6,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 export default async function LocaleNotFound() {
   const t = await getTranslations("notFound");
   return (
-    <section className="grain relative flex min-h-[80svh] overflow-hidden items-center bg-forest-900 pt-[var(--header-h)]">
+    <section className="on-paper grain relative flex min-h-[80svh] items-center overflow-hidden pt-[var(--header-h)]">
       <div aria-hidden className="spotlight -top-20 start-1/2 h-[480px] w-[640px] -translate-x-1/2" />
       <div className="container-x relative py-20">
         <p className="kicker">{t("kicker")}</p>

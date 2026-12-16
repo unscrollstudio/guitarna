@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 
 export const inputCls =
-  "block w-full rounded-xl border border-forest-700 bg-forest-950 px-4 text-white placeholder:text-mist/60 transition-colors hover:border-forest-600 focus:border-emerald-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 aria-[invalid=true]:border-crimson-300";
+  "block w-full rounded-xl border border-ink/15 bg-white px-4 text-ink placeholder:text-slate transition-colors hover:border-ink/30 focus:border-emerald-700 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 aria-[invalid=true]:border-crimson-500/40";
 
 export function useErrorText() {
   const t = useTranslations("forms.errors");
@@ -17,9 +17,9 @@ export function useErrorText() {
 
 function Label({ htmlFor, children, required, optionalLabel }: { htmlFor?: string; children: ReactNode; required?: boolean; optionalLabel?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-white">
+    <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-ink">
       {children}
-      {required ? <span aria-hidden className="ms-1 text-emerald-300">*</span> : optionalLabel ? <span className="ms-1.5 font-normal text-mist">({optionalLabel})</span> : null}
+      {required ? <span aria-hidden className="ms-1 text-emerald-700">*</span> : optionalLabel ? <span className="ms-1.5 font-normal text-slate">({optionalLabel})</span> : null}
     </label>
   );
 }
@@ -27,7 +27,7 @@ function Label({ htmlFor, children, required, optionalLabel }: { htmlFor?: strin
 export function ErrorText({ id, text }: { id: string; text?: string }) {
   if (!text) return null;
   return (
-    <p id={id} className="mt-2 flex items-center gap-1.5 text-sm font-medium text-crimson-300">
+    <p id={id} className="mt-2 flex items-center gap-1.5 text-sm font-medium text-crimson-700">
       <span aria-hidden>!</span>
       {text}
     </p>
@@ -44,7 +44,7 @@ export function TextField({ label, error, hint, required, className, ...props }:
     <div className={className}>
       <Label htmlFor={id} required={required} optionalLabel={required ? undefined : t("optional")}>{label}</Label>
       <input id={id} aria-invalid={error ? true : undefined} aria-required={required || undefined} aria-describedby={describedBy} className={cn(inputCls, "h-12")} {...props} />
-      {hint ? <p id={`${id}-h`} className="mt-1.5 text-xs text-mist">{hint}</p> : null}
+      {hint ? <p id={`${id}-h`} className="mt-1.5 text-xs text-slate">{hint}</p> : null}
       <ErrorText id={`${id}-e`} text={error} />
     </div>
   );
@@ -58,7 +58,7 @@ export function TextArea({ label, error, hint, required, className, ...props }: 
     <div className={className}>
       <Label htmlFor={id} required={required} optionalLabel={required ? undefined : t("optional")}>{label}</Label>
       <textarea id={id} rows={4} aria-invalid={error ? true : undefined} aria-required={required || undefined} aria-describedby={describedBy} className={cn(inputCls, "min-h-28 py-3")} {...props} />
-      {hint ? <p id={`${id}-h`} className="mt-1.5 text-xs text-mist">{hint}</p> : null}
+      {hint ? <p id={`${id}-h`} className="mt-1.5 text-xs text-slate">{hint}</p> : null}
       <ErrorText id={`${id}-e`} text={error} />
     </div>
   );
@@ -96,7 +96,7 @@ export function SelectField({
             </option>
           ))}
         </select>
-        <svg aria-hidden className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-mist" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <svg aria-hidden className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="m4 6 4 4 4-4" />
         </svg>
       </div>
@@ -125,11 +125,11 @@ export function ChipGroup({
   const t = useTranslations("forms");
   return (
     <fieldset className={className} aria-describedby={[hint ? `${id}-h` : null, error ? `${id}-e` : null].filter(Boolean).join(" ") || undefined} aria-invalid={error ? true : undefined}>
-      <legend className="mb-2 text-sm font-semibold text-white">
+      <legend className="mb-2 text-sm font-semibold text-ink">
         {legend}
-        {required ? <span aria-hidden className="ms-1 text-emerald-300">*</span> : <span className="ms-1.5 font-normal text-mist">({t("optional")})</span>}
+        {required ? <span aria-hidden className="ms-1 text-emerald-700">*</span> : <span className="ms-1.5 font-normal text-slate">({t("optional")})</span>}
       </legend>
-      {hint ? <p id={`${id}-h`} className="-mt-1 mb-3 text-xs text-mist">{hint}</p> : null}
+      {hint ? <p id={`${id}-h`} className="-mt-1 mb-3 text-xs text-slate">{hint}</p> : null}
       <div className="flex flex-wrap gap-2">{children}</div>
       <ErrorText id={`${id}-e`} text={error} />
     </fieldset>
@@ -138,10 +138,10 @@ export function ChipGroup({
 
 export function Chip({ label, ...props }: { label: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label className="relative inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-forest-700 bg-forest-950 px-4 py-2.5 text-sm font-semibold text-mist transition-colors hover:border-forest-600 has-[:checked]:border-emerald-300 has-[:checked]:bg-emerald-300/10 has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-emerald-300">
+    <label className="relative inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2.5 text-sm font-semibold text-slate transition-colors hover:border-ink/30 has-[:checked]:border-emerald-700 has-[:checked]:bg-mint-100 has-[:checked]:text-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-emerald-700">
       <input type="checkbox" className="peer sr-only" {...props} />
-      <span aria-hidden className="grid size-4 place-items-center rounded-[5px] border border-mist/60 peer-checked:border-emerald-300 peer-checked:bg-emerald-300 peer-checked:[&>svg]:opacity-100">
-        <svg className="size-3 text-forest-900 opacity-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <span aria-hidden className="grid size-4 place-items-center rounded-[5px] border border-ink/30 bg-white peer-checked:border-emerald-700 peer-checked:bg-emerald-700 peer-checked:[&>svg]:opacity-100">
+        <svg className="size-3 text-white opacity-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2">
           <path d="m2.5 6.5 2.2 2.2L9.5 3.8" />
         </svg>
       </span>
@@ -160,10 +160,10 @@ export function CheckboxRow({ label, error, ...props }: { label: ReactNode; erro
           type="checkbox"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-e` : undefined}
-          className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-emerald-500"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-emerald-700"
           {...props}
         />
-        <label htmlFor={id} className="text-sm leading-relaxed text-mist [&_a]:font-semibold [&_a]:text-emerald-300 [&_a]:underline">
+        <label htmlFor={id} className="text-sm leading-relaxed text-slate [&_a]:font-semibold [&_a]:text-emerald-700 [&_a]:underline">
           {label}
         </label>
       </div>

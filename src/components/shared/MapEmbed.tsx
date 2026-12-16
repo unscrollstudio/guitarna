@@ -9,7 +9,7 @@ export function MapEmbed() {
   const t = useTranslations("venue");
   const [load, setLoad] = useState(false);
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] border border-forest-700 bg-forest-800 lg:aspect-auto lg:h-full lg:min-h-[28rem]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] border border-mint-200 bg-mint-100 shadow-[var(--shadow-card)] lg:aspect-auto lg:h-full lg:min-h-[28rem]">
       {load ? (
         <iframe
           title={t("mapTitle")}
@@ -21,16 +21,16 @@ export function MapEmbed() {
         />
       ) : (
         <>
-          <div aria-hidden className="zellige absolute inset-0 opacity-25" />
+          <div aria-hidden className="zellige absolute inset-0 opacity-[0.09]" />
           <div aria-hidden className="spotlight start-1/2 top-1/2 size-80 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2" />
           <div className="relative flex size-full flex-col items-center justify-center gap-5 p-8 text-center">
-            <span className="grid size-16 place-items-center rounded-full border border-emerald-300/50 bg-forest-900 text-emerald-300">
+            <span className="grid size-16 place-items-center rounded-full border border-emerald-500/40 bg-white text-emerald-700 shadow-[var(--shadow-card)]">
               <PinIcon size={28} />
             </span>
             <button type="button" className="btn btn-outline" onClick={() => setLoad(true)}>
               {t("loadMap")}
             </button>
-            <p className="max-w-xs text-sm text-mist">{t("mapNote")}</p>
+            <p className="max-w-xs text-sm text-slate">{t("mapNote")}</p>
           </div>
         </>
       )}

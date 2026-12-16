@@ -21,11 +21,11 @@ export default async function ExhibitorsPage({ params }: { params: Promise<{ loc
   return (
     <>
       <PageHero kicker={t("exhibitorsPage.kicker")} titleA={t("exhibitorsPage.titleA")} titleB={t("exhibitorsPage.titleB")} intro={t("exhibitorsPage.intro")} />
-      <section className="grain bg-forest-900 pb-16 pt-10 md:pb-24">
+      <section className="bg-white pb-16 pt-10 md:pb-24">
         <div className="container-x">
           <StickerWall locale={locale} />
-          <div className="mt-6 flex items-center gap-4 rounded-2xl border border-forest-700 bg-forest-800/60 p-5">
-            <div className="grid size-16 shrink-0 place-items-center rounded-xl bg-white p-1.5">
+          <div className="card mt-6 flex items-center gap-4 !rounded-2xl p-5">
+            <div className="grid size-16 shrink-0 place-items-center rounded-xl border border-ink/[0.08] bg-white p-1.5">
               <Image src={venue.logo} alt="" width={44} height={56} className="h-full w-auto" />
             </div>
             <div>
@@ -35,7 +35,7 @@ export default async function ExhibitorsPage({ params }: { params: Promise<{ loc
           </div>
         </div>
       </section>
-      <section aria-labelledby="dir-title" className="grain bg-forest-950 section-y">
+      <section aria-labelledby="dir-title" className="on-paper grain relative section-y">
         <div className="container-x">
           <h2 id="dir-title" className="display display-m mb-10"><b>{t("exhibitorsPage.directory")}</b></h2>
           <ExhibitorDirectory />

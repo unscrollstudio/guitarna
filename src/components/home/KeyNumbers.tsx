@@ -1,46 +1,71 @@
+import type { ComponentType, SVGProps } from "react";
 import { getTranslations } from "next-intl/server";
 import { event, exhibitors } from "@/content/event";
 import { CountUp } from "@/components/ui/CountUp";
-import { FretDot } from "@/components/ui/FretDot";
+import { CrowdIcon, EditionIcon, GuitarStandIcon } from "@/components/ui/icons";
 
-/** Key numbers, separated by fret wires, with fret-inlay dots under the 3rd and 5th "frets". */
+type Icon = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
+
+/**
+ * Key numbers, ECSEL-style: three white cards, each with an emerald gradient icon tile,
+ * a big number and a label, centred. Our touch: one thin guitar string runs behind the cards
+ * (ink 10%, the middle segment emerald); hovering a card lifts it and plucks its segment once.
+ *
+ * Mobile: the cards stack (16px gap) rather than scroll sideways, so all three figures are
+ * visible without a hidden swipe; the string only shows once the cards sit in a row (md+).
+ */
 export async function KeyNumbers({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "stats" });
-  const items: { v: number; label: string; prefix?: string; suffix?: string }[] = [
-    { v: event.expectedVisitors, label: t("visitors") },
-    { v: event.dates.length, label: t("days") },
-    { v: event.masterclassCount, label: t("masterclasses") },
-    { v: exhibitors.length, label: t("exhibitors") },
-    { v: event.communityFollowers, label: t("followers"), prefix: "+" },
-    { v: event.entryPriceDA, label: t("entry"), suffix: " DA" },
+  const ordinal = t("editionSuffix"); // "nd" (en), "e" (fr), "" (ar: plain "2")
+  const items: { v: number; label: string; Icon: Icon; plus?: boolean; ordinal?: string }[] = [
+    { v: event.expectedVisitors, label: t("visitors"), Icon: CrowdIcon, plus: true },
+    { v: exhibitors.length, label: t("exhibitors"), Icon: GuitarStandIcon },
+    { v: event.editionNumber, label: t("edition"), Icon: EditionIcon, ordinal },
   ];
+
   return (
-    <section aria-labelledby="stats-title" className="grain relative bg-forest-900 py-16 md:py-24">
+    <section aria-labelledby="stats-title" className="on-paper grain relative overflow-hidden py-16 md:py-24">
+      <div aria-hidden className="zellige pointer-events-none absolute inset-0 opacity-[0.07]" />
       <h2 id="stats-title" className="sr-only">{t("title")}</h2>
-      <div className="container-x">
+      <div className="container-x relative">
         <p className="kicker mb-10 flex items-center gap-3">
           <span aria-hidden className="inline-block h-px w-8 bg-current opacity-70" />
           {t("kicker")}
         </p>
-        <dl className="grid grid-cols-2 gap-y-4 md:grid-cols-3">
-          {items.map((it, i) => (
-            <div
-              key={i}
-              className="relative flex min-w-0 flex-col-reverse gap-3 border-s-2 border-white/12 px-4 pb-10 pt-2 sm:px-6 md:px-8 xl:px-10"
-              style={{ borderInlineStartColor: "rgb(255 255 255 / 0.14)" }}
-            >
-              <dt className="text-sm font-medium text-mist">{it.label}</dt>
-              <dd className="text-[clamp(2.1rem,6.2vw,5.25rem)] font-black leading-none tracking-[-0.04em] text-white">
-                <CountUp value={it.v} locale={locale} prefix={it.prefix} suffix={it.suffix} />
-              </dd>
-              {i === 2 || i === 4 ? (
-                <span className="absolute bottom-2 start-1/2 text-emerald-500 rtl:translate-x-1/2 ltr:-translate-x-1/2">
-                  <FretDot />
-                </span>
-              ) : null}
-            </div>
-          ))}
-        </dl>
+
+        <div className="stats relative">
+          {/* The string: one segment per card, extending across the gaps and out to the page edges. */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(3rem+34px)] hidden grid-cols-3 gap-6 md:grid">
+            {items.map((_, i) => (
+              <span
+                key={i}
+                className={`stat-seg stat-seg-${i + 1} ${i === 1 ? "bg-emerald-500/60" : "bg-ink/10"}`}
+                style={{
+                  marginInlineStart: i === 0 ? "calc(var(--gutter) * -1)" : "-0.75rem",
+                  marginInlineEnd: i === items.length - 1 ? "calc(var(--gutter) * -1)" : "-0.75rem",
+                }}
+              />
+            ))}
+          </div>
+
+          <dl className="relative grid gap-4 md:grid-cols-3 md:gap-6">
+            {items.map(({ v, label, Icon, plus, ordinal: ord }, i) => (
+              // dt first in the DOM (label), shown under the number via flex-col-reverse.
+              <div key={i} className="stat-card card card-hover relative flex flex-col-reverse items-center gap-3 !rounded-3xl px-6 py-10 text-center md:py-12">
+                <dt className="text-base font-medium text-slate">{label}</dt>
+                <dd className="flex flex-col items-center">
+                  <span aria-hidden className="stat-tile mb-6 grid size-[68px] place-items-center rounded-2xl text-white">
+                    <Icon size={32} />
+                  </span>
+                  <span className="stat-number">
+                    <CountUp value={v} locale={locale} suffix={plus ? "+" : ""} />
+                    {ord ? <sup className="stat-ord">{ord}</sup> : null}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

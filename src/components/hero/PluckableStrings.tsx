@@ -10,11 +10,14 @@ import { cn } from "@/lib/cn";
  * - SSR renders static strings (CSS), so first paint / LCP never waits for the canvas.
  * - The canvas mounts on idle, reads the static strings' positions and takes over.
  * - prefers-reduced-motion: the static strings stay, no canvas, no listeners.
+ * Light theme: ink strings at 18–28% (thicker = darker), the G string emerald-500, a soft emerald glow when plucked.
  * Decorative: aria-hidden.
  */
 
 const THICK = [2.1, 1.75, 1.45, 1.15, 0.95, 0.8];
 const EMERALD = 3; // the G string glows emerald
+/** Rest opacity per string: thickest (low E) darkest. */
+const INK_ALPHA = [0.28, 0.26, 0.24, 0.22, 0.2, 0.18];
 const VISUAL_HZ = [6.5, 7.6, 8.8, 10.2, 11.6, 13.2];
 const TAU = 0.75; // s, decay time
 
@@ -96,11 +99,11 @@ export function PluckableStrings({ className }: { className?: string }) {
         if (s.mode === "vib") energy = (Math.abs(s.amp) * Math.exp(-(now - s.t0) / 1000 / TAU)) / maxBend;
         energy = Math.min(1, energy);
         const isEm = i === EMERALD;
-        const alpha = isEm ? 0.5 + energy * 0.5 : 0.14 + i * 0.01 + energy * 0.5;
-        ctx.strokeStyle = isEm ? `rgba(76,195,138,${alpha})` : `rgba(255,255,255,${alpha})`;
+        const alpha = isEm ? 0.6 + energy * 0.4 : INK_ALPHA[i]! + energy * 0.3;
+        ctx.strokeStyle = isEm ? `rgba(0,135,68,${alpha})` : `rgba(10,18,14,${alpha})`;
         ctx.lineWidth = THICK[i]! + energy * 0.6;
-        ctx.shadowBlur = energy > 0.05 ? 10 * energy : 0;
-        ctx.shadowColor = isEm ? "rgba(76,195,138,0.9)" : "rgba(160,255,205,0.6)";
+        ctx.shadowBlur = energy > 0.05 ? 12 * energy : 0;
+        ctx.shadowColor = isEm ? "rgba(0,135,68,0.55)" : "rgba(0,135,68,0.35)";
         ctx.beginPath();
         for (let k = 0; k <= steps; k++) {
           const x = (k / steps) * W;
@@ -300,7 +303,7 @@ export function PluckableStrings({ className }: { className?: string }) {
             className="block w-full"
             style={{
               height: t,
-              background: i === EMERALD ? "rgba(76,195,138,0.5)" : `rgba(255,255,255,${0.14 + i * 0.01})`,
+              background: i === EMERALD ? "rgba(0,135,68,0.6)" : `rgba(10,18,14,${INK_ALPHA[i]})`,
             }}
           />
         ))}

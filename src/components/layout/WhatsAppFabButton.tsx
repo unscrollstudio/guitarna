@@ -46,9 +46,23 @@ export function WhatsAppFabButton({ href, label }: { href: string; label: string
     const mo = new MutationObserver(schedule);
     const main = document.getElementById("main");
     if (main) mo.observe(main, { childList: true, subtree: true });
+    // Buttons can also move with no scroll and no DOM change: a web-font swap re-wraps text,
+    // an image or the page finishes loading, an entrance animation ends. Re-check on all of these.
+    const ro = new ResizeObserver(schedule);
+    if (main) ro.observe(main);
+    let alive = true;
+    document.fonts?.ready.then(() => alive && schedule());
+    window.addEventListener("load", schedule);
+    document.addEventListener("animationend", schedule, true);
+    document.addEventListener("transitionend", schedule, true);
     return () => {
+      alive = false;
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+      document.removeEventListener("animationend", schedule, true);
+      document.removeEventListener("transitionend", schedule, true);
+      ro.disconnect();
       mo.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
@@ -65,7 +79,7 @@ export function WhatsAppFabButton({ href, label }: { href: string; label: string
         aria-hidden={aside || undefined}
         tabIndex={aside ? -1 : undefined}
         className={cn(
-          "inline-flex size-14 items-center justify-center rounded-full bg-forest-800 text-emerald-300 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.6),0_0_0_1px_rgb(76_195_138/0.35)] transition-[opacity,transform,color] duration-200 hover:scale-105 hover:text-white",
+          "inline-flex size-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_14px_30px_-10px_rgb(0_107_54/0.6),0_2px_6px_-2px_rgb(10_18_14/0.25)] transition-[opacity,transform,background-color] duration-200 hover:scale-105 hover:bg-emerald-700",
           aside && "pointer-events-none scale-90 opacity-0",
         )}
       >

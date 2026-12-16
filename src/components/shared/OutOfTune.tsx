@@ -26,7 +26,7 @@ export function OutOfTune() {
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
           />
         ) : (
-          <line key={i} x1={0} x2={600} y1={y} y2={y} stroke="rgb(255 255 255 / 0.28)" strokeWidth={1 + (5 - i) * 0.35} />
+          <line key={i} x1={0} x2={600} y1={y} y2={y} stroke="rgb(10 18 14 / 0.26)" strokeWidth={1 + (5 - i) * 0.35} />
         ),
       )}
     </svg>

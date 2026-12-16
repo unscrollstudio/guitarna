@@ -3,16 +3,17 @@ import { Link } from "@/i18n/navigation";
 import { artists } from "@/content/event";
 import { ArtistCard, DuotoneDefs } from "@/components/shared/ArtistCard";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
-import { SectionHead } from "@/components/ui/Section";
+import { SectionHead, toneClass, type Tone } from "@/components/ui/Section";
+import { cn } from "@/lib/cn";
 import { ArrowIcon } from "@/components/ui/icons";
 
 /** Horizontal scroll-snap row of artist cards (behind features.showArtists). */
-export async function ArtistsRow({ locale }: { locale: string }) {
+export async function ArtistsRow({ locale, tone = "paper" }: { locale: string; tone?: Tone }) {
   const t = await getTranslations({ locale });
   const order = ["mehdi", "nazim", "yani", "bbblues", "kamal", "lotfi", "rainarai"];
   const list = order.map((id) => artists.find((a) => a.id === id)!);
   return (
-    <section aria-labelledby="artists-preview" className="grain relative overflow-hidden bg-forest-950 section-y">
+    <section aria-labelledby="artists-preview" className={cn("relative overflow-hidden section-y", toneClass(tone))}>
       <DuotoneDefs />
       <div className="container-x">
         <SectionHead

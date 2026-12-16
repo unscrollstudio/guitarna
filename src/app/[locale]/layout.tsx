@@ -30,8 +30,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0A120E",
-  colorScheme: "dark",
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -64,7 +64,7 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${plexArabic.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-forest-900">
+      <body className="min-h-dvh bg-white text-ink">
         <NextIntlClientProvider>
           <SmoothScroll />
           <Header />

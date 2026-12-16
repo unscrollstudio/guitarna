@@ -34,10 +34,10 @@ export function ContactForm() {
       </div>
       <TextField label={t("fields.subject")} required error={err(errors.subject)} {...register("subject")} />
       <TextArea label={t("fields.message")} required rows={6} error={err(errors.message)} {...register("message")} />
-      <p className="text-sm text-mist">
+      <p className="text-sm text-slate">
         {t.rich("contactPrivacy", {
           link: (chunks) => (
-            <Link href="/privacy" className="font-semibold text-emerald-300 underline underline-offset-2 hover:text-white">
+            <Link href="/privacy" className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-ink">
               {chunks}
             </Link>
           ),

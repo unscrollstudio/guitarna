@@ -32,14 +32,14 @@ export default async function ExhibitPage({ params }: { params: Promise<{ locale
         </div>
       </PageHero>
 
-      <Section tone="darker">
+      <Section tone="white">
         <div className="container-x">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {why.map((w, i) => (
               <li key={w.title} className="card relative p-6 md:p-7">
-                <span className="tabular text-sm font-bold text-emerald-300" dir="ltr">0{i + 1}</span>
+                <span className="tabular text-sm font-bold text-emerald-700" dir="ltr">0{i + 1}</span>
                 <h2 className="mt-6 text-xl font-black tracking-tight">{w.title}</h2>
-                <p className="mt-2 text-mist">{w.text}</p>
+                <p className="mt-2 text-slate">{w.text}</p>
               </li>
             ))}
           </ul>
@@ -55,36 +55,37 @@ export default async function ExhibitPage({ params }: { params: Promise<{ locale
             <ul className="divide-y divide-ink/10 border-y border-ink/10">
               {who.map((w) => (
                 <li key={w} className="flex items-center gap-4 py-4 text-lg font-semibold">
-                  <FretDot />
+                  <FretDot className="text-emerald-500" />
                   {w}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="self-start rounded-[1.75rem] bg-forest-900 p-7 text-white md:p-9">
+          <div className="card relative self-start overflow-hidden !rounded-[1.75rem] p-7 md:p-9">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-emerald-500" />
             <h2 className="text-2xl font-black tracking-tight">{t("exhibitPage.practicalTitle")}</h2>
-            <dl className="mt-6 divide-y divide-forest-700">
+            <dl className="mt-6 divide-y divide-ink/10">
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-                <dt className="text-mist">{t("exhibitPage.setup")}</dt>
+                <dt className="text-slate">{t("exhibitPage.setup")}</dt>
                 <dd className="font-bold">{t("exhibitPage.setupDate")}</dd>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-                <dt className="text-mist">{t("exhibitPage.openDays")}</dt>
+                <dt className="text-slate">{t("exhibitPage.openDays")}</dt>
                 <dd className="font-bold">
                   {t("common.dateRangeLong")}
                 </dd>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-                <dt className="text-mist">{t("exhibitPage.teardown")}</dt>
+                <dt className="text-slate">{t("exhibitPage.teardown")}</dt>
                 <dd className="font-bold">{t("exhibitPage.teardownDate")}</dd>
               </div>
             </dl>
-            <p className="mt-6 text-sm text-mist">{t("common.venueFull")}</p>
+            <p className="mt-6 text-sm text-slate">{t("common.venueFull")}</p>
           </div>
         </div>
       </Section>
 
-      <Section tone="dark" id="apply">
+      <Section tone="white" id="apply">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
           <FormPanel title={t("exhibitPage.formTitle")} intro={t("exhibitPage.formIntro")}>
             <ExhibitorForm />

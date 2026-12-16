@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 const channelNo: Record<(typeof channels)[number], string> = { signage: "01", video: "02", web: "03", press: "04" };
+/** Audience bar segments: charter greens + ink, distinguishable on mint. */
+const audienceTone = ["bg-emerald-500", "bg-emerald-700", "bg-ink"];
 
 export default async function PartnersPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -46,7 +48,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
       </PageHero>
 
       {/* channels + audience */}
-      <Section tone="darker" labelledBy="channels-h">
+      <Section tone="white" labelledBy="channels-h">
         <div className="container-x">
           <SectionHead kicker="360°">
             <DisplayTitle as="h2" id="channels-h" className="display-l" parts={[{ text: t(`${P}.channelsTitle`), bold: true }]} />
@@ -55,13 +57,13 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
             {channels.map((c) => (
               <article key={c} className="card p-6 md:p-8">
                 <div className="flex items-baseline gap-4">
-                  <span className="tabular text-sm font-bold text-emerald-300" dir="ltr">{channelNo[c]}</span>
+                  <span className="tabular text-sm font-bold text-emerald-700" dir="ltr">{channelNo[c]}</span>
                   <h3 className="text-xl font-black tracking-tight md:text-2xl">{t(`${P}.channels.${c}.title`)}</h3>
                 </div>
                 <ul className="mt-5 grid gap-2.5">
                   {(t.raw(`${P}.channels.${c}.items`) as string[]).map((it) => (
-                    <li key={it} className="flex items-start gap-3 text-mist">
-                      <CheckIcon size={16} className="mt-1 shrink-0 text-emerald-300" />
+                    <li key={it} className="flex items-start gap-3 text-slate">
+                      <CheckIcon size={16} className="mt-1 shrink-0 text-emerald-700" />
                       {it}
                     </li>
                   ))}
@@ -70,24 +72,24 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
             ))}
           </div>
 
-          <div className="mt-6 rounded-[1.5rem] border border-forest-700 bg-forest-900 p-6 md:p-8">
+          <div className="mt-6 rounded-[1.5rem] border border-mint-200 bg-mint-100 p-6 md:p-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="kicker">{t(`${P}.audience`)}</p>
-                <p className="mt-2 text-mist">{t(`${P}.audienceTotal`)}</p>
+                <p className="mt-2 text-slate">{t(`${P}.audienceTotal`)}</p>
               </div>
               <p className="tabular text-4xl font-black tracking-tight md:text-5xl" dir="ltr">+{formatNumber(event.communityFollowers, locale)}</p>
             </div>
-            <div className="mt-6 flex h-3 overflow-hidden rounded-full bg-forest-700" aria-hidden>
+            <div className="mt-6 flex h-3 overflow-hidden rounded-full bg-mint-200" aria-hidden>
               {audience.map((a, i) => (
-                <span key={a.id} style={{ width: `${(a.n / total) * 100}%` }} className={cn(i === 0 ? "bg-emerald-500" : i === 1 ? "bg-emerald-300" : "bg-paper", i > 0 && "border-s-2 border-forest-900")} />
+                <span key={a.id} style={{ width: `${(a.n / total) * 100}%` }} className={cn(audienceTone[i], i > 0 && "border-s-2 border-mint-100")} />
               ))}
             </div>
             <ul className="mt-5 grid gap-3 sm:grid-cols-3">
               {audience.map((a, i) => (
                 <li key={a.id} className="flex items-center gap-3">
-                  <span aria-hidden className={cn("size-2.5 rounded-full", i === 0 ? "bg-emerald-500" : i === 1 ? "bg-emerald-300" : "bg-paper")} />
-                  <a.Icon size={18} className="text-mist" />
+                  <span aria-hidden className={cn("size-2.5 rounded-full", audienceTone[i])} />
+                  <a.Icon size={18} className="text-slate" />
                   <span className="font-semibold">{a.label}</span>
                   <span className="tabular ms-auto font-bold sm:ms-0" dir="ltr">{formatNumber(a.n, locale)}</span>
                 </li>
@@ -109,17 +111,18 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
               <article
                 key={pk.id}
                 className={cn(
-                  "relative flex flex-col rounded-[1.75rem] p-7 md:p-8",
-                  pk.highlighted ? "bg-forest-900 text-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] lg:-my-4 lg:py-12" : "border border-ink/10 bg-white",
+                  "card relative flex flex-col !rounded-[1.75rem] p-7 md:p-8",
+                  // Premium: 2px emerald border + mint wash + "Recommended" ticket label.
+                  pk.highlighted && "!border-2 !border-emerald-500 !bg-mint-100 shadow-[0_30px_60px_-30px_rgb(0_107_54/0.45)] lg:-my-4 lg:py-12",
                 )}
               >
                 {pk.highlighted ? (
                   <span className="ticket-label absolute -top-3.5 start-7">{t(`${P}.recommended`)}</span>
                 ) : null}
-                <span aria-hidden className={cn("text-[5rem] font-black leading-none tracking-[-0.05em]", pk.highlighted ? "text-emerald-500" : "text-emerald-700/25")} dir="ltr">{pk.number}</span>
-                <p className={cn("mt-4 text-sm font-bold", pk.highlighted ? "text-emerald-300" : "text-emerald-700")}>{t(`${P}.packs.${pk.id}.label`)}</p>
+                <span aria-hidden className={cn("text-[5rem] font-black leading-none tracking-[-0.05em]", pk.highlighted ? "text-emerald-500" : "text-emerald-500/25")} dir="ltr">{pk.number}</span>
+                <p className="mt-4 text-sm font-bold text-emerald-700">{t(`${P}.packs.${pk.id}.label`)}</p>
                 <h3 className="mt-2 text-2xl font-black tracking-tight">{t(`${P}.packs.${pk.id}.name`)}</h3>
-                <p className={cn("mt-4", pk.highlighted ? "text-mist" : "text-slate")}>{t(`${P}.packs.${pk.id}.focus`)}</p>
+                <p className="mt-4 text-slate">{t(`${P}.packs.${pk.id}.focus`)}</p>
                 <a href="#talk" className={cn("btn btn-sm mt-auto self-start", pk.highlighted ? "btn-primary" : "btn-outline")} style={{ marginTop: "2rem" }}>
                   {t("common.partnerWithUs")}
                 </a>
@@ -129,15 +132,15 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
 
           {/* matrix */}
           <h3 className="mt-20 text-2xl font-black tracking-tight md:text-3xl">{t(`${P}.matrixTitle`)}</h3>
-          <div className="mt-8 hidden overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white md:block">
+          <div className="mt-8 hidden overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white shadow-[var(--shadow-card)] md:block">
             <table className="w-full border-collapse text-start text-sm">
               <caption className="sr-only">{t(`${P}.matrixCaption`)}</caption>
               <thead>
-                <tr className="bg-forest-900 text-white">
-                  <th scope="col" className="w-[16%] p-5 text-start font-semibold text-mist">{t(`${P}.benefit`)}</th>
+                <tr className="bg-mint-100 text-ink">
+                  <th scope="col" className="w-[16%] p-5 text-start font-semibold text-slate">{t(`${P}.benefit`)}</th>
                   {packs.map((pk) => (
-                    <th key={pk.id} scope="col" className={cn("p-5 text-start", pk.highlighted && "bg-emerald-700")}>
-                      <span className="block text-xs font-semibold opacity-80">{t(`${P}.packs.${pk.id}.label`)}</span>
+                    <th key={pk.id} scope="col" className={cn("p-5 text-start", pk.highlighted && "bg-emerald-700 text-white")}>
+                      <span className={cn("block text-xs font-semibold", pk.highlighted ? "text-white" : "text-slate")}>{t(`${P}.packs.${pk.id}.label`)}</span>
                       <span className="mt-1 block text-base font-black">{t(`${P}.packs.${pk.id}.name`)}</span>
                     </th>
                   ))}
@@ -145,10 +148,10 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
               </thead>
               <tbody>
                 {matrixRows.map((r) => (
-                  <tr key={r} className="border-t border-ink/10 align-top">
+                  <tr key={r} className="border-t border-ink/10 align-top even:bg-paper">
                     <th scope="row" className="p-5 text-start font-bold">{t(`${P}.matrix.${r}.label`)}</th>
                     {packs.map((pk) => (
-                      <td key={pk.id} className={cn("p-5 text-slate", pk.highlighted && "bg-emerald-500/5 text-ink")}>{t(`${P}.matrix.${r}.${pk.id}`)}</td>
+                      <td key={pk.id} className={cn("p-5 text-slate", pk.highlighted && "bg-emerald-500/[0.06] text-ink")}>{t(`${P}.matrix.${r}.${pk.id}`)}</td>
                     ))}
                   </tr>
                 ))}
@@ -157,14 +160,14 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           </div>
           <div className="mt-8 grid gap-4 md:hidden">
             {packs.map((pk) => (
-              <section key={pk.id} aria-label={t(`${P}.packs.${pk.id}.name`)} className={cn("overflow-hidden rounded-[1.25rem] border bg-white", pk.highlighted ? "border-emerald-500" : "border-ink/10")}>
-                <header className={cn("p-5", pk.highlighted ? "bg-emerald-700 text-white" : "bg-forest-900 text-white")}>
-                  <p className="text-xs font-semibold opacity-80">{t(`${P}.packs.${pk.id}.label`)}</p>
+              <section key={pk.id} aria-label={t(`${P}.packs.${pk.id}.name`)} className={cn("overflow-hidden rounded-[1.25rem] border bg-white shadow-[var(--shadow-card)]", pk.highlighted ? "border-2 border-emerald-500" : "border-ink/10")}>
+                <header className={cn("p-5", pk.highlighted ? "bg-emerald-700 text-white" : "bg-mint-100 text-ink")}>
+                  <p className={cn("text-xs font-semibold", pk.highlighted ? "text-white" : "text-slate")}>{t(`${P}.packs.${pk.id}.label`)}</p>
                   <p className="mt-1 font-black">{t(`${P}.packs.${pk.id}.name`)}</p>
                 </header>
                 <dl className="divide-y divide-ink/10">
                   {matrixRows.map((r) => (
-                    <div key={r} className="p-4">
+                    <div key={r} className="p-4 even:bg-paper">
                       <dt className="text-xs font-bold uppercase tracking-[0.08em] text-emerald-700 rtl:tracking-normal">{t(`${P}.matrix.${r}.label`)}</dt>
                       <dd className="mt-1 text-sm text-slate">{t(`${P}.matrix.${r}.${pk.id}`)}</dd>
                     </div>
@@ -176,42 +179,42 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
 
           {/* exclusive */}
           <div className="relative mt-16 overflow-hidden rounded-[1.75rem] bg-emerald-700 p-8 text-white md:p-12">
-            <div aria-hidden className="zellige absolute inset-0 opacity-15" />
+            <div aria-hidden className="zellige zellige-white absolute inset-0 opacity-[0.12]" />
             <div className="relative max-w-3xl">
-              <p className="kicker !text-white/85">{t(`${P}.exclusiveKicker`)}</p>
+              <p className="kicker !text-white">{t(`${P}.exclusiveKicker`)}</p>
               <h3 className="mt-4 text-[clamp(1.75rem,4vw,3rem)] font-black leading-[1.05] tracking-tight">{t(`${P}.exclusiveTitle`)}</h3>
-              <p className="mt-4 text-lg text-white/85">{t(`${P}.exclusiveText`)}</p>
+              <p className="mt-4 text-lg text-white">{t(`${P}.exclusiveText`)}</p>
             </div>
           </div>
         </div>
       </Section>
 
       {/* in-kind */}
-      <Section tone="dark" labelledBy="inkind-h">
+      <Section tone="white" labelledBy="inkind-h">
         <div className="container-x">
           <SectionHead kicker={t(`${P}.kicker`)}>
             <DisplayTitle as="h2" id="inkind-h" className="display-l" parts={[{ text: t(`${P}.inKindTitle`), bold: true }]} />
             <p className="lede mt-5 max-w-2xl">{t(`${P}.inKindIntro`)}</p>
           </SectionHead>
-          <div className="overflow-hidden rounded-[1.5rem] border border-forest-700">
+          <div className="overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white shadow-[var(--shadow-card)]">
             <table className="w-full border-collapse text-sm">
-              <thead className="hidden bg-forest-800 md:table-header-group">
+              <thead className="hidden bg-mint-100 md:table-header-group">
                 <tr>
                   {(["partner", "contribution", "credit"] as const).map((h) => (
-                    <th key={h} scope="col" className={cn("p-5 text-start font-semibold text-mist", h === "partner" ? "w-[22%]" : "w-[39%]")}>{t(`${P}.inKindHead.${h}`)}</th>
+                    <th key={h} scope="col" className={cn("p-5 text-start font-semibold text-slate", h === "partner" ? "w-[22%]" : "w-[39%]")}>{t(`${P}.inKindHead.${h}`)}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {inKindRows.map((r) => (
-                  <tr key={r} className="grid border-t border-forest-700 first:border-t-0 md:table-row md:first:border-t">
+                  <tr key={r} className="grid border-t border-ink/10 first:border-t-0 even:bg-paper md:table-row md:first:border-t">
                     <th scope="row" className="px-5 pt-5 text-start text-base font-black md:p-5">{t(`${P}.inKind.${r}.partner`)}</th>
-                    <td className="px-5 pt-2 text-mist md:p-5">
-                      <span className="block text-xs font-bold text-emerald-300 md:hidden">{t(`${P}.inKindHead.contribution`)}</span>
+                    <td className="px-5 pt-2 text-slate md:p-5">
+                      <span className="block text-xs font-bold text-emerald-700 md:hidden">{t(`${P}.inKindHead.contribution`)}</span>
                       {t(`${P}.inKind.${r}.contribution`)}
                     </td>
                     <td className="px-5 pb-5 pt-2 md:p-5">
-                      <span className="block text-xs font-bold text-emerald-300 md:hidden">{t(`${P}.inKindHead.credit`)}</span>
+                      <span className="block text-xs font-bold text-emerald-700 md:hidden">{t(`${P}.inKindHead.credit`)}</span>
                       {t(`${P}.inKind.${r}.credit`)}
                     </td>
                   </tr>
@@ -223,7 +226,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
             {(t.raw(`${P}.inKindHow`) as { title: string; text: string }[]).map((h) => (
               <li key={h.title} className="card p-6">
                 <p className="font-black">{h.title}</p>
-                <p className="mt-2 text-mist">{h.text}</p>
+                <p className="mt-2 text-slate">{h.text}</p>
               </li>
             ))}
           </ul>
@@ -231,7 +234,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
       </Section>
 
       {/* process */}
-      <Section tone="darker" labelledBy="process-h">
+      <Section tone="paper" labelledBy="process-h">
         <div className="container-x">
           <SectionHead kicker={t(`${P}.kicker`)}>
             <DisplayTitle as="h2" id="process-h" className="display-l" parts={[{ text: t(`${P}.processTitle`), bold: true }]} />
@@ -240,11 +243,11 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
             {processSteps.map((s, i) => (
               <li key={s} className="relative">
                 <div className="flex items-center gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-emerald-500 font-black tabular" dir="ltr">{i + 1}</span>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-emerald-500 bg-white font-black tabular" dir="ltr">{i + 1}</span>
                   {i < processSteps.length - 1 ? <span aria-hidden className="hidden h-px flex-1 bg-gradient-to-r from-emerald-500 to-transparent md:block rtl:bg-gradient-to-l" /> : null}
                 </div>
                 <h3 className="mt-5 text-xl font-black">{t(`${P}.process.${s}.title`)}</h3>
-                <p className="mt-2 text-mist">{t(`${P}.process.${s}.text`)}</p>
+                <p className="mt-2 text-slate">{t(`${P}.process.${s}.text`)}</p>
               </li>
             ))}
           </ol>
@@ -252,7 +255,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
       </Section>
 
       {showSponsors ? (
-        <Section tone="paper" labelledBy="sponsors-h">
+        <Section tone="white" labelledBy="sponsors-h">
           <div className="container-x">
             <h2 id="sponsors-h" className="display display-m">{t(`${P}.sponsorsTitle`)}</h2>
             {tiers.map((tier) => {
@@ -275,7 +278,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         </Section>
       ) : null}
 
-      <Section tone="dark" id="talk">
+      <Section tone={showSponsors ? "paper" : "white"} id="talk">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
           <FormPanel title={t(`${P}.formTitle`)} intro={t(`${P}.formIntro`)}>
             <SponsorForm />

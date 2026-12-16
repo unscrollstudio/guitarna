@@ -9,14 +9,10 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { mainNav, navHref } from "./navItems";
 import { ArrowIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
 
-const PAPER_TOP = new Set(["/program", "/privacy", "/legal"]);
-
 export function Header() {
   const t = useTranslations();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  // Pages whose top section is paper-toned: keep the bar solid so white nav text stays readable.
-  const paperTop = PAPER_TOP.has(pathname);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const menuBtn = useRef<HTMLButtonElement>(null);
@@ -78,14 +74,15 @@ export function Header() {
 
   return (
     <>
-      <a href="#main" className="sr-only-focusable fixed start-4 top-3 z-[100] rounded-full bg-white px-4 py-2 font-semibold text-forest-900">
+      <a href="#main" className="sr-only-focusable fixed start-4 top-3 z-[100] rounded-full bg-ink px-4 py-2 font-semibold text-white">
         {t("nav.skip")}
       </a>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300",
-          scrolled || open || paperTop
-            ? "border-b border-forest-700/70 bg-forest-900/80 backdrop-blur-xl"
+          // Transparent over the (light) page top, then frosted white with a hairline once scrolled.
+          scrolled || open
+            ? "border-b border-ink/[0.08] bg-white/85 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
       >
@@ -101,12 +98,12 @@ export function Header() {
                     aria-current={isActive(navHref[k]) ? "page" : undefined}
                     className={cn(
                       "relative rounded-full px-3 py-2 text-[0.9rem] font-medium transition-colors xl:px-3.5",
-                      isActive(navHref[k]) ? "text-white" : "text-mist hover:text-white",
+                      isActive(navHref[k]) ? "text-ink" : "text-slate hover:text-ink",
                     )}
                   >
                     {t(`nav.${k}`)}
                     {isActive(navHref[k]) ? (
-                      <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-px bg-emerald-300" />
+                      <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-emerald-700" />
                     ) : null}
                   </Link>
                 </li>
@@ -125,7 +122,7 @@ export function Header() {
             <button
               ref={menuBtn}
               type="button"
-              className="ms-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-white/35 lg:hidden"
+              className="ms-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/35 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
@@ -145,7 +142,7 @@ export function Header() {
               key="menu-backdrop"
               aria-hidden
               data-testid="menu-backdrop"
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-0 z-40 bg-ink/25 backdrop-blur-[2px] lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -161,14 +158,14 @@ export function Header() {
               role="dialog"
               aria-modal="true"
               aria-label={t("nav.menu")}
-              className="fixed inset-x-[var(--gutter)] top-[calc(var(--header-h)+0.5rem)] z-[45] max-h-[calc(100svh-var(--header-h)-1.5rem)] origin-top overflow-y-auto overscroll-contain rounded-2xl border border-forest-700 bg-forest-800 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.75)] lg:hidden"
+              className="fixed inset-x-[var(--gutter)] top-[calc(var(--header-h)+0.5rem)] z-[45] max-h-[calc(100svh-var(--header-h)-1.5rem)] origin-top overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.08] bg-white shadow-[0_24px_60px_-24px_rgb(10_18_14/0.35)] lg:hidden"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
               animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <nav aria-label={t("nav.mainNav")} className="px-5 pt-2">
-                <ul className="divide-y divide-forest-700">
+                <ul className="divide-y divide-ink/[0.08]">
                   {[...mainNav, "contact" as const].map((k) => {
                     const active = isActive(navHref[k]);
                     return (
@@ -178,21 +175,21 @@ export function Header() {
                           aria-current={active ? "page" : undefined}
                           className={cn(
                             "group flex min-h-[3.25rem] items-center justify-between gap-4 text-[1.0625rem] font-semibold transition-colors",
-                            active ? "text-emerald-300" : "text-white hover:text-emerald-300",
+                            active ? "text-emerald-700" : "text-ink hover:text-emerald-700",
                           )}
                         >
                           <span className="relative">
                             {t(`nav.${k}`)}
-                            {active ? <span aria-hidden className="absolute -bottom-1.5 start-0 h-0.5 w-6 rounded-full bg-emerald-300" /> : null}
+                            {active ? <span aria-hidden className="absolute -bottom-1.5 start-0 h-0.5 w-6 rounded-full bg-emerald-500" /> : null}
                           </span>
-                          <ArrowIcon size={16} className={cn("flip-rtl shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5", active ? "text-emerald-300" : "text-mist")} />
+                          <ArrowIcon size={16} className={cn("flip-rtl shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5", active ? "text-emerald-700" : "text-slate")} />
                         </Link>
                       </li>
                     );
                   })}
                 </ul>
               </nav>
-              <div className="flex flex-col items-stretch gap-3 border-t border-forest-700 p-5">
+              <div className="flex flex-col items-stretch gap-3 border-t border-ink/[0.08] p-5">
                 <Link href="/register" className="btn btn-primary w-full justify-center">
                   {t("common.registerFree")}
                 </Link>

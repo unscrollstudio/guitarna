@@ -39,14 +39,14 @@ export function SubmitRow({ status, hasErrors, label }: { status: FlowStatus; ha
   return (
     <div className="flex flex-col gap-4">
       <div aria-live="polite" role="status" className="empty:hidden">
-        {hasErrors ? <p className="text-sm font-medium text-crimson-300">{t("fixErrors")}</p> : null}
+        {hasErrors ? <p className="text-sm font-medium text-crimson-700">{t("fixErrors")}</p> : null}
         {status === "error" ? (
-          <div className="rounded-xl border border-crimson-300/40 bg-crimson-500/10 p-4 text-sm">
-            <p className="font-bold text-white">{t("errorTitle")}</p>
-            <p className="text-mist">{t("errorText")}</p>
+          <div className="rounded-xl border border-crimson-500/40 bg-crimson-500/5 p-4 text-sm">
+            <p className="font-bold text-crimson-700">{t("errorTitle")}</p>
+            <p className="text-slate">{t("errorText")}</p>
           </div>
         ) : null}
-        {status === "rate" ? <p className="text-sm font-medium text-crimson-300">{t("rateLimited")}</p> : null}
+        {status === "rate" ? <p className="text-sm font-medium text-crimson-700">{t("rateLimited")}</p> : null}
       </div>
       <button type="submit" disabled={busy} aria-busy={busy} className="btn btn-primary self-start disabled:cursor-progress disabled:opacity-80">
         {busy ? (
@@ -65,12 +65,12 @@ export function SubmitRow({ status, hasErrors, label }: { status: FlowStatus; ha
 export function SuccessPanel({ onReset }: { onReset: () => void }) {
   const t = useTranslations("forms");
   return (
-    <div role="status" className="flex flex-col items-start gap-4 rounded-2xl border border-emerald-300/40 bg-emerald-500/10 p-8">
-      <span className="grid size-12 place-items-center rounded-full bg-emerald-300 text-forest-900">
+    <div role="status" className="flex flex-col items-start gap-4 rounded-2xl border border-mint-200 bg-mint-100 p-8">
+      <span className="grid size-12 place-items-center rounded-full bg-emerald-700 text-white">
         <CheckIcon size={26} />
       </span>
       <p className="text-2xl font-black">{t("successTitle")}</p>
-      <p className="text-mist">{t("successText")}</p>
+      <p className="text-slate">{t("successText")}</p>
       <button type="button" onClick={onReset} className="link-arrow">
         {t("sendAnother")}
       </button>

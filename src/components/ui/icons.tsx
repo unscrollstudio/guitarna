@@ -134,3 +134,35 @@ export const MicIcon = ({ size = 48, ...p }: P) => (
     <path d="M18 28c0 8 6 14 14 14s14-6 14-14M32 42v12M24 56h16" />
   </svg>
 );
+
+/* ---------------------------------------------------------- key-number icons (24px grid, 1.75 stroke) */
+/** A small crowd: three people, the middle one in front. */
+export const CrowdIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <circle cx="12" cy="8" r="3" />
+    <path d="M6.5 19.5a5.5 5.5 0 0 1 11 0" />
+    <circle cx="5" cy="9.5" r="2.2" />
+    <path d="M1.75 17.5a3.6 3.6 0 0 1 4.9-3.35" />
+    <circle cx="19" cy="9.5" r="2.2" />
+    <path d="M22.25 17.5a3.6 3.6 0 0 0-4.9-3.35" />
+  </svg>
+);
+/** A guitar resting on its stand (exhibitors). */
+export const GuitarStandIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M11 1.75h2v3.5h-2z" />
+    <path d="M12 5.25v4" />
+    <path d="M12 9.25c-1.85 0-3.1 1.15-3.1 2.7 0 .85.35 1.45.85 1.95-1.35.6-2.3 1.85-2.3 3.4 0 2.2 2 3.85 4.55 3.85s4.55-1.65 4.55-3.85c0-1.55-.95-2.8-2.3-3.4.5-.5.85-1.1.85-1.95 0-1.55-1.25-2.7-3.1-2.7Z" />
+    <circle cx="12" cy="16.6" r="1.1" />
+    <path d="M8.2 20.1 6.3 22.6M15.8 20.1l1.9 2.5M12 21.1v1.5" />
+  </svg>
+);
+/** A calendar page showing "02": the 2nd edition. */
+export const EditionIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <rect x="3.5" y="5" width="17" height="15" rx="2" />
+    <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+    <rect x="7.1" y="12" width="3.6" height="5.6" rx="1.8" />
+    <path d="M13.3 13.3c.2-.8.85-1.3 1.65-1.3.9 0 1.6.6 1.6 1.5 0 .6-.3 1.05-.8 1.55l-2.45 2.55h3.35" />
+  </svg>
+);

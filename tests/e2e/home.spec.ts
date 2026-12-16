@@ -99,10 +99,22 @@ for (const locale of LOCALES) {
       await expect(marquee.locator("li").first()).toHaveText(new RegExp(t.marquee[0]!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
 
       const stats = page.locator('section[aria-labelledby="stats-title"]');
-      await stats.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(2200); // count-up duration
-      const values = await stats.locator("span.tabular").allTextContents();
-      expect(values.map((v) => v.replace(/\D/g, ""))).toEqual(["2000", "3", "4", "9", "27000", "0"]);
+      // Three ECSEL-style cards: expected visitors (1 000+), exhibitors (9), edition (2nd / 2ᵉ / 2).
+      // On phones the cards stack, so each number is scrolled into view (as a visitor would) to start its count-up.
+      const numbers = stats.locator("span.tabular");
+      const expected = ["1000", "9", "2"];
+      await expect(numbers).toHaveCount(expected.length);
+      for (let i = 0; i < expected.length; i++) {
+        await numbers.nth(i).scrollIntoViewIfNeeded();
+        await expect.poll(async () => (await numbers.nth(i).textContent())?.replace(/\D/g, ""), { timeout: 5_000 }).toBe(expected[i]);
+      }
+      const values = await numbers.allTextContents();
+      expect(values[0]).toMatch(/\+$/); // "+" stays after the visitor number
+      const ordinal = t.stats.editionSuffix;
+      const sup = stats.locator("sup.stat-ord");
+      if (ordinal) await expect(sup).toHaveText(ordinal);
+      else await expect(sup).toHaveCount(0);
+      await expect(stats.locator("dt")).toHaveText([t.stats.visitors, t.stats.exhibitors, t.stats.edition]);
     });
 
     test("why-take-part CTAs and every 'see all' link navigate", async ({ page }) => {
