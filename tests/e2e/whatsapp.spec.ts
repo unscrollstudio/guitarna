@@ -37,24 +37,28 @@ for (const locale of LOCALES) {
             if (l) l.scrollTo(0, { immediate: true, force: true });
             else window.scrollTo(0, 0);
           });
-          await target.evaluate((el) => {
+          const goal = await target.evaluate((el) => {
             const r = el.getBoundingClientRect();
-            const y = window.scrollY + r.bottom - window.innerHeight + 8; // button's bottom edge 8px above the fold
-            if (y <= 0) return;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const y = Math.min(max, window.scrollY + r.bottom - window.innerHeight + 8); // button's bottom edge 8px above the fold
+            if (y <= 0) return 0;
             const l = (window as unknown as { __lenis?: { scrollTo(y: number, o: object): void } }).__lenis;
             if (l) l.scrollTo(y, { immediate: true, force: true });
             else window.scrollTo(0, y);
+            return y;
           });
+          // The scroll can land a frame or more later under load: measure from when it actually has.
+          await page.waitForFunction((y) => Math.abs(window.scrollY - y) < 2, goal, { timeout: 10_000 });
           await page.waitForTimeout(350); // let the button fade if it steps aside
-          // The FAB's on-screen box, or null when it has stepped aside (hidden / transparent / not clickable).
-          const overlap = await fab(page, locale).evaluate((f) => {
+          // One atomic reading of both boxes. The FAB counts only while it is on screen
+          // (not hidden / transparent / unclickable); it overlaps if the boxes intersect.
+          const hit = await target.evaluate((el, title) => {
+            const f = document.querySelector<HTMLElement>(`a[title="${title}"]`)!;
             const cs = getComputedStyle(f);
-            if (cs.visibility === "hidden" || Number(cs.opacity) < 0.1 || cs.pointerEvents === "none") return null;
-            return f.getBoundingClientRect().toJSON() as DOMRect;
-          });
-          if (!overlap) continue;
-          const b = (await target.boundingBox())!;
-          const hit = b.x < overlap.right && b.x + b.width > overlap.left && b.y < overlap.bottom && b.y + b.height > overlap.top;
+            if (cs.visibility === "hidden" || Number(cs.opacity) < 0.1 || cs.pointerEvents === "none") return false;
+            const a = f.getBoundingClientRect(), b = el.getBoundingClientRect();
+            return b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top;
+          }, messages[locale].whatsapp.label);
           if (hit) covered.push(`${path || "/"}: "${(await target.textContent())?.trim().slice(0, 30)}"`);
         }
       }

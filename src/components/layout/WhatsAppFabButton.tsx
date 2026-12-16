@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { SMOOTH_SCROLL_EVENT } from "@/components/layout/SmoothScroll";
 
 /** Buttons the floating WhatsApp button must never sit on top of. */
 const AVOID = 'main .btn, main button[type="submit"]';
@@ -41,11 +42,17 @@ export function WhatsAppFabButton({ href, label }: { href: string; label: string
     };
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
     // Content changes (menus, form success panels, accordions) can move buttons without a scroll.
     const mo = new MutationObserver(schedule);
     const main = document.getElementById("main");
     if (main) mo.observe(main, { childList: true, subtree: true });
+    window.addEventListener("resize", schedule);
+    // Lenis jumps: check right away rather than on a frame the browser may delay.
+    const now = () => {
+      if (raf) cancelAnimationFrame(raf);
+      check();
+    };
+    window.addEventListener(SMOOTH_SCROLL_EVENT, now);
     // Buttons can also move with no scroll and no DOM change: a web-font swap re-wraps text,
     // an image or the page finishes loading, an entrance animation ends. Re-check on all of these.
     const ro = new ResizeObserver(schedule);
@@ -59,6 +66,7 @@ export function WhatsAppFabButton({ href, label }: { href: string; label: string
       alive = false;
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener(SMOOTH_SCROLL_EVENT, now);
       window.removeEventListener("load", schedule);
       document.removeEventListener("animationend", schedule, true);
       document.removeEventListener("transitionend", schedule, true);
