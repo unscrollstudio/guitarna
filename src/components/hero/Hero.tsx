@@ -65,11 +65,11 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ ["--d" as string]: "560ms" }}>
-            <Link href="/register" className="btn btn-primary">
+          <div className="fade-up mt-8 flex flex-wrap items-center gap-2.5" style={{ ["--d" as string]: "560ms" }}>
+            <Link href="/register" className="btn btn-primary btn-sm">
               {t("common.registerFree")}
             </Link>
-            <Link href="/exhibit" className="btn btn-outline">
+            <Link href="/exhibit" className="btn btn-outline btn-sm">
               {t("common.becomeExhibitor")}
             </Link>
           </div>
@@ -83,9 +83,9 @@ export function Hero() {
           <div className="relative">
             <ArchPhoto alt={t("hero.photoAlt")} className="relative z-10" />
           </div>
-          <div className="fade-up relative z-30 mt-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:mt-14" style={{ ["--d" as string]: "640ms" }}>
+          <div className="fade-up relative z-30 mt-12 flex flex-col gap-5 lg:mt-14" style={{ ["--d" as string]: "640ms" }}>
             <Countdown />
-            <AddToCalendar className="sm:mb-1" />
+            <AddToCalendar className="self-start" />
           </div>
         </div>
       </div>

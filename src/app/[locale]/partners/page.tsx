@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site.config";
-import { channels, event, inKindRows, matrixRows, packs, processSteps, socialAudience, sponsors, type PackId } from "@/content/event";
+import { channels, event, matrixRows, packs, processSteps, socialAudience, sponsors, type PackId } from "@/content/event";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { PageHero } from "@/components/shared/PageHero";
@@ -189,52 +189,8 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         </div>
       </Section>
 
-      {/* in-kind */}
-      <Section tone="white" labelledBy="inkind-h">
-        <div className="container-x">
-          <SectionHead kicker={t(`${P}.kicker`)}>
-            <DisplayTitle as="h2" id="inkind-h" className="display-l" parts={[{ text: t(`${P}.inKindTitle`), bold: true }]} />
-            <p className="lede mt-5 max-w-2xl">{t(`${P}.inKindIntro`)}</p>
-          </SectionHead>
-          <div className="overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white shadow-[var(--shadow-card)]">
-            <table className="w-full border-collapse text-sm">
-              <thead className="hidden bg-mint-100 md:table-header-group">
-                <tr>
-                  {(["partner", "contribution", "credit"] as const).map((h) => (
-                    <th key={h} scope="col" className={cn("p-5 text-start font-semibold text-slate", h === "partner" ? "w-[22%]" : "w-[39%]")}>{t(`${P}.inKindHead.${h}`)}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {inKindRows.map((r) => (
-                  <tr key={r} className="grid border-t border-ink/10 first:border-t-0 even:bg-paper md:table-row md:first:border-t">
-                    <th scope="row" className="px-5 pt-5 text-start text-base font-black md:p-5">{t(`${P}.inKind.${r}.partner`)}</th>
-                    <td className="px-5 pt-2 text-slate md:p-5">
-                      <span className="block text-xs font-bold text-emerald-700 md:hidden">{t(`${P}.inKindHead.contribution`)}</span>
-                      {t(`${P}.inKind.${r}.contribution`)}
-                    </td>
-                    <td className="px-5 pb-5 pt-2 md:p-5">
-                      <span className="block text-xs font-bold text-emerald-700 md:hidden">{t(`${P}.inKindHead.credit`)}</span>
-                      {t(`${P}.inKind.${r}.credit`)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {(t.raw(`${P}.inKindHow`) as { title: string; text: string }[]).map((h) => (
-              <li key={h.title} className="card p-6">
-                <p className="font-black">{h.title}</p>
-                <p className="mt-2 text-slate">{h.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
       {/* process */}
-      <Section tone="paper" labelledBy="process-h">
+      <Section tone="white" labelledBy="process-h">
         <div className="container-x">
           <SectionHead kicker={t(`${P}.kicker`)}>
             <DisplayTitle as="h2" id="process-h" className="display-l" parts={[{ text: t(`${P}.processTitle`), bold: true }]} />
@@ -255,7 +211,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
       </Section>
 
       {showSponsors ? (
-        <Section tone="white" labelledBy="sponsors-h">
+        <Section tone="paper" labelledBy="sponsors-h">
           <div className="container-x">
             <h2 id="sponsors-h" className="display display-m">{t(`${P}.sponsorsTitle`)}</h2>
             {tiers.map((tier) => {
@@ -278,7 +234,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         </Section>
       ) : null}
 
-      <Section tone={showSponsors ? "paper" : "white"} id="talk">
+      <Section tone={showSponsors ? "white" : "paper"} id="talk">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
           <FormPanel title={t(`${P}.formTitle`)} intro={t(`${P}.formIntro`)}>
             <SponsorForm />

@@ -63,10 +63,10 @@ export const eventSource = {
     {
       "day_fr": "Jeudi 07 janvier 2027",
       "day_ar": "الخميس 07 جانفي 2027",
-      "hours": "16h00 – 21h00",
+      "hours": "10h00 – 21h00",
       "sessions": [
         {
-          "slot": "16h00 – 21h00",
+          "slot": "10h00 – 21h00",
           "title": "Inauguration officielle et ouverture de l'exposition"
         },
         {

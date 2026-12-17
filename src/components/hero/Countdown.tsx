@@ -10,7 +10,7 @@ type State =
   | { kind: "live"; day: number }
   | { kind: "over" };
 
-const START = Date.parse(event.start); // 2027-01-07T16:00:00+01:00
+const START = Date.parse(event.start); // 2027-01-07T10:00:00+01:00
 const END = Date.parse(event.end); // 2027-01-09T21:30:00+01:00
 const algiersDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Algiers", year: "numeric", month: "2-digit", day: "2-digit" });
 
@@ -32,7 +32,7 @@ function compute(now: number): State {
   return { kind: "over" };
 }
 
-/** Live countdown to 07 Jan 2027 16:00 (Algiers), then "Live now: Day X", then "Thank you". */
+/** Live countdown to 07 Jan 2027 10:00 (Algiers), then "Live now: Day X", then "Thank you". */
 export function Countdown({ className }: { className?: string }) {
   const t = useTranslations("hero.countdown");
   const [state, setState] = useState<State>({ kind: "pending" });
@@ -82,13 +82,13 @@ export function Countdown({ className }: { className?: string }) {
   return (
     <div data-testid="countdown" className={className}>
       <p className="kicker mb-3">{t("label")}</p>
-      <div className="flex items-stretch">
+      <div className="flex max-w-[34rem] items-stretch">
         {units.map(([v, label], i) => (
-          <div key={i} className={cn("flex flex-col pe-4 sm:pe-6", i > 0 && "border-s border-ink/15 ps-4 sm:ps-6")}>
-            <span className="tabular text-[clamp(1.9rem,3.4vw,2.75rem)] font-black leading-none tracking-tight text-ink" aria-hidden={v === null}>
+          <div key={i} className={cn("flex min-w-0 flex-1 flex-col pe-3 sm:pe-6", i > 0 && "border-s border-ink/15 ps-3 sm:ps-6")}>
+            <span className="tabular text-[clamp(2.25rem,9vw,4rem)] font-black leading-none tracking-[-0.04em] text-ink" aria-hidden={v === null}>
               {v === null ? "--" : String(v).padStart(2, "0")}
             </span>
-            <span className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-slate">{label as string}</span>
+            <span className="mt-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-slate sm:text-xs rtl:text-sm rtl:normal-case rtl:tracking-normal">{label as string}</span>
           </div>
         ))}
       </div>

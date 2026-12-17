@@ -113,7 +113,7 @@
     "google": "Google Agenda",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2ᵉ édition",
-    "eventDetails": "Rencontre nationale de la guitare. Jeu. 07 : 16h00–21h00 · Ven. 08 : 10h00–21h00 · Sam. 09 : 10h00–21h30. Entrée 100 % gratuite sur inscription."
+    "eventDetails": "Rencontre nationale de la guitare. Jeu. 07 : 10h00–21h00 · Ven. 08 : 10h00–21h00 · Sam. 09 : 10h00–21h30. Entrée 100 % gratuite sur inscription."
   },
   "days": {
     "d07": {
@@ -330,7 +330,7 @@
       },
       {
         "q": "Quand et où ?",
-        "a": "Jeudi 07 janvier 2027 de 16h00 à 21h00, vendredi 08 de 10h00 à 21h00 et samedi 09 de 10h00 à 21h30, au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
+        "a": "Jeudi 07 janvier 2027 de 10h00 à 21h00, vendredi 08 de 10h00 à 21h00 et samedi 09 de 10h00 à 21h30, au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
       },
       {
         "q": "Puis-je exposer ?",
@@ -563,64 +563,6 @@
     "exclusiveKicker": "Option sponsoring exclusif intégral",
     "exclusiveTitle": "GuitarNA Expo présenté par [Votre Marque]",
     "exclusiveText": "Un partenaire peut cumuler les trois packs et prendre le naming de l'événement.",
-    "inKindTitle": "Partenariats en nature",
-    "inKindIntro": "Un partenariat en nature est une porte d'entrée directe : l'entreprise apporte un produit, un lot ou un service, et bénéficie d'une visibilité proportionnée à sa valeur.",
-    "inKindHead": {
-      "partner": "Partenaire",
-      "contribution": "Apport possible",
-      "credit": "Contreparties proposées"
-    },
-    "inKind": {
-      "transport": {
-        "partner": "Transport",
-        "contribution": "Navettes des artistes, transport du matériel",
-        "credit": "Mention « Transporteur officiel », logo, remerciements en scène"
-      },
-      "hotel": {
-        "partner": "Hôtel",
-        "contribution": "Nuitées pour les artistes et invités hors wilaya",
-        "credit": "Mention « Hôtel partenaire », logo, contenu vidéo"
-      },
-      "catering": {
-        "partner": "Restauration",
-        "contribution": "Repas des artistes, des bénévoles et du staff",
-        "credit": "Mention « Traiteur officiel », logo, remerciements"
-      },
-      "drinks": {
-        "partner": "Boissons",
-        "contribution": "Boissons pour les coulisses, les bénévoles et les espaces d'accueil",
-        "credit": "Présence de la marque dans l'espace partenaires"
-      },
-      "soundLight": {
-        "partner": "Sonorisation et éclairage",
-        "contribution": "Matériel ou prestation technique pour la scène",
-        "credit": "Mention « Partenaire technique son et lumière », démonstration"
-      },
-      "communication": {
-        "partner": "Communication",
-        "contribution": "Impression, relais médias, captation",
-        "credit": "Logo sur les supports, mention dans le bilan"
-      },
-      "techPrizes": {
-        "partner": "Technologie & Lots",
-        "contribution": "Écrans, équipements, outils numériques, coffrets cadeaux",
-        "credit": "Espace de démonstration, remise des prix sur scène, visibilité vidéo"
-      }
-    },
-    "inKindHow": [
-      {
-        "title": "Valeur déclarée",
-        "text": "L'apport est valorisé d'un commun accord, au prix du marché."
-      },
-      {
-        "title": "Déduction unique",
-        "text": "Le poste couvert en nature est déduit du besoin de financement direct."
-      },
-      {
-        "title": "Convention écrite",
-        "text": "Les apports, les contreparties et les délais sont précisés par convention."
-      }
-    ],
     "processTitle": "Comment ça marche",
     "process": {
       "talk": {

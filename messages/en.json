@@ -113,7 +113,7 @@
     "google": "Google Calendar",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2nd edition",
-    "eventDetails": "The national guitar meeting. Thu 07: 16:00–21:00 · Fri 08: 10:00–21:00 · Sat 09: 10:00–21:30. Free entry, registration required."
+    "eventDetails": "The national guitar meeting. Thu 07: 10:00–21:00 · Fri 08: 10:00–21:00 · Sat 09: 10:00–21:30. Free entry, registration required."
   },
   "days": {
     "d07": {
@@ -330,7 +330,7 @@
       },
       {
         "q": "When and where?",
-        "a": "Thursday 07 January 2027 from 16:00 to 21:00, Friday 08 from 10:00 to 21:00 and Saturday 09 from 10:00 to 21:30, at the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
+        "a": "Thursday 07 January 2027 from 10:00 to 21:00, Friday 08 from 10:00 to 21:00 and Saturday 09 from 10:00 to 21:30, at the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
       },
       {
         "q": "Can I exhibit?",
@@ -563,64 +563,6 @@
     "exclusiveKicker": "Exclusive option",
     "exclusiveTitle": "GuitarNA Expo presented by [Your brand]",
     "exclusiveText": "One partner can combine all three packs and take the naming of the whole event.",
-    "inKindTitle": "In-kind partnerships",
-    "inKindIntro": "An in-kind partnership is a direct way in: your company provides a product, prizes or a service, and gets visibility in proportion to its value.",
-    "inKindHead": {
-      "partner": "Partner",
-      "contribution": "Possible contribution",
-      "credit": "Suggested credit"
-    },
-    "inKind": {
-      "transport": {
-        "partner": "Transport",
-        "contribution": "Artist shuttles, equipment transport",
-        "credit": "“Official carrier” mention, logo, thanks on stage"
-      },
-      "hotel": {
-        "partner": "Hotel",
-        "contribution": "Nights for artists and guests from outside the wilaya",
-        "credit": "“Partner hotel” mention, logo, video content"
-      },
-      "catering": {
-        "partner": "Catering",
-        "contribution": "Meals for artists, volunteers and staff",
-        "credit": "“Official caterer” mention, logo, thanks"
-      },
-      "drinks": {
-        "partner": "Drinks",
-        "contribution": "Drinks for backstage, volunteers and welcome areas",
-        "credit": "Brand presence in the partner area"
-      },
-      "soundLight": {
-        "partner": "Sound & light",
-        "contribution": "Equipment or technical services for the stage",
-        "credit": "“Sound & light technical partner” mention, demo"
-      },
-      "communication": {
-        "partner": "Communication",
-        "contribution": "Printing, media relays, filming",
-        "credit": "Logo on materials, mention in the final report"
-      },
-      "techPrizes": {
-        "partner": "Tech & prizes",
-        "contribution": "Screens, equipment, digital tools, gift boxes",
-        "credit": "Demo space, prize-giving on stage, video visibility"
-      }
-    },
-    "inKindHow": [
-      {
-        "title": "Declared value",
-        "text": "The contribution is valued together, at market price."
-      },
-      {
-        "title": "Single deduction",
-        "text": "The item covered in kind is deducted from the direct funding need."
-      },
-      {
-        "title": "Written agreement",
-        "text": "Contributions, benefits and timings are set out in an agreement."
-      }
-    ],
     "processTitle": "How it works",
     "process": {
       "talk": {

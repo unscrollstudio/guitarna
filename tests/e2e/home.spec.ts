@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { test, expect, LOCALES, messages, isMobileProject, watchPage, expectNoProblems, settled, scrollThrough } from "./helpers";
 
-// Event: 07 Jan 2027 16:00 → 09 Jan 2027 21:30, Africa/Algiers (UTC+1) = 15:00Z → 20:30Z.
-const START_UTC = "20270107T150000Z";
+// Event: 07 Jan 2027 10:00 → 09 Jan 2027 21:30, Africa/Algiers (UTC+1) = 09:00Z → 20:30Z.
+const START_UTC = "20270107T090000Z";
 const END_UTC = "20270109T203000Z";
 
 for (const locale of LOCALES) {

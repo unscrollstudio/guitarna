@@ -245,7 +245,6 @@ export const packs: { id: PackId; number: 1 | 2 | 3; highlighted?: boolean }[] =
 ];
 export const matrixRows = ["status", "logo", "video", "stand", "stage", "web"] as const;
 export const channels = ["signage", "video", "web", "press"] as const;
-export const inKindRows = ["transport", "hotel", "catering", "drinks", "soundLight", "communication", "techPrizes"] as const;
 export const processSteps = ["talk", "choose", "sign", "activate"] as const;
 
 /** Sponsors by tier, shown only when features.showSponsors is on and this list is non-empty. */
