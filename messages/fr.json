@@ -519,9 +519,6 @@
         "focus": "Pôle technique et logistique : sonorisation, backline, stands clés en main, hébergement, restauration, transport, remise des prix."
       }
     },
-    "matrixTitle": "Comparer les packs",
-    "matrixCaption": "Contreparties par pack sponsoring",
-    "benefit": "Contrepartie",
     "matrix": {
       "status": {
         "label": "Statut",
@@ -811,5 +808,10 @@
       "s09_3": "Lotfi Raïna Raï · Sam. 09"
     },
     "contactPrivacy": "Vos coordonnées servent uniquement à répondre à votre message. Voir notre <link>politique de confidentialité</link>."
+  },
+  "partnersBlock": {
+    "kicker": "À nos côtés",
+    "titleA": "Nos",
+    "titleB": "partenaires"
   }
 }

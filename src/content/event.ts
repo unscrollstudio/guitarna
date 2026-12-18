@@ -254,3 +254,22 @@ export const sponsors: { name: string; tier: PackId; logo: string; url?: string 
 export const pillars = ["exhibition", "masterclasses", "concerts"] as const;
 export const objectivesCount = src.project_presentation.objectives.length; // 4
 export const audiencesCount = src.project_presentation.target_audiences.length; // 4
+
+/** Partners shown in the home "Our partners" grid (ECSEL-style). Logos live in /public/partners. */
+export interface Partner {
+  id: string;
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+  /** Optional website; the card only becomes a link when this is set. */
+  url?: string;
+  /** "compact" logos (close to square) get a smaller max-height so they don't look heavier than wide ones. */
+  shape: "wide" | "compact";
+}
+
+export const partners: Partner[] = [
+  { id: "scanevent", name: "ScanEvent", logo: "/partners/scanevent.webp", width: 720, height: 153, shape: "wide" },
+  { id: "unscroll-studio", name: "Unscroll Studio", logo: "/partners/unscroll-studio.webp", width: 720, height: 122, shape: "wide" },
+  { id: "zidny", name: "Zidny", logo: "/partners/zidny.webp", width: 536, height: 217, shape: "compact" },
+];

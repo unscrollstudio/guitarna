@@ -13,6 +13,7 @@ import { ContactCard } from "@/components/shared/ContactCard";
 import { Section, SectionHead } from "@/components/ui/Section";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
 import { SponsorForm } from "@/components/forms/SponsorForm";
+import { PartnersBlock } from "@/components/home/PartnersBlock";
 import { CheckIcon, FacebookIcon, InstagramIcon, TikTokIcon } from "@/components/ui/icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -21,8 +22,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 const channelNo: Record<(typeof channels)[number], string> = { signage: "01", video: "02", web: "03", press: "04" };
-/** Audience bar segments: charter greens + ink, distinguishable on mint. */
-const audienceTone = ["bg-emerald-500", "bg-emerald-700", "bg-ink"];
 
 export default async function PartnersPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -35,63 +34,55 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
     { id: "facebook", label: "Facebook", n: socialAudience.facebook, Icon: FacebookIcon },
     { id: "instagram", label: "Instagram", n: socialAudience.instagram, Icon: InstagramIcon },
   ];
-  const total = audience.reduce((s, a) => s + a.n, 0);
   const tiers: PackId[] = ["premium", "official", "associate"];
   const showSponsors = siteConfig.features.showSponsors && sponsors.length > 0;
 
+  // Simple, ECSEL-style page: header → our partners → why partner → packs → (sponsors) → contact.
   return (
     <>
-      <PageHero kicker={t(`${P}.kicker`)} titleA={t(`${P}.titleA`)} titleB={t(`${P}.titleB`)} intro={t(`${P}.intro`)}>
-        <div className="mt-9 flex flex-wrap gap-4">
+      <PageHero compact kicker={t(`${P}.kicker`)} titleA={t(`${P}.titleA`)} titleB={t(`${P}.titleB`)} intro={t(`${P}.intro`)}>
+        <div className="mt-8 flex flex-wrap gap-3">
           <a href="#talk" className="btn btn-primary">{t("common.partnerWithUs")}</a>
         </div>
       </PageHero>
 
-      {/* channels + audience */}
-      <Section tone="white" labelledBy="channels-h">
+      {/* our partners first (same grid as the home page) */}
+      <PartnersBlock locale={locale} tone="white" />
+
+      {/* why partner: four visibility channels + the community, in one block */}
+      <Section tone="paper" labelledBy="channels-h">
         <div className="container-x">
           <SectionHead kicker="360°">
             <DisplayTitle as="h2" id="channels-h" className="display-l" parts={[{ text: t(`${P}.channelsTitle`), bold: true }]} />
           </SectionHead>
-          <div className="grid gap-4 md:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {channels.map((c) => (
-              <article key={c} className="card p-6 md:p-8">
-                <div className="flex items-baseline gap-4">
-                  <span className="tabular text-sm font-bold text-emerald-700" dir="ltr">{channelNo[c]}</span>
-                  <h3 className="text-xl font-black tracking-tight md:text-2xl">{t(`${P}.channels.${c}.title`)}</h3>
-                </div>
-                <ul className="mt-5 grid gap-2.5">
-                  {(t.raw(`${P}.channels.${c}.items`) as string[]).map((it) => (
-                    <li key={it} className="flex items-start gap-3 text-slate">
-                      <CheckIcon size={16} className="mt-1 shrink-0 text-emerald-700" />
+              <li key={c} className="card card-hover flex flex-col p-6">
+                <span aria-hidden className="stat-tile grid size-11 place-items-center rounded-xl text-sm font-black text-white tabular" dir="ltr">{channelNo[c]}</span>
+                <h3 className="mt-5 text-lg font-black tracking-tight">{t(`${P}.channels.${c}.title`)}</h3>
+                <ul className="mt-3 grid gap-2">
+                  {(t.raw(`${P}.channels.${c}.items`) as string[]).slice(0, 3).map((it) => (
+                    <li key={it} className="flex items-start gap-2.5 text-sm text-slate">
+                      <CheckIcon size={15} className="mt-0.5 shrink-0 text-emerald-700" />
                       {it}
                     </li>
                   ))}
                 </ul>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <div className="mt-6 rounded-[1.5rem] border border-mint-200 bg-mint-100 p-6 md:p-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="kicker">{t(`${P}.audience`)}</p>
-                <p className="mt-2 text-slate">{t(`${P}.audienceTotal`)}</p>
-              </div>
-              <p className="tabular text-4xl font-black tracking-tight md:text-5xl" dir="ltr">+{formatNumber(event.communityFollowers, locale)}</p>
-            </div>
-            <div className="mt-6 flex h-3 overflow-hidden rounded-full bg-mint-200" aria-hidden>
-              {audience.map((a, i) => (
-                <span key={a.id} style={{ width: `${(a.n / total) * 100}%` }} className={cn(audienceTone[i], i > 0 && "border-s-2 border-mint-100")} />
-              ))}
-            </div>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-              {audience.map((a, i) => (
-                <li key={a.id} className="flex items-center gap-3">
-                  <span aria-hidden className={cn("size-2.5 rounded-full", audienceTone[i])} />
-                  <a.Icon size={18} className="text-slate" />
+          <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-mint-200 bg-mint-100 px-6 py-5 md:flex-row md:items-center md:justify-between">
+            <p className="flex items-baseline gap-3">
+              <span className="tabular text-3xl font-black tracking-tight text-emerald-700" dir="ltr">+{formatNumber(event.communityFollowers, locale)}</span>
+              <span className="text-slate">{t(`${P}.audienceTotal`)}</span>
+            </p>
+            <ul className="flex flex-wrap gap-2" aria-label={t(`${P}.audience`)}>
+              {audience.map((a) => (
+                <li key={a.id} className="flex items-center gap-2 rounded-full border border-mint-200 bg-white px-3.5 py-1.5 text-sm">
+                  <a.Icon size={16} className="text-emerald-700" />
                   <span className="font-semibold">{a.label}</span>
-                  <span className="tabular ms-auto font-bold sm:ms-0" dir="ltr">{formatNumber(a.n, locale)}</span>
+                  <span className="tabular text-slate" dir="ltr">{formatNumber(a.n, locale)}</span>
                 </li>
               ))}
             </ul>
@@ -99,30 +90,38 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         </div>
       </Section>
 
-      {/* packs */}
-      <Section tone="paper" labelledBy="packs-h">
+      {/* packs: each card carries its own benefits (no separate comparison table) */}
+      <Section tone="white" labelledBy="packs-h">
         <div className="container-x">
           <SectionHead kicker={t(`${P}.kicker`)}>
             <DisplayTitle as="h2" id="packs-h" className="display-l" parts={[{ text: t(`${P}.packsTitle`), bold: true }]} />
             <p className="lede mt-5 max-w-2xl">{t(`${P}.packsIntro`)}</p>
           </SectionHead>
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid items-start gap-5 lg:grid-cols-3">
             {packs.map((pk) => (
               <article
                 key={pk.id}
+                aria-labelledby={`pack-${pk.id}`}
                 className={cn(
-                  "card relative flex flex-col !rounded-[1.75rem] p-7 md:p-8",
-                  // Premium: 2px emerald border + mint wash + "Recommended" ticket label.
-                  pk.highlighted && "!border-2 !border-emerald-500 !bg-mint-100 shadow-[0_30px_60px_-30px_rgb(0_107_54/0.45)] lg:-my-4 lg:py-12",
+                  "card relative flex h-full flex-col !rounded-3xl p-7",
+                  pk.highlighted && "!border-2 !border-emerald-500 shadow-[0_30px_60px_-30px_rgb(0_107_54/0.45)]",
                 )}
               >
-                {pk.highlighted ? (
-                  <span className="ticket-label absolute -top-3.5 start-7">{t(`${P}.recommended`)}</span>
-                ) : null}
-                <span aria-hidden className={cn("text-[5rem] font-black leading-none tracking-[-0.05em]", pk.highlighted ? "text-emerald-500" : "text-emerald-500/25")} dir="ltr">{pk.number}</span>
-                <p className="mt-4 text-sm font-bold text-emerald-700">{t(`${P}.packs.${pk.id}.label`)}</p>
-                <h3 className="mt-2 text-2xl font-black tracking-tight">{t(`${P}.packs.${pk.id}.name`)}</h3>
-                <p className="mt-4 text-slate">{t(`${P}.packs.${pk.id}.focus`)}</p>
+                {pk.highlighted ? <span className="ticket-label absolute -top-3.5 start-7">{t(`${P}.recommended`)}</span> : null}
+                <p className="text-sm font-bold text-emerald-700">{t(`${P}.packs.${pk.id}.label`)}</p>
+                <h3 id={`pack-${pk.id}`} className="mt-2 text-xl font-black tracking-tight md:text-2xl">{t(`${P}.packs.${pk.id}.name`)}</h3>
+                <p className="mt-3 text-sm text-slate">{t(`${P}.packs.${pk.id}.focus`)}</p>
+                <dl className="mt-6 grid gap-3.5 border-t border-ink/10 pt-6">
+                  {matrixRows.map((r) => (
+                    <div key={r} className="flex items-start gap-3">
+                      <CheckIcon size={16} className="mt-0.5 shrink-0 text-emerald-700" />
+                      <div className="min-w-0">
+                        <dt className="text-xs font-bold uppercase tracking-[0.08em] text-ink rtl:normal-case rtl:tracking-normal">{t(`${P}.matrix.${r}.label`)}</dt>
+                        <dd className="mt-0.5 text-sm text-slate">{t(`${P}.matrix.${r}.${pk.id}`)}</dd>
+                      </div>
+                    </div>
+                  ))}
+                </dl>
                 <a href="#talk" className={cn("btn btn-sm mt-auto self-start", pk.highlighted ? "btn-primary" : "btn-outline")} style={{ marginTop: "2rem" }}>
                   {t("common.partnerWithUs")}
                 </a>
@@ -130,83 +129,18 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
             ))}
           </div>
 
-          {/* matrix */}
-          <h3 className="mt-20 text-2xl font-black tracking-tight md:text-3xl">{t(`${P}.matrixTitle`)}</h3>
-          <div className="mt-8 hidden overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white shadow-[var(--shadow-card)] md:block">
-            <table className="w-full border-collapse text-start text-sm">
-              <caption className="sr-only">{t(`${P}.matrixCaption`)}</caption>
-              <thead>
-                <tr className="bg-mint-100 text-ink">
-                  <th scope="col" className="w-[16%] p-5 text-start font-semibold text-slate">{t(`${P}.benefit`)}</th>
-                  {packs.map((pk) => (
-                    <th key={pk.id} scope="col" className={cn("p-5 text-start", pk.highlighted && "bg-emerald-700 text-white")}>
-                      <span className={cn("block text-xs font-semibold", pk.highlighted ? "text-white" : "text-slate")}>{t(`${P}.packs.${pk.id}.label`)}</span>
-                      <span className="mt-1 block text-base font-black">{t(`${P}.packs.${pk.id}.name`)}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {matrixRows.map((r) => (
-                  <tr key={r} className="border-t border-ink/10 align-top even:bg-paper">
-                    <th scope="row" className="p-5 text-start font-bold">{t(`${P}.matrix.${r}.label`)}</th>
-                    {packs.map((pk) => (
-                      <td key={pk.id} className={cn("p-5 text-slate", pk.highlighted && "bg-emerald-500/[0.06] text-ink")}>{t(`${P}.matrix.${r}.${pk.id}`)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-8 grid gap-4 md:hidden">
-            {packs.map((pk) => (
-              <section key={pk.id} aria-label={t(`${P}.packs.${pk.id}.name`)} className={cn("overflow-hidden rounded-[1.25rem] border bg-white shadow-[var(--shadow-card)]", pk.highlighted ? "border-2 border-emerald-500" : "border-ink/10")}>
-                <header className={cn("p-5", pk.highlighted ? "bg-emerald-700 text-white" : "bg-mint-100 text-ink")}>
-                  <p className={cn("text-xs font-semibold", pk.highlighted ? "text-white" : "text-slate")}>{t(`${P}.packs.${pk.id}.label`)}</p>
-                  <p className="mt-1 font-black">{t(`${P}.packs.${pk.id}.name`)}</p>
-                </header>
-                <dl className="divide-y divide-ink/10">
-                  {matrixRows.map((r) => (
-                    <div key={r} className="p-4 even:bg-paper">
-                      <dt className="text-xs font-bold uppercase tracking-[0.08em] text-emerald-700 rtl:tracking-normal">{t(`${P}.matrix.${r}.label`)}</dt>
-                      <dd className="mt-1 text-sm text-slate">{t(`${P}.matrix.${r}.${pk.id}`)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ))}
-          </div>
-
-          {/* exclusive */}
-          <div className="relative mt-16 overflow-hidden rounded-[1.75rem] bg-emerald-700 p-8 text-white md:p-12">
+          {/* exclusive option: one slim line */}
+          <div className="relative mt-6 flex flex-col gap-4 overflow-hidden rounded-3xl bg-emerald-700 px-7 py-6 text-white md:flex-row md:items-center md:justify-between md:px-10">
             <div aria-hidden className="zellige zellige-white absolute inset-0 opacity-[0.12]" />
             <div className="relative max-w-3xl">
               <p className="kicker !text-white">{t(`${P}.exclusiveKicker`)}</p>
-              <h3 className="mt-4 text-[clamp(1.75rem,4vw,3rem)] font-black leading-[1.05] tracking-tight">{t(`${P}.exclusiveTitle`)}</h3>
-              <p className="mt-4 text-lg text-white">{t(`${P}.exclusiveText`)}</p>
+              <p className="mt-2 text-xl font-black leading-snug tracking-tight md:text-2xl">{t(`${P}.exclusiveTitle`)}</p>
+              <p className="mt-1.5 text-white/90">{t(`${P}.exclusiveText`)}</p>
             </div>
+            <a href="#talk" className="btn btn-outline btn-sm relative shrink-0 self-start !border-white !text-white hover:!bg-white hover:!text-emerald-700 md:self-center">
+              {t("common.partnerWithUs")}
+            </a>
           </div>
-        </div>
-      </Section>
-
-      {/* process */}
-      <Section tone="white" labelledBy="process-h">
-        <div className="container-x">
-          <SectionHead kicker={t(`${P}.kicker`)}>
-            <DisplayTitle as="h2" id="process-h" className="display-l" parts={[{ text: t(`${P}.processTitle`), bold: true }]} />
-          </SectionHead>
-          <ol className="grid gap-8 md:grid-cols-4 md:gap-6">
-            {processSteps.map((s, i) => (
-              <li key={s} className="relative">
-                <div className="flex items-center gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-emerald-500 bg-white font-black tabular" dir="ltr">{i + 1}</span>
-                  {i < processSteps.length - 1 ? <span aria-hidden className="hidden h-px flex-1 bg-gradient-to-r from-emerald-500 to-transparent md:block rtl:bg-gradient-to-l" /> : null}
-                </div>
-                <h3 className="mt-5 text-xl font-black">{t(`${P}.process.${s}.title`)}</h3>
-                <p className="mt-2 text-slate">{t(`${P}.process.${s}.text`)}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </Section>
 
@@ -234,13 +168,28 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         </Section>
       ) : null}
 
-      <Section tone={showSponsors ? "white" : "paper"} id="talk">
-        <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
-          <FormPanel title={t(`${P}.formTitle`)} intro={t(`${P}.formIntro`)}>
-            <SponsorForm />
-          </FormPanel>
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <ContactCard locale={locale} title={t(`${P}.contactTitle`)} name={p.name} role={t("contactPage.partnershipsRole")} phone={p.phone} whatsapp={p.whatsapp} email={p.email} />
+      {/* contact: how it works in one row, then the form + Ayoub's card */}
+      <Section tone={showSponsors ? "white" : "paper"} id="talk" labelledBy="process-h">
+        <div className="container-x">
+          <h2 id="process-h" className="kicker mb-5">{t(`${P}.processTitle`)}</h2>
+          <ol className="mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((s, i) => (
+              <li key={s} className="flex items-start gap-3 rounded-2xl border border-ink/[0.08] bg-white p-4">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-500 text-sm font-black text-white tabular" dir="ltr">{i + 1}</span>
+                <div className="min-w-0">
+                  <p className="font-bold leading-tight">{t(`${P}.process.${s}.title`)}</p>
+                  <p className="mt-1 text-sm text-slate">{t(`${P}.process.${s}.text`)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
+            <FormPanel title={t(`${P}.formTitle`)} intro={t(`${P}.formIntro`)}>
+              <SponsorForm />
+            </FormPanel>
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
+              <ContactCard locale={locale} title={t(`${P}.contactTitle`)} name={p.name} role={t("contactPage.partnershipsRole")} phone={p.phone} whatsapp={p.whatsapp} email={p.email} />
+            </div>
           </div>
         </div>
       </Section>

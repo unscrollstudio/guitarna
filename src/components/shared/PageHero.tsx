@@ -10,6 +10,7 @@ export function PageHero({
   intro,
   children,
   numeral,
+  compact = false,
 }: {
   kicker: string;
   titleA: string;
@@ -17,9 +18,17 @@ export function PageHero({
   intro?: string;
   children?: ReactNode;
   numeral?: string;
+  /** Smaller title and tighter spacing, for simple ECSEL-style pages. */
+  compact?: boolean;
 }) {
   return (
-    <section className="on-paper grain relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] md:pt-[calc(var(--header-h)+5rem)]">
+    <section
+      className={
+        compact
+          ? "on-paper grain relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)] md:pt-[calc(var(--header-h)+3.5rem)]"
+          : "on-paper grain relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] md:pt-[calc(var(--header-h)+5rem)]"
+      }
+    >
       <div aria-hidden className="spotlight -top-40 end-[-10%] h-[520px] w-[620px]" />
       <div aria-hidden className="spotlight -bottom-48 start-[-15%] h-[420px] w-[560px] opacity-70" />
       {numeral ? (
@@ -31,13 +40,13 @@ export function PageHero({
           {numeral}
         </span>
       ) : null}
-      <div className="container-x relative pb-12 md:pb-16">
+      <div className={compact ? "container-x relative pb-10 md:pb-12" : "container-x relative pb-12 md:pb-16"}>
         <p className="kicker mb-6 flex items-center gap-3">
           <span aria-hidden className="inline-block h-px w-8 bg-current opacity-70" />
           {kicker}
         </p>
-        <DisplayTitle as="h1" reveal="load" className="display-xl max-w-5xl" parts={[{ text: titleA }, { text: titleB, bold: true, accent: true }]} />
-        {intro ? <p className="lede mt-7 max-w-2xl">{intro}</p> : null}
+        <DisplayTitle as="h1" reveal="load" className={compact ? "display-l max-w-4xl" : "display-xl max-w-5xl"} parts={[{ text: titleA }, { text: titleB, bold: true, accent: true }]} />
+        {intro ? <p className={compact ? "lede mt-5 max-w-2xl" : "lede mt-7 max-w-2xl"}>{intro}</p> : null}
         {children}
       </div>
       <div className="container-x relative">

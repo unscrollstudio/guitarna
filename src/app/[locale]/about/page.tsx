@@ -88,12 +88,22 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <Section tone="paper" labelledBy="org-h">
         <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <article className="card grid gap-8 p-6 sm:grid-cols-[10rem_1fr] md:p-10">
-            {/* TODO: organiser portrait (photo not supplied in the kit) */}
-            <div aria-hidden className="relative grid aspect-[4/5] w-full max-w-[10rem] place-items-center overflow-hidden rounded-2xl bg-mint-100">
-              <div className="zellige absolute inset-0 opacity-[0.09]" />
-              <span className="relative text-4xl font-black text-emerald-700" dir="ltr">NA</span>
-            </div>
+          <article className="card grid gap-8 p-6 sm:grid-cols-[13rem_1fr] md:p-10">
+            {o.photo ? (
+              <Image
+                src={o.photo}
+                alt={o.displayName}
+                width={1000}
+                height={1000}
+                sizes="(min-width: 640px) 208px, 100vw"
+                className="aspect-square w-full max-w-[13rem] rounded-2xl object-cover shadow-[0_18px_40px_-24px_rgb(10_18_14/0.45)]"
+              />
+            ) : (
+              <div aria-hidden className="relative grid aspect-[4/5] w-full max-w-[10rem] place-items-center overflow-hidden rounded-2xl bg-mint-100">
+                <div className="zellige absolute inset-0 opacity-[0.09]" />
+                <span className="relative text-4xl font-black text-emerald-700" dir="ltr">NA</span>
+              </div>
+            )}
             <div>
               <h2 id="org-h" className="kicker">{t(`${A}.organiserTitle`)}</h2>
               <p className="mt-3 text-3xl font-black tracking-tight">{o.displayName}</p>

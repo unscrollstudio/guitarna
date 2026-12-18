@@ -12,6 +12,8 @@ export const siteConfig = {
       brand: "Nacereddine Abidi Guitar Coach",
       phone: "+213 661 40 89 47",
       email: "nacereddine.abidi@gmail.com",
+      /** Portrait supplied by the organiser (with the NA Guitar Coach mark). */
+      photo: "/team/nacereddine-abidi.webp" as string | undefined,
     },
     partnerships: {
       name: "MANSOURI Ayoub",

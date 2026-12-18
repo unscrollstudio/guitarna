@@ -13,6 +13,7 @@ import { ProgramTeaser } from "@/components/home/ProgramTeaser";
 import { ArtistsRow } from "@/components/home/ArtistsRow";
 import { WhyTakePart } from "@/components/home/WhyTakePart";
 import { ExhibitorsBlock } from "@/components/home/ExhibitorsBlock";
+import { PartnersBlock } from "@/components/home/PartnersBlock";
 import { VenueBlock } from "@/components/home/VenueBlock";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -47,6 +48,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     ...(siteConfig.features.showArtists ? [(tone: Tone) => <ArtistsRow locale={locale} tone={tone} />] : []),
     (tone) => <WhyTakePart locale={locale} tone={tone} />,
     (tone) => <ExhibitorsBlock locale={locale} tone={tone} />,
+    (tone) => <PartnersBlock locale={locale} tone={tone} />,
     (tone) => <VenueBlock locale={locale} tone={tone} />,
     (tone) => <FaqSection locale={locale} tone={tone} />,
   ];

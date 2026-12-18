@@ -519,9 +519,6 @@
         "focus": "Technical and logistics: sound, backline, turnkey stands, accommodation, catering, transport and the awards."
       }
     },
-    "matrixTitle": "Compare the packs",
-    "matrixCaption": "Benefits per sponsor pack",
-    "benefit": "Benefit",
     "matrix": {
       "status": {
         "label": "Status",
@@ -811,5 +808,10 @@
       "s09_3": "Lotfi Raïna Raï · Sat 09"
     },
     "contactPrivacy": "We only use your details to answer your message. See our <link>privacy notice</link>."
+  },
+  "partnersBlock": {
+    "kicker": "Alongside us",
+    "titleA": "Our",
+    "titleB": "partners"
   }
 }

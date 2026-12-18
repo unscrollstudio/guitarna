@@ -516,6 +516,7 @@
 /* Big number: solid emerald-700 (AA on white), upgraded to a subtle vertical emerald gradient
    where background-clip:text is supported. Both ends pass AA for large text on white (≥4.62). */
 .stat-number {
+  position: relative;
   display: inline-flex;
   align-items: flex-start;
   font-size: clamp(2.75rem, 5vw, 4rem);
@@ -533,15 +534,20 @@
     color: transparent;
   }
 }
-/* Ordinal suffix ("nd", "e") from the messages: small and raised, via CSS. */
+/* Ordinal suffix ("nd", "e") from the messages: small and raised, via CSS.
+   Absolutely positioned so it takes no width: the digit itself stays centred in the card.
+   It sits outside the number's box, so it carries its own colour (the parent's gradient
+   text-clip only paints inside that box). */
 .stat-ord {
+  position: absolute;
+  top: 0.18em;
+  inset-inline-start: calc(100% + 0.06em);
   font-size: 0.42em;
   line-height: 1;
   letter-spacing: 0;
-  vertical-align: baseline;
-  position: relative;
-  top: 0.18em;
-  margin-inline-start: 0.06em;
+  white-space: nowrap;
+  color: var(--color-emerald-700);
+  -webkit-text-fill-color: var(--color-emerald-700);
 }
 /* The string segment behind each card; hovering the card plucks its own segment once (damped). */
 .stat-seg {

@@ -30,7 +30,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <Section tone="white">
         <div className="container-x">
           <div className="grid gap-5 md:grid-cols-2">
-            <ContactCard locale={locale} title={t(`${C}.organisation`)} name={o.name} role={t(`${C}.organisationRole`)} phone={o.phone} whatsapp={siteConfig.whatsapp.number} email={o.email} />
+            <ContactCard locale={locale} title={t(`${C}.organisation`)} name={o.name} role={t(`${C}.organisationRole`)} phone={o.phone} whatsapp={siteConfig.whatsapp.number} email={o.email} photo={o.photo} />
             <ContactCard locale={locale} title={t(`${C}.partnerships`)} name={p.name} role={t(`${C}.partnershipsRole`)} phone={p.phone} whatsapp={p.whatsapp} email={p.email} />
           </div>
           <div className="mt-12">
