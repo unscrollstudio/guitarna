@@ -3,7 +3,7 @@
  * switch to professional addresses on the new domain.
  */
 export const siteConfig = {
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.guitarnaexpo.com").replace(/\/$/, ""),
 
   contacts: {
     organiser: {
@@ -11,7 +11,7 @@ export const siteConfig = {
       displayName: "Nacereddine Abidi",
       brand: "Nacereddine Abidi Guitar Coach",
       phone: "+213 661 40 89 47",
-      email: "nacereddine.abidi@gmail.com",
+      email: "info@guitarnaexpo.com",
       /** Portrait supplied by the organiser (with the NA Guitar Coach mark). */
       photo: "/team/nacereddine-abidi.webp" as string | undefined,
     },
@@ -20,10 +20,10 @@ export const siteConfig = {
       displayName: "Ayoub Mansouri",
       phone: "+213 540 46 22 33",
       whatsapp: "213540462233",
-      email: "ayoubms.space@gmail.com",
+      email: "commercial@guitarnaexpo.com",
     },
     general: {
-      email: "", // TODO: general contact address on the new domain
+      email: "info@guitarnaexpo.com",
     },
   },
 
