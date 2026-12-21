@@ -1,0 +1,139 @@
+{
+  "lang": "fr",
+  "items": [
+    {
+      "kind": "section",
+      "title": "Votre entreprise",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "entreprise",
+      "label": "Entreprise / marque",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "secteur_activite",
+      "label": "Secteur d'activité",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "section",
+      "title": "Personne à contacter",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "prenom",
+      "label": "Prénom",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "nom",
+      "label": "Nom",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "fonction",
+      "label": "Votre fonction",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "telephone",
+      "label": "Téléphone",
+      "type": "tel",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "section",
+      "title": "Votre intérêt",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "interet[]",
+      "label": "Intéressé par",
+      "type": "checkbox",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Pack 1 · Premium",
+          "label": "Pack 1 · Premium"
+        },
+        {
+          "value": "Pack 2 · Officiel",
+          "label": "Pack 2 · Officiel"
+        },
+        {
+          "value": "Pack 3 · Associé",
+          "label": "Pack 3 · Associé"
+        },
+        {
+          "value": "Option exclusive",
+          "label": "Option exclusive"
+        },
+        {
+          "value": "Partenariat en nature",
+          "label": "Partenariat en nature"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "field",
+      "name": "message",
+      "label": "Message (facultatif)",
+      "type": "textarea",
+      "required": false,
+      "placeholder": null,
+      "options": [],
+      "full": true
+    }
+  ],
+  "consent": {
+    "before": "J'accepte que GuitarNA Expo traite mes données pour gérer cette demande, comme décrit dans la",
+    "link": {
+      "href": "https://www.guitarnaexpo.com/fr/privacy",
+      "label": "politique de confidentialité"
+    },
+    "after": "."
+  }
+}

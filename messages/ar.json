@@ -830,5 +830,10 @@
     "photo": "صورة",
     "video": "فيديو",
     "more": "عرض المزيد"
+  },
+  "scaneventForm": {
+    "appTitle": "شارتك في تطبيق ScanEvent",
+    "appText": "ستتلقى رسالة تأكيد عبر البريد الإلكتروني تتضمن معلومات الدخول. شارتك الخاصة بـ GuitarNA Expo في انتظارك في تطبيق ScanEvent: قدّمها عند المدخل.",
+    "appButton": "حمّل تطبيق ScanEvent"
   }
 }

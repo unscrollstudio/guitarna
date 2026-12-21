@@ -1,0 +1,420 @@
+{
+  "lang": "en",
+  "items": [
+    {
+      "kind": "section",
+      "title": "Your company",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "entreprise",
+      "label": "Company / brand",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "activite",
+      "label": "Activity",
+      "type": "select",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Luthier / instrument maker",
+          "label": "Luthier / instrument maker"
+        },
+        {
+          "value": "Effects pedals",
+          "label": "Effects pedals"
+        },
+        {
+          "value": "Music shop / distribution",
+          "label": "Music shop / distribution"
+        },
+        {
+          "value": "School",
+          "label": "School"
+        },
+        {
+          "value": "Cultural association",
+          "label": "Cultural association"
+        },
+        {
+          "value": "Audio equipment",
+          "label": "Audio equipment"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "site_web",
+      "label": "Website or Instagram (optional)",
+      "type": "text",
+      "required": false,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "section",
+      "title": "Contact person",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "prenom",
+      "label": "First name",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "nom",
+      "label": "Last name",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "telephone",
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "wilaya",
+      "label": "Wilaya",
+      "type": "select",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "01 - Adrar",
+          "label": "01 - Adrar"
+        },
+        {
+          "value": "02 - Chlef",
+          "label": "02 - Chlef"
+        },
+        {
+          "value": "03 - Laghouat",
+          "label": "03 - Laghouat"
+        },
+        {
+          "value": "04 - Oum El Bouaghi",
+          "label": "04 - Oum El Bouaghi"
+        },
+        {
+          "value": "05 - Batna",
+          "label": "05 - Batna"
+        },
+        {
+          "value": "06 - Béjaïa",
+          "label": "06 - Béjaïa"
+        },
+        {
+          "value": "07 - Biskra",
+          "label": "07 - Biskra"
+        },
+        {
+          "value": "08 - Béchar",
+          "label": "08 - Béchar"
+        },
+        {
+          "value": "09 - Blida",
+          "label": "09 - Blida"
+        },
+        {
+          "value": "10 - Bouira",
+          "label": "10 - Bouira"
+        },
+        {
+          "value": "11 - Tamanrasset",
+          "label": "11 - Tamanrasset"
+        },
+        {
+          "value": "12 - Tébessa",
+          "label": "12 - Tébessa"
+        },
+        {
+          "value": "13 - Tlemcen",
+          "label": "13 - Tlemcen"
+        },
+        {
+          "value": "14 - Tiaret",
+          "label": "14 - Tiaret"
+        },
+        {
+          "value": "15 - Tizi Ouzou",
+          "label": "15 - Tizi Ouzou"
+        },
+        {
+          "value": "16 - Alger",
+          "label": "16 - Alger"
+        },
+        {
+          "value": "17 - Djelfa",
+          "label": "17 - Djelfa"
+        },
+        {
+          "value": "18 - Jijel",
+          "label": "18 - Jijel"
+        },
+        {
+          "value": "19 - Sétif",
+          "label": "19 - Sétif"
+        },
+        {
+          "value": "20 - Saïda",
+          "label": "20 - Saïda"
+        },
+        {
+          "value": "21 - Skikda",
+          "label": "21 - Skikda"
+        },
+        {
+          "value": "22 - Sidi Bel Abbès",
+          "label": "22 - Sidi Bel Abbès"
+        },
+        {
+          "value": "23 - Annaba",
+          "label": "23 - Annaba"
+        },
+        {
+          "value": "24 - Guelma",
+          "label": "24 - Guelma"
+        },
+        {
+          "value": "25 - Constantine",
+          "label": "25 - Constantine"
+        },
+        {
+          "value": "26 - Médéa",
+          "label": "26 - Médéa"
+        },
+        {
+          "value": "27 - Mostaganem",
+          "label": "27 - Mostaganem"
+        },
+        {
+          "value": "28 - M'Sila",
+          "label": "28 - M'Sila"
+        },
+        {
+          "value": "29 - Mascara",
+          "label": "29 - Mascara"
+        },
+        {
+          "value": "30 - Ouargla",
+          "label": "30 - Ouargla"
+        },
+        {
+          "value": "31 - Oran",
+          "label": "31 - Oran"
+        },
+        {
+          "value": "32 - El Bayadh",
+          "label": "32 - El Bayadh"
+        },
+        {
+          "value": "33 - Illizi",
+          "label": "33 - Illizi"
+        },
+        {
+          "value": "34 - Bordj Bou Arréridj",
+          "label": "34 - Bordj Bou Arréridj"
+        },
+        {
+          "value": "35 - Boumerdès",
+          "label": "35 - Boumerdès"
+        },
+        {
+          "value": "36 - El Tarf",
+          "label": "36 - El Tarf"
+        },
+        {
+          "value": "37 - Tindouf",
+          "label": "37 - Tindouf"
+        },
+        {
+          "value": "38 - Tissemsilt",
+          "label": "38 - Tissemsilt"
+        },
+        {
+          "value": "39 - El Oued",
+          "label": "39 - El Oued"
+        },
+        {
+          "value": "40 - Khenchela",
+          "label": "40 - Khenchela"
+        },
+        {
+          "value": "41 - Souk Ahras",
+          "label": "41 - Souk Ahras"
+        },
+        {
+          "value": "42 - Tipaza",
+          "label": "42 - Tipaza"
+        },
+        {
+          "value": "43 - Mila",
+          "label": "43 - Mila"
+        },
+        {
+          "value": "44 - Aïn Defla",
+          "label": "44 - Aïn Defla"
+        },
+        {
+          "value": "45 - Naâma",
+          "label": "45 - Naâma"
+        },
+        {
+          "value": "46 - Aïn Témouchent",
+          "label": "46 - Aïn Témouchent"
+        },
+        {
+          "value": "47 - Ghardaïa",
+          "label": "47 - Ghardaïa"
+        },
+        {
+          "value": "48 - Relizane",
+          "label": "48 - Relizane"
+        },
+        {
+          "value": "49 - Timimoun",
+          "label": "49 - Timimoun"
+        },
+        {
+          "value": "50 - Bordj Badji Mokhtar",
+          "label": "50 - Bordj Badji Mokhtar"
+        },
+        {
+          "value": "51 - Ouled Djellal",
+          "label": "51 - Ouled Djellal"
+        },
+        {
+          "value": "52 - Béni Abbès",
+          "label": "52 - Béni Abbès"
+        },
+        {
+          "value": "53 - In Salah",
+          "label": "53 - In Salah"
+        },
+        {
+          "value": "54 - In Guezzam",
+          "label": "54 - In Guezzam"
+        },
+        {
+          "value": "55 - Touggourt",
+          "label": "55 - Touggourt"
+        },
+        {
+          "value": "56 - Djanet",
+          "label": "56 - Djanet"
+        },
+        {
+          "value": "57 - El M'Ghair",
+          "label": "57 - El M'Ghair"
+        },
+        {
+          "value": "58 - El Meniaa",
+          "label": "58 - El Meniaa"
+        },
+        {
+          "value": "Outside Algeria",
+          "label": "Outside Algeria"
+        }
+      ],
+      "full": false
+    },
+    {
+      "kind": "section",
+      "title": "Your stand",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "produits_exposes",
+      "label": "What will you exhibit?",
+      "type": "textarea",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": true
+    },
+    {
+      "kind": "field",
+      "name": "taille_stand_souhaitee",
+      "label": "Stand size wanted (e.g. 3 × 2 m)",
+      "type": "text",
+      "required": false,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "besoins_stand[]",
+      "label": "Stand needs",
+      "type": "checkbox",
+      "required": false,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "I need power",
+          "label": "I need power"
+        },
+        {
+          "value": "I need a table",
+          "label": "I need a table"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "field",
+      "name": "message",
+      "label": "Message (optional)",
+      "type": "textarea",
+      "required": false,
+      "placeholder": null,
+      "options": [],
+      "full": true
+    }
+  ],
+  "consent": {
+    "before": "I agree that GuitarNA Expo processes my data to handle this request, as described in the privacy notice.",
+    "link": null,
+    "after": ""
+  }
+}

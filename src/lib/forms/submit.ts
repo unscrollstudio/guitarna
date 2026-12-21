@@ -1,8 +1,7 @@
 /**
  * The single, swappable form adapter used by every form on the site.
  * It posts to /api/forms/[type]; the route validates with the same zod schema and
- * forwards it: visitor, exhibitor and sponsor registrations to the ScanEvent Manager, the contact form to the
- * provider chosen by FORMS_PROVIDER (mock | google-sheets | custom).
+ * forwards to the provider chosen by FORMS_PROVIDER (mock | google-sheets | custom).
  */
 import { HONEYPOT, type FormData, type FormType } from "./schemas";
 
@@ -21,7 +20,7 @@ export async function submitForm<T extends FormType>(type: T, data: FormData<T>,
   try {
     res = await fetch(`/api/forms/${type}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Form-Locale": document.documentElement.lang || "fr" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...data, [HONEYPOT]: honeypot }),
     });
   } catch {

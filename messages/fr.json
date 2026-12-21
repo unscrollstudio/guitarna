@@ -829,5 +829,10 @@
     "photo": "Photo",
     "video": "Vidéo",
     "more": "Voir plus"
+  },
+  "scaneventForm": {
+    "appTitle": "Votre badge est dans l'application ScanEvent",
+    "appText": "Vous allez recevoir un e-mail de confirmation avec vos accès. Votre badge GuitarNA Expo vous attend dans l'application ScanEvent : présentez-le à l'entrée.",
+    "appButton": "Télécharger l'application ScanEvent"
   }
 }

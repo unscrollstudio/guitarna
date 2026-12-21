@@ -7,21 +7,10 @@ import { days } from "@/content/event";
 import { AddToCalendar } from "@/components/ui/AddToCalendar";
 import { CheckIcon, DownloadIcon } from "@/components/ui/icons";
 
-/**
- * QR content of the pass: the same contact card (vCard) as a ScanEvent badge, so the ScanEvent
- * scanner at the entrance recognises the visitor (by e-mail) — the registration itself is in the
- * ScanEvent Manager. Without contact details, the registration ID alone.
- */
-export type PassContact = { firstName: string; lastName: string; email: string; phone: string };
-const esc = (s: string) => s.replace(/[\\;,\n]/g, (c) => (c === "\n" ? " " : `\\${c}`));
-export const qrPayload = (id: string, c?: PassContact) =>
-  c
-    ? ["BEGIN:VCARD", "VERSION:3.0", `N:${esc(c.lastName)};${esc(c.firstName)};;;`, `FN:${esc(`${c.firstName} ${c.lastName}`)}`,
-       "ORG:", "TITLE:", `EMAIL:${esc(c.email)}`, `TEL:${esc(c.phone)}`, "NOTE:GuitarNA Expo 2027", "END:VCARD"].join("\n")
-    : `GUITARNA-EXPO-2027:${id}`;
+const qrPayload = (id: string) => `GUITARNA-EXPO-2027:${id}`;
 
-/** Animated visitor pass with perforated stub; QR generated client-side (ScanEvent badge format). */
-export function VisitorPass({ id, name, dayIds, contact, onReset }: { id: string; name: string; dayIds: string[]; contact?: PassContact; onReset: () => void }) {
+/** Animated visitor pass with perforated stub; QR generated client-side from the registration ID. */
+export function VisitorPass({ id, name, dayIds, onReset }: { id: string; name: string; dayIds: string[]; onReset: () => void }) {
   const t = useTranslations();
   const locale = useLocale();
   const reduce = useReducedMotion();
@@ -44,10 +33,9 @@ export function VisitorPass({ id, name, dayIds, contact, onReset }: { id: string
   const shortId = id.slice(0, 8).toUpperCase();
 
   useEffect(() => {
-    QRCode.toDataURL(qrPayload(id, contact), { margin: 1, width: 480, color: { dark: "#0A120E", light: "#FFFFFF" }, errorCorrectionLevel: "M" })
+    QRCode.toDataURL(qrPayload(id), { margin: 1, width: 480, color: { dark: "#0A120E", light: "#FFFFFF" }, errorCorrectionLevel: "M" })
       .then(setQr)
       .catch(() => setQr(null));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const download = async () => {
@@ -55,7 +43,6 @@ export function VisitorPass({ id, name, dayIds, contact, onReset }: { id: string
     try {
       await drawAndDownload({
         id,
-        contact,
         shortId,
         name,
         dayLabel,
@@ -175,7 +162,6 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 async function drawAndDownload(p: {
   id: string;
-  contact?: PassContact;
   shortId: string;
   name: string;
   dayLabel: string;
@@ -280,7 +266,7 @@ async function drawAndDownload(p: {
   ctx.setLineDash([]);
 
   // QR
-  const qrUrl = await QRCode.toDataURL(qrPayload(p.id, p.contact), { margin: 1, width: 520, color: { dark: "#0A120E", light: "#FFFFFF" } });
+  const qrUrl = await QRCode.toDataURL(qrPayload(p.id), { margin: 1, width: 520, color: { dark: "#0A120E", light: "#FFFFFF" } });
   const qr = await loadImg(qrUrl);
   roundRect(ctx, W / 2 - 280, 870, 560, 560, 32);
   ctx.fillStyle = "#FFFFFF";

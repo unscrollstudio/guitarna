@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { FORM_TYPES, HONEYPOT, schemas, type FormType } from "@/lib/forms/schemas";
-import { getProvider, providerFor, viaScanEvent } from "@/lib/forms/providers";
+import { getProvider } from "@/lib/forms/providers";
 import { rateLimit } from "@/lib/forms/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -41,18 +41,11 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ type: stri
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
-  const meta = {
-    receivedAt: new Date().toISOString(),
-    // Language of the page the form was sent from (the ScanEvent form of that language is used).
-    locale: (req.headers.get("x-form-locale") ?? req.headers.get("accept-language") ?? "").slice(0, 2),
-  };
   try {
-    const { id } = await providerFor(type as FormType).submit(type as FormType, parsed.data as Record<string, unknown>, meta);
-    // A copy also goes to the provider set by FORMS_PROVIDER (e.g. Google Sheets), if any; never blocking.
-    if (viaScanEvent(type as FormType) && (process.env.FORMS_PROVIDER ?? "mock").toLowerCase() !== "mock") {
-      await getProvider().submit(type as FormType, parsed.data as Record<string, unknown>, meta)
-        .catch((e) => console.error("[forms] copy to FORMS_PROVIDER failed", e));
-    }
+    const { id } = await getProvider().submit(type as FormType, parsed.data as Record<string, unknown>, {
+      receivedAt: new Date().toISOString(),
+      locale: req.headers.get("accept-language")?.slice(0, 2),
+    });
     return NextResponse.json({ ok: true, id });
   } catch (e) {
     console.error("[forms] provider error", e);

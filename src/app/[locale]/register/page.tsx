@@ -4,7 +4,8 @@ import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { FormPanel } from "@/components/shared/FormPanel";
-import { VisitorForm } from "@/components/forms/VisitorForm";
+import { ScanEventForm } from "@/components/forms/ScanEventForm";
+import { getScanEventForm } from "@/lib/scanevent-forms";
 import { OpeningHours } from "@/components/shared/OpeningHours";
 import { CheckIcon, PinIcon } from "@/components/ui/icons";
 
@@ -28,7 +29,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
       <section className="bg-white pb-24 pt-12 md:pb-32">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-14">
           <FormPanel title={t("registerPage.formTitle")}>
-            <VisitorForm />
+            <ScanEventForm kind="visitor" schema={await getScanEventForm("visitor", locale)} />
           </FormPanel>
           <aside className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
             <div className="card !border-mint-200 !bg-mint-100 p-6">

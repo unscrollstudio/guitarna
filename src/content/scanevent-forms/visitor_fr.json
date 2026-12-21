@@ -1,0 +1,426 @@
+{
+  "lang": "fr",
+  "items": [
+    {
+      "kind": "section",
+      "title": "Vos coordonnées",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "prenom",
+      "label": "Prénom",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "nom",
+      "label": "Nom",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "whatsapp",
+      "label": "Téléphone / WhatsApp",
+      "type": "tel",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "wilaya",
+      "label": "Wilaya",
+      "type": "select",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "01 - Adrar",
+          "label": "01 - Adrar"
+        },
+        {
+          "value": "02 - Chlef",
+          "label": "02 - Chlef"
+        },
+        {
+          "value": "03 - Laghouat",
+          "label": "03 - Laghouat"
+        },
+        {
+          "value": "04 - Oum El Bouaghi",
+          "label": "04 - Oum El Bouaghi"
+        },
+        {
+          "value": "05 - Batna",
+          "label": "05 - Batna"
+        },
+        {
+          "value": "06 - Béjaïa",
+          "label": "06 - Béjaïa"
+        },
+        {
+          "value": "07 - Biskra",
+          "label": "07 - Biskra"
+        },
+        {
+          "value": "08 - Béchar",
+          "label": "08 - Béchar"
+        },
+        {
+          "value": "09 - Blida",
+          "label": "09 - Blida"
+        },
+        {
+          "value": "10 - Bouira",
+          "label": "10 - Bouira"
+        },
+        {
+          "value": "11 - Tamanrasset",
+          "label": "11 - Tamanrasset"
+        },
+        {
+          "value": "12 - Tébessa",
+          "label": "12 - Tébessa"
+        },
+        {
+          "value": "13 - Tlemcen",
+          "label": "13 - Tlemcen"
+        },
+        {
+          "value": "14 - Tiaret",
+          "label": "14 - Tiaret"
+        },
+        {
+          "value": "15 - Tizi Ouzou",
+          "label": "15 - Tizi Ouzou"
+        },
+        {
+          "value": "16 - Alger",
+          "label": "16 - Alger"
+        },
+        {
+          "value": "17 - Djelfa",
+          "label": "17 - Djelfa"
+        },
+        {
+          "value": "18 - Jijel",
+          "label": "18 - Jijel"
+        },
+        {
+          "value": "19 - Sétif",
+          "label": "19 - Sétif"
+        },
+        {
+          "value": "20 - Saïda",
+          "label": "20 - Saïda"
+        },
+        {
+          "value": "21 - Skikda",
+          "label": "21 - Skikda"
+        },
+        {
+          "value": "22 - Sidi Bel Abbès",
+          "label": "22 - Sidi Bel Abbès"
+        },
+        {
+          "value": "23 - Annaba",
+          "label": "23 - Annaba"
+        },
+        {
+          "value": "24 - Guelma",
+          "label": "24 - Guelma"
+        },
+        {
+          "value": "25 - Constantine",
+          "label": "25 - Constantine"
+        },
+        {
+          "value": "26 - Médéa",
+          "label": "26 - Médéa"
+        },
+        {
+          "value": "27 - Mostaganem",
+          "label": "27 - Mostaganem"
+        },
+        {
+          "value": "28 - M'Sila",
+          "label": "28 - M'Sila"
+        },
+        {
+          "value": "29 - Mascara",
+          "label": "29 - Mascara"
+        },
+        {
+          "value": "30 - Ouargla",
+          "label": "30 - Ouargla"
+        },
+        {
+          "value": "31 - Oran",
+          "label": "31 - Oran"
+        },
+        {
+          "value": "32 - El Bayadh",
+          "label": "32 - El Bayadh"
+        },
+        {
+          "value": "33 - Illizi",
+          "label": "33 - Illizi"
+        },
+        {
+          "value": "34 - Bordj Bou Arréridj",
+          "label": "34 - Bordj Bou Arréridj"
+        },
+        {
+          "value": "35 - Boumerdès",
+          "label": "35 - Boumerdès"
+        },
+        {
+          "value": "36 - El Tarf",
+          "label": "36 - El Tarf"
+        },
+        {
+          "value": "37 - Tindouf",
+          "label": "37 - Tindouf"
+        },
+        {
+          "value": "38 - Tissemsilt",
+          "label": "38 - Tissemsilt"
+        },
+        {
+          "value": "39 - El Oued",
+          "label": "39 - El Oued"
+        },
+        {
+          "value": "40 - Khenchela",
+          "label": "40 - Khenchela"
+        },
+        {
+          "value": "41 - Souk Ahras",
+          "label": "41 - Souk Ahras"
+        },
+        {
+          "value": "42 - Tipaza",
+          "label": "42 - Tipaza"
+        },
+        {
+          "value": "43 - Mila",
+          "label": "43 - Mila"
+        },
+        {
+          "value": "44 - Aïn Defla",
+          "label": "44 - Aïn Defla"
+        },
+        {
+          "value": "45 - Naâma",
+          "label": "45 - Naâma"
+        },
+        {
+          "value": "46 - Aïn Témouchent",
+          "label": "46 - Aïn Témouchent"
+        },
+        {
+          "value": "47 - Ghardaïa",
+          "label": "47 - Ghardaïa"
+        },
+        {
+          "value": "48 - Relizane",
+          "label": "48 - Relizane"
+        },
+        {
+          "value": "49 - Timimoun",
+          "label": "49 - Timimoun"
+        },
+        {
+          "value": "50 - Bordj Badji Mokhtar",
+          "label": "50 - Bordj Badji Mokhtar"
+        },
+        {
+          "value": "51 - Ouled Djellal",
+          "label": "51 - Ouled Djellal"
+        },
+        {
+          "value": "52 - Béni Abbès",
+          "label": "52 - Béni Abbès"
+        },
+        {
+          "value": "53 - In Salah",
+          "label": "53 - In Salah"
+        },
+        {
+          "value": "54 - In Guezzam",
+          "label": "54 - In Guezzam"
+        },
+        {
+          "value": "55 - Touggourt",
+          "label": "55 - Touggourt"
+        },
+        {
+          "value": "56 - Djanet",
+          "label": "56 - Djanet"
+        },
+        {
+          "value": "57 - El M'Ghair",
+          "label": "57 - El M'Ghair"
+        },
+        {
+          "value": "58 - El Meniaa",
+          "label": "58 - El Meniaa"
+        },
+        {
+          "value": "Hors Algérie",
+          "label": "Hors Algérie"
+        }
+      ],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "tranche_age",
+      "label": "Tranche d'âge",
+      "type": "select",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Moins de 18 ans",
+          "label": "Moins de 18 ans"
+        },
+        {
+          "value": "18–24",
+          "label": "18–24"
+        },
+        {
+          "value": "25–34",
+          "label": "25–34"
+        },
+        {
+          "value": "35–44",
+          "label": "35–44"
+        },
+        {
+          "value": "45–54",
+          "label": "45–54"
+        },
+        {
+          "value": "55 et +",
+          "label": "55 et +"
+        }
+      ],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "profil",
+      "label": "Vous êtes…",
+      "type": "radio",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Visiteur",
+          "label": "Visiteur"
+        },
+        {
+          "value": "Musicien",
+          "label": "Musicien"
+        },
+        {
+          "value": "Élève / étudiant",
+          "label": "Élève / étudiant"
+        },
+        {
+          "value": "Professionnel",
+          "label": "Professionnel"
+        },
+        {
+          "value": "Créateur de contenu",
+          "label": "Créateur de contenu"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "section",
+      "title": "Votre visite",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "jours_visite[]",
+      "label": "Jour(s) de visite",
+      "type": "checkbox",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Jeudi 07 janvier 2027",
+          "label": "Jeudi 07 janvier 2027"
+        },
+        {
+          "value": "Vendredi 08 janvier 2027",
+          "label": "Vendredi 08 janvier 2027"
+        },
+        {
+          "value": "Samedi 09 janvier 2027",
+          "label": "Samedi 09 janvier 2027"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "field",
+      "name": "masterclasses[]",
+      "label": "Masterclasses qui vous intéressent",
+      "type": "checkbox",
+      "required": false,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Mehdi (Groupe Nessma) · Jeu. 07",
+          "label": "Mehdi (Groupe Nessma) · Jeu. 07"
+        },
+        {
+          "value": "Nazim Mohammedi & Yani Ait Menguelat · Ven. 08",
+          "label": "Nazim Mohammedi & Yani Ait Menguelat · Ven. 08"
+        },
+        {
+          "value": "Kamal Aziz – mandole chaâbi · Sam. 09",
+          "label": "Kamal Aziz – mandole chaâbi · Sam. 09"
+        },
+        {
+          "value": "Lotfi Raïna Raï · Sam. 09",
+          "label": "Lotfi Raïna Raï · Sam. 09"
+        }
+      ],
+      "full": true
+    }
+  ],
+  "consent": {
+    "before": "J'accepte que GuitarNA Expo traite mes données pour gérer cette demande, comme décrit dans la",
+    "link": {
+      "href": "https://www.guitarnaexpo.com/fr/privacy",
+      "label": "politique de confidentialité"
+    },
+    "after": "."
+  }
+}

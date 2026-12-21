@@ -10,7 +10,7 @@ import { days } from "@/content/event";
 import { TextField, SelectField, ChipGroup, Chip, CheckboxRow, useErrorText } from "./fields";
 import { Honeypot, ConsentLabel, SubmitRow } from "./FormBits";
 import { useFormFlow } from "./useFormFlow";
-import { VisitorPass, type PassContact } from "./VisitorPass";
+import { VisitorPass } from "./VisitorPass";
 
 type In = z.input<typeof visitorSchema>;
 type Out = z.output<typeof visitorSchema>;
@@ -21,7 +21,7 @@ export function VisitorForm() {
   const locale = useLocale();
   const err = useErrorText();
   const [hp, setHp] = useState("");
-  const [passData, setPassData] = useState<{ name: string; days: string[]; contact: PassContact } | null>(null);
+  const [passData, setPassData] = useState<{ name: string; days: string[] } | null>(null);
   const {
     register,
     handleSubmit,
@@ -37,8 +37,7 @@ export function VisitorForm() {
 
   const onSubmit = async (data: Out) => {
     const id = await run(data, hp);
-    if (id) setPassData({ name: `${data.firstName} ${data.lastName}`, days: data.days,
-      contact: { firstName: data.firstName, lastName: data.lastName, email: data.email, phone: data.phone } });
+    if (id) setPassData({ name: `${data.firstName} ${data.lastName}`, days: data.days });
   };
 
   if (status === "success" && resultId && passData) {
@@ -47,7 +46,6 @@ export function VisitorForm() {
         id={resultId}
         name={passData.name}
         dayIds={passData.days}
-        contact={passData.contact}
         onReset={() => {
           reset();
           setPassData(null);
