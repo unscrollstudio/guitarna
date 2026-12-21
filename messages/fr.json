@@ -148,15 +148,18 @@
     "ceremony": "Cérémonie"
   },
   "sessions": {
-    "s07_1": "Inauguration officielle et ouverture de l'exposition",
-    "s07_2": "Masterclass et showcase live de Mehdi (Groupe Nessma) / Nessma Flamenco",
-    "s08_1": "Exposition en continu (stands luthiers, pédales, audio, démonstrations)",
-    "s08_2": "Masterclass guitare avec Nazim Mohammedi (Babylone) et Yani Ait Menguelat (Freaklane)",
-    "s08_3": "Showcase live de BB Blues & Guests",
-    "s09_1": "Exposition en continu",
-    "s09_2": "Masterclass mandole chaâbi avec Kamal Aziz",
-    "s09_3": "Masterclass guitare avec Lotfi Raïna Raï",
-    "s09_4": "Cérémonie de remise des prix et grand concert de clôture de Raïna Raï"
+    "s07_1": "Inauguration et démarrage de l'exposition",
+    "s07_2": "Masterclass 1",
+    "s07_3": "Fin de l'exposition",
+    "s07_4": "Concert",
+    "s08_1": "Masterclass 2 et ouverture de l'exposition",
+    "s08_2": "Masterclass 3",
+    "s08_3": "Fin de l'exposition",
+    "s08_4": "Concert",
+    "s09_1": "Masterclass 4 et début de l'exposition",
+    "s09_2": "Masterclass 5",
+    "s09_3": "Fin de l'exposition",
+    "s09_4": "Concert"
   },
   "disciplines": {
     "guitar": "Guitare",

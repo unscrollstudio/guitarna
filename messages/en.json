@@ -148,15 +148,18 @@
     "ceremony": "Ceremony"
   },
   "sessions": {
-    "s07_1": "Official opening and exhibition opens to the public",
-    "s07_2": "Masterclass and live showcase: Mehdi (Groupe Nessma) / Nessma Flamenco",
-    "s08_1": "Exhibition all day: luthiers, pedal makers, audio gear, live demos",
-    "s08_2": "Guitar masterclass with Nazim Mohammedi (Babylone) and Yani Ait Menguelat (Freaklane)",
-    "s08_3": "Live showcase: BB Blues & Guests",
-    "s09_1": "Exhibition all day",
-    "s09_2": "Mandole chaâbi masterclass with Kamal Aziz",
-    "s09_3": "Guitar masterclass with Lotfi Raïna Raï",
-    "s09_4": "Awards ceremony and closing concert by Raïna Raï"
+    "s07_1": "Opening ceremony and exhibition begins",
+    "s07_2": "Masterclass 1",
+    "s07_3": "Exhibition closes",
+    "s07_4": "Concert",
+    "s08_1": "Masterclass 2 and exhibition opens",
+    "s08_2": "Masterclass 3",
+    "s08_3": "Exhibition closes",
+    "s08_4": "Concert",
+    "s09_1": "Masterclass 4 and exhibition begins",
+    "s09_2": "Masterclass 5",
+    "s09_3": "Exhibition closes",
+    "s09_4": "Concert"
   },
   "disciplines": {
     "guitar": "Guitar",

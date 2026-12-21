@@ -63,57 +63,69 @@ export const eventSource = {
     {
       "day_fr": "Jeudi 07 janvier 2027",
       "day_ar": "الخميس 07 جانفي 2027",
-      "hours": "10h00 – 21h00",
+      "hours": "14h00 – 19h00",
       "sessions": [
         {
-          "slot": "10h00 – 21h00",
-          "title": "Inauguration officielle et ouverture de l'exposition"
+          "slot": "14h00",
+          "title": "Inauguration et démarrage de l'exposition"
         },
         {
-          "slot": "Soirée",
-          "title": "Masterclass et showcase live de Mehdi (Groupe Nessma) / Nessma Flamenco"
+          "slot": "15h00",
+          "title": "Masterclass 1"
+        },
+        {
+          "slot": "19h00",
+          "title": "Fin de l'exposition"
+        },
+        {
+          "slot": "19h30",
+          "title": "Concert"
         }
       ]
     },
     {
       "day_fr": "Vendredi 08 janvier 2027",
       "day_ar": "الجمعة 08 جانفي 2027",
-      "hours": "10h00 – 21h00",
+      "hours": "10h00 – 19h00",
       "sessions": [
         {
-          "slot": "10h00 – 17h00",
-          "title": "Exposition en continu (stands luthiers, pédales, audio, démonstrations)"
+          "slot": "10h00",
+          "title": "Masterclass 2 et ouverture de l'exposition"
         },
         {
-          "slot": "Journée",
-          "title": "Masterclass guitare avec Nazim Mohammedi (Babylone) et Yani Ait Menguelat (Freaklane)"
+          "slot": "15h00",
+          "title": "Masterclass 3"
         },
         {
-          "slot": "Soirée",
-          "title": "Showcase live de BB Blues & Guests"
+          "slot": "19h00",
+          "title": "Fin de l'exposition"
+        },
+        {
+          "slot": "19h30",
+          "title": "Concert"
         }
       ]
     },
     {
       "day_fr": "Samedi 09 janvier 2027",
       "day_ar": "السبت 09 جانفي 2027",
-      "hours": "10h00 – 21h30",
+      "hours": "10h00 – 19h00",
       "sessions": [
         {
-          "slot": "10h00 – 21h30",
-          "title": "Exposition en continu"
+          "slot": "10h00",
+          "title": "Masterclass 4 et début de l'exposition"
         },
         {
-          "slot": "Journée",
-          "title": "Masterclass mandole chaâbi avec Kamal Aziz"
+          "slot": "15h00",
+          "title": "Masterclass 5"
         },
         {
-          "slot": "Journée",
-          "title": "Masterclass guitare avec Lotfi Raïna Raï"
+          "slot": "19h00",
+          "title": "Fin de l'exposition"
         },
         {
-          "slot": "Soirée",
-          "title": "Cérémonie de remise des prix et grand concert de clôture de Raïna Raï"
+          "slot": "19h30",
+          "title": "Concert"
         }
       ]
     }

@@ -31,7 +31,7 @@ export const event = {
   expectedVisitors: src.event.expected_visitors,
   registrationFormUrl: src.event.registration_url, // the organiser's existing Google Form
   communityFollowers: 27000,
-  masterclassCount: 4,
+  masterclassCount: 5,
   concertCount: 3,
   entryPriceDA: 0,
   firstEdition: { city: "Constantine", partner: "Institut Français d'Algérie" }, // no date in the kit
@@ -102,18 +102,21 @@ function toSlot(s: string): Slot {
 const sessionMeta: { id: string; types: SessionType[]; artistIds: ArtistId[] }[][] = [
   [
     { id: "s07_1", types: ["exhibition"], artistIds: [] },
-    { id: "s07_2", types: ["masterclass", "showcase"], artistIds: ["mehdi"] },
+    { id: "s07_2", types: ["masterclass"], artistIds: [] },
+    { id: "s07_3", types: ["exhibition"], artistIds: [] },
+    { id: "s07_4", types: ["showcase"], artistIds: [] },
   ],
   [
-    { id: "s08_1", types: ["exhibition"], artistIds: [] },
-    { id: "s08_2", types: ["masterclass"], artistIds: ["nazim", "yani"] },
-    { id: "s08_3", types: ["showcase"], artistIds: ["bbblues"] },
+    { id: "s08_1", types: ["exhibition", "masterclass"], artistIds: [] },
+    { id: "s08_2", types: ["masterclass"], artistIds: [] },
+    { id: "s08_3", types: ["exhibition"], artistIds: [] },
+    { id: "s08_4", types: ["showcase"], artistIds: [] },
   ],
   [
-    { id: "s09_1", types: ["exhibition"], artistIds: [] },
-    { id: "s09_2", types: ["masterclass"], artistIds: ["kamal"] },
-    { id: "s09_3", types: ["masterclass"], artistIds: ["lotfi"] },
-    { id: "s09_4", types: ["ceremony", "showcase"], artistIds: ["rainarai"] },
+    { id: "s09_1", types: ["exhibition", "masterclass"], artistIds: [] },
+    { id: "s09_2", types: ["masterclass"], artistIds: [] },
+    { id: "s09_3", types: ["exhibition"], artistIds: [] },
+    { id: "s09_4", types: ["showcase"], artistIds: [] },
   ],
 ];
 
