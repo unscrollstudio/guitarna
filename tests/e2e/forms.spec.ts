@@ -1,9 +1,12 @@
+import { createRequire } from "node:module";
+import { readFile } from "node:fs/promises";
 import type { Page } from "@playwright/test";
 import { test, expect, LOCALES, messages, settled, watchPage, expectNoProblems, type Locale } from "./helpers";
-import { scanevent, scaneventFormUrl, type ScanEventFormKind } from "../../src/lib/scanevent";
+
+const jsQRPath = createRequire(__filename).resolve("jsqr/dist/jsQR.js");
 
 type FormSpec = {
-  type: "contact";
+  type: "visitor" | "exhibitor" | "sponsor" | "contact";
   path: string;
   /** Fills every required field with valid data. */
   fillValid: (page: Page, phone: string) => Promise<void>;
@@ -12,10 +15,63 @@ type FormSpec = {
 };
 
 const form = (page: Page) => page.locator("form").filter({ has: page.locator('button[type="submit"]') });
+const check = (page: Page, name: string, value?: string) =>
+  form(page).locator(`input[name="${name}"]${value ? `[value="${value}"]` : ""}`).check({ force: true });
 
-// Visitor, exhibitor and partner registrations are the ScanEvent Manager forms embedded in an iframe
-// (checked below, "ScanEvent registration forms"); the contact form is the only form the site still runs itself.
 const FORMS: FormSpec[] = [
+  {
+    type: "visitor",
+    path: "/register",
+    emailField: "email",
+    phoneField: "phone",
+    fillValid: async (page, phone) => {
+      const f = form(page);
+      await f.locator('[name="firstName"]').fill("Yacine");
+      await f.locator('[name="lastName"]').fill("Benali");
+      await f.locator('[name="email"]').fill("yacine@example.com");
+      await f.locator('[name="phone"]').fill(phone);
+      await f.locator('[name="wilaya"]').selectOption("16");
+      await f.locator('[name="ageRange"]').selectOption("25-34");
+      await f.locator('[name="profile"]').selectOption("musician");
+      await check(page, "days", "d08");
+      await check(page, "days", "d09");
+      await check(page, "consent");
+    },
+  },
+  {
+    type: "exhibitor",
+    path: "/exhibit",
+    emailField: "email",
+    phoneField: "phone",
+    fillValid: async (page, phone) => {
+      const f = form(page);
+      await f.locator('[name="company"]').fill("Atelier Test");
+      await f.locator('[name="activity"]').selectOption("luthier");
+      await f.locator('[name="contactName"]').fill("Samir Test");
+      await f.locator('[name="phone"]').fill(phone);
+      await f.locator('[name="email"]').fill("samir@example.com");
+      await f.locator('[name="wilaya"]').selectOption("25");
+      await f.locator('[name="exhibits"]').fill("Handmade guitars and ouds.");
+      await check(page, "consent");
+    },
+  },
+  {
+    type: "sponsor",
+    path: "/partners",
+    emailField: "email",
+    phoneField: "phone",
+    fillValid: async (page, phone) => {
+      const f = form(page);
+      await f.locator('[name="company"]').fill("Brand Test");
+      await f.locator('[name="sector"]').fill("Telecom");
+      await f.locator('[name="contactName"]').fill("Lina Test");
+      await f.locator('[name="role"]').fill("Marketing lead");
+      await f.locator('[name="phone"]').fill(phone);
+      await f.locator('[name="email"]').fill("lina@example.com");
+      await check(page, "interest", "premium");
+      await check(page, "consent");
+    },
+  },
   {
     type: "contact",
     path: "/contact",
@@ -113,7 +169,51 @@ for (const locale of LOCALES) {
         expect(body.id).toMatch(/^[0-9a-f-]{36}$/);
         if (spec.phoneField) expect(res.request().postDataJSON()[spec.phoneField]).toBe("+213661234567"); // normalised on the client
 
-        await expect(page.getByRole("status").filter({ hasText: t.forms.successTitle })).toBeVisible();
+        if (spec.type !== "visitor") {
+          await expect(page.getByRole("status").filter({ hasText: t.forms.successTitle })).toBeVisible();
+        } else {
+          // Visitor pass: name, scannable QR encoding the registration id, PNG download.
+          await expect(page.getByRole("status").filter({ hasText: t.pass.success })).toBeVisible();
+          await expect(page.getByText("Yacine Benali", { exact: true })).toBeVisible();
+          const qr = page.getByRole("img", { name: new RegExp(t.pass.qrAlt.split("{id}")[0]!.trim()) });
+          await expect(qr).toBeVisible();
+          await page.addScriptTag({ path: jsQRPath });
+          const decoded = await qr.evaluate(async (img: HTMLImageElement) => {
+            await img.decode();
+            const c = document.createElement("canvas");
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            const ctx = c.getContext("2d")!;
+            ctx.drawImage(img, 0, 0);
+            const d = ctx.getImageData(0, 0, c.width, c.height);
+            return (window as unknown as { jsQR: (d: Uint8ClampedArray, w: number, h: number) => { data: string } | null }).jsQR(d.data, c.width, c.height)?.data ?? null;
+          });
+          // Same QR as a ScanEvent badge (vCard): the scanner at the entrance finds the visitor by e-mail.
+          expect(decoded).toContain("BEGIN:VCARD");
+          expect(decoded).toContain("FN:Yacine Benali");
+          expect(decoded).toContain("EMAIL:yacine@example.com");
+
+          const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: t.pass.download }).click()]);
+          expect(dl.suggestedFilename()).toMatch(/^guitarna-expo-2027-pass-[0-9A-F]{8}\.png$/);
+          // Save a copy first: reading the browser's temp file directly can hit a Windows file lock.
+          const saved = test.info().outputPath("pass.png");
+          await dl.saveAs(saved);
+          const bytes = await readFile(saved);
+          expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a"); // PNG signature
+          const fromPng = await page.evaluate(async (b64) => {
+            const img = new Image();
+            img.src = `data:image/png;base64,${b64}`;
+            await img.decode();
+            const c = document.createElement("canvas");
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            const ctx = c.getContext("2d")!;
+            ctx.drawImage(img, 0, 0);
+            const d = ctx.getImageData(0, 0, c.width, c.height);
+            return (window as unknown as { jsQR: (d: Uint8ClampedArray, w: number, h: number) => { data: string } | null }).jsQR(d.data, c.width, c.height)?.data ?? null;
+          }, bytes.toString("base64"));
+          expect(fromPng, "QR in the downloaded PNG").toBe(decoded);
+        }
         expectNoProblems(problems);
       });
 
@@ -129,41 +229,6 @@ for (const locale of LOCALES) {
         expect(res.status()).toBe(200); // bots see a success…
         await expect(page.getByRole("status").first()).toBeVisible();
       });
-    });
-  }
-}
-
-// ScanEvent registration forms: each page embeds the Manager form of its kind, in the page language.
-// The frame is answered by a local stub (no request leaves the test machine); the stub reports its height
-// the way the real forms do (postMessage "sf-height"), and the frame must follow it.
-const EMBEDS: { kind: ScanEventFormKind; path: string; title: (t: (typeof messages)[Locale]) => string }[] = [
-  { kind: "visitor", path: "/register", title: (t) => t.registerPage.formTitle },
-  { kind: "exhibitor", path: "/exhibit", title: (t) => t.exhibitPage.formTitle },
-  { kind: "partner", path: "/partners", title: (t) => t.partnersPage.formTitle },
-];
-
-for (const locale of LOCALES) {
-  const t = messages[locale];
-  for (const e of EMBEDS) {
-    test(`ScanEvent ${e.kind} form embedded on ${e.path} (${locale})`, async ({ page }, info) => {
-      test.skip(info.project.name !== "mobile" && info.project.name !== "desktop", "forms: mobile + desktop");
-      const url = scaneventFormUrl(e.kind, locale);
-      expect(url).toBe(`${scanevent.formsBase}${scanevent.forms[e.kind]}_${locale}`);
-      await page.route(`${scanevent.formsOrigin}/**`, (route) =>
-        route.fulfill({
-          contentType: "text/html",
-          body: `<!doctype html><html><body style="margin:0"><form><input name="email"></form>
-            <script>parent.postMessage({ type: "sf-height", height: 1234 }, "*");</script></body></html>`,
-        }),
-      );
-      await page.goto(`/${locale}${e.path}`);
-      await settled(page);
-      const frame = page.locator(`iframe[src="${url}"]`);
-      await frame.scrollIntoViewIfNeeded();
-      await expect(frame).toHaveCount(1);
-      await expect(frame).toHaveAttribute("title", e.title(t));
-      await expect(page.frameLocator(`iframe[src="${url}"]`).locator('input[name="email"]')).toBeAttached();
-      await expect.poll(async () => Math.round((await frame.boundingBox())?.height ?? 0)).toBe(1234);
     });
   }
 }
