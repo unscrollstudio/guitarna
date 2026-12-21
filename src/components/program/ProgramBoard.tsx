@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { days, artistById, artistCredit, type SessionType } from "@/content/event";
+import { days as staticDays, artistById, artistCredit, type Day, type SessionType } from "@/content/event";
 import { formatRange, slotLabel } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { SessionTypeTag, typeDot } from "./SessionTypeTag";
@@ -9,7 +9,7 @@ import { SessionTypeTag, typeDot } from "./SessionTypeTag";
 const TYPES: SessionType[] = ["exhibition", "masterclass", "showcase", "ceremony"];
 
 /** Desktop: three columns side by side. Mobile: tabs (roving tabindex, arrow keys). */
-export function ProgramBoard() {
+export function ProgramBoard({ days = staticDays }: { days?: Day[] }) {
   const t = useTranslations();
   const locale = useLocale();
   const [active, setActive] = useState(0);
@@ -99,10 +99,10 @@ export function ProgramBoard() {
                     <span className={s.slot.kind === "range" ? "inline-block" : undefined}>{slotLabel(s.slot, locale, dp)}</span>
                   </p>
                   <div>
-                    <p className="text-[1.05rem] font-semibold leading-snug">{t(`sessions.${s.id}`)}</p>
-                    {s.artistIds.length ? (
+                    <p className="text-[1.05rem] font-semibold leading-snug">{s.label ?? t(`sessions.${s.id}`)}</p>
+                    {s.artistIds.length || s.credit ? (
                       <p className="mt-1.5 text-sm text-slate">
-                        {t("programPage.with")} {s.artistIds.map((a) => artistCredit(artistById[a])).join(" · ")}
+                        {t("programPage.with")} {s.credit ?? s.artistIds.map((a) => artistCredit(artistById[a])).join(" · ")}
                       </p>
                     ) : null}
                     <div className="mt-3 flex flex-wrap gap-2">

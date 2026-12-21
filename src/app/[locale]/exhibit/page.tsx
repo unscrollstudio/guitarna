@@ -8,7 +8,7 @@ import { FormPanel } from "@/components/shared/FormPanel";
 import { ContactCard } from "@/components/shared/ContactCard";
 import { Section, SectionHead } from "@/components/ui/Section";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
-import { ExhibitorForm } from "@/components/forms/ExhibitorForm";
+import { ScanEventForm } from "@/components/forms/ScanEventForm";
 import { FretDot } from "@/components/ui/FretDot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -87,8 +87,8 @@ export default async function ExhibitPage({ params }: { params: Promise<{ locale
 
       <Section tone="white" id="apply">
         <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
-          <FormPanel title={t("exhibitPage.formTitle")} intro={t("exhibitPage.formIntro")}>
-            <ExhibitorForm />
+          <FormPanel embedded title={t("exhibitPage.formTitle")} intro={t("exhibitPage.formIntro")}>
+            <ScanEventForm kind="exhibitor" title={t("exhibitPage.formTitle")} />
           </FormPanel>
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
             <ContactCard locale={locale} title={t("exhibitPage.contactTitle")} name={p.name} role={t("contactPage.partnershipsRole")} phone={p.phone} whatsapp={p.whatsapp} email={p.email} />

@@ -31,7 +31,7 @@ export async function DayCard({ day, locale, headlinesOnly = true }: { day: Day;
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700 rtl:tracking-normal">
                 {slotLabel(s.slot, locale, { day: t("dayparts.day"), evening: t("dayparts.evening") })}
               </p>
-              <p className="mt-0.5 leading-snug text-ink">{t(`sessions.${s.id}`)}</p>
+              <p className="mt-0.5 leading-snug text-ink">{s.label ?? t(`sessions.${s.id}`)}</p>
             </div>
           </li>
         ))}

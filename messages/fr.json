@@ -813,5 +813,21 @@
     "kicker": "À nos côtés",
     "titleA": "Nos",
     "titleB": "partenaires"
+  },
+  "galleryBlock": {
+    "kicker": "En images",
+    "titleA": "La",
+    "titleB": "galerie",
+    "photos": "Photos",
+    "videos": "Vidéos",
+    "tabs": "Photos et vidéos",
+    "open": "Agrandir",
+    "play": "Lire la vidéo",
+    "close": "Fermer",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "photo": "Photo",
+    "video": "Vidéo",
+    "more": "Voir plus"
   }
 }

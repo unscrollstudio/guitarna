@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { ScanEventPixel } from "@/components/layout/ScanEventPixel";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh bg-white text-ink">
         <NextIntlClientProvider>
           <SmoothScroll />
+          <ScanEventPixel />
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
