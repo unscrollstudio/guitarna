@@ -12,7 +12,8 @@ import { FormPanel } from "@/components/shared/FormPanel";
 import { ContactCard } from "@/components/shared/ContactCard";
 import { Section, SectionHead } from "@/components/ui/Section";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
-import { SponsorForm } from "@/components/forms/SponsorForm";
+import { ScanEventForm } from "@/components/forms/ScanEventForm";
+import { getScanEventForm } from "@/lib/scanevent-forms";
 import { PartnersBlock } from "@/components/home/PartnersBlock";
 import { CheckIcon, FacebookIcon, InstagramIcon, TikTokIcon } from "@/components/ui/icons";
 
@@ -185,7 +186,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           </ol>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
             <FormPanel title={t(`${P}.formTitle`)} intro={t(`${P}.formIntro`)}>
-              <SponsorForm />
+              <ScanEventForm kind="partner" schema={await getScanEventForm("partner", locale)} />
             </FormPanel>
             <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
               <ContactCard locale={locale} title={t(`${P}.contactTitle`)} name={p.name} role={t("contactPage.partnershipsRole")} phone={p.phone} whatsapp={p.whatsapp} email={p.email} />

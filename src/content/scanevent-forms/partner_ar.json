@@ -1,0 +1,136 @@
+{
+  "lang": "ar",
+  "items": [
+    {
+      "kind": "section",
+      "title": "مؤسستك",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "entreprise",
+      "label": "المؤسسة / العلامة",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "secteur_activite",
+      "label": "القطاع",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "section",
+      "title": "الشخص المسؤول",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "prenom",
+      "label": "الاسم",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "nom",
+      "label": "اللقب",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "fonction",
+      "label": "وظيفتك",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "telephone",
+      "label": "الهاتف",
+      "type": "tel",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "email",
+      "label": "البريد الإلكتروني",
+      "type": "email",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "section",
+      "title": "اهتمامك",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "interet[]",
+      "label": "مهتمّ بـ",
+      "type": "checkbox",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "الباقة 1 · بريميوم",
+          "label": "الباقة 1 · بريميوم"
+        },
+        {
+          "value": "الباقة 2 · الرسمية",
+          "label": "الباقة 2 · الرسمية"
+        },
+        {
+          "value": "الباقة 3 · الشريكة",
+          "label": "الباقة 3 · الشريكة"
+        },
+        {
+          "value": "الخيار الحصري",
+          "label": "الخيار الحصري"
+        },
+        {
+          "value": "شراكة عينية",
+          "label": "شراكة عينية"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "field",
+      "name": "message",
+      "label": "الرسالة (اختياري)",
+      "type": "textarea",
+      "required": false,
+      "placeholder": null,
+      "options": [],
+      "full": true
+    }
+  ],
+  "consent": {
+    "before": "أوافق على أن يعالج GuitarNA Expo بياناتي لمعالجة هذا الطلب، كما هو موضّح في إشعار الخصوصية.",
+    "link": null,
+    "after": ""
+  }
+}

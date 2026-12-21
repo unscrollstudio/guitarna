@@ -17,7 +17,8 @@
     "qa:shots": "node scripts/qa-screenshots.mjs",
     "build:flag-off": "node scripts/build-flag-off.mjs",
     "test:e2e": "npm run build && npm run build:flag-off && playwright test",
-    "test:e2e:run": "playwright test"
+    "test:e2e:run": "playwright test",
+    "forms:snapshot": "npx -y tsx --tsconfig tsconfig.json scripts/scanevent-forms-snapshot.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.17",

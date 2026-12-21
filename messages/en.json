@@ -816,5 +816,26 @@
     "kicker": "Alongside us",
     "titleA": "Our",
     "titleB": "partners"
+  },
+  "galleryBlock": {
+    "kicker": "In pictures",
+    "titleA": "The",
+    "titleB": "gallery",
+    "photos": "Photos",
+    "videos": "Videos",
+    "tabs": "Photos and videos",
+    "open": "Enlarge",
+    "play": "Play the video",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "photo": "Photo",
+    "video": "Video",
+    "more": "Show more"
+  },
+  "scaneventForm": {
+    "appTitle": "Your badge is in the ScanEvent app",
+    "appText": "You will receive a confirmation e-mail with your access details. Your GuitarNA Expo badge is waiting for you in the ScanEvent app: show it at the entrance.",
+    "appButton": "Download the ScanEvent app"
   }
 }

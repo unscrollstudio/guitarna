@@ -31,14 +31,14 @@ export default defineConfig({
       url: `http://localhost:${PORT}/en`,
       reuseExistingServer: false,
       timeout: 120_000,
-      env: { FORMS_PROVIDER: "mock" },
+      env: { FORMS_PROVIDER: "mock", SCANEVENT_FORMS: "off" },
     },
     {
       command: `npx next start -p ${PORT + 1}`,
       url: `${FLAG_OFF_URL}/en`,
       reuseExistingServer: false,
       timeout: 120_000,
-      env: { FORMS_PROVIDER: "mock", NEXT_DIST_DIR: ".next-flagoff", NEXT_PUBLIC_FEATURE_SHOW_ARTISTS: "false" },
+      env: { FORMS_PROVIDER: "mock", SCANEVENT_FORMS: "off", NEXT_DIST_DIR: ".next-flagoff", NEXT_PUBLIC_FEATURE_SHOW_ARTISTS: "false" },
     },
   ],
   projects: [

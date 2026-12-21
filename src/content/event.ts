@@ -82,6 +82,10 @@ export interface Session {
   types: SessionType[];
   artistIds: ArtistId[];
   sourceTitleFr: string;
+  /** Sessions added in the ScanEvent Manager (not in messages/*.json): title shown as entered there. */
+  label?: string;
+  /** Speakers of a Manager-only session, as a ready-made credit line. */
+  credit?: string;
 }
 export interface Day {
   id: DayId;

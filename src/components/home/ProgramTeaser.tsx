@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { days } from "@/content/event";
+import { getProgramDays } from "@/lib/scanevent";
 import { DayCard } from "@/components/shared/DayCard";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
 import { SectionHead, toneClass, type Tone } from "@/components/ui/Section";
@@ -9,6 +9,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 
 export async function ProgramTeaser({ locale, tone = "white" }: { locale: string; tone?: Tone }) {
   const t = await getTranslations({ locale });
+  const days = await getProgramDays();   // ScanEvent Manager, static program as a fallback
   return (
     <section aria-labelledby="program-teaser" className={cn("relative section-y", toneClass(tone))}>
       <div className="container-x">

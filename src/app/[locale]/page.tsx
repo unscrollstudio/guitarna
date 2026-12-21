@@ -14,6 +14,8 @@ import { ArtistsRow } from "@/components/home/ArtistsRow";
 import { WhyTakePart } from "@/components/home/WhyTakePart";
 import { ExhibitorsBlock } from "@/components/home/ExhibitorsBlock";
 import { PartnersBlock } from "@/components/home/PartnersBlock";
+import { GalleryBlock } from "@/components/home/GalleryBlock";
+import { getGallery } from "@/lib/scanevent";
 import { VenueBlock } from "@/components/home/VenueBlock";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -41,6 +43,7 @@ function StringsDivider() {
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const gallery = await getGallery();   // ScanEvent Manager (photos and YouTube videos)
 
   // Background rhythm: paper hero → emerald marquee → paper numbers → white / mint pedalboard / white,
   // then white and paper alternate (whatever the artists flag) → mint final CTA → dark footer.
@@ -49,6 +52,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     (tone) => <WhyTakePart locale={locale} tone={tone} />,
     (tone) => <ExhibitorsBlock locale={locale} tone={tone} />,
     (tone) => <PartnersBlock locale={locale} tone={tone} />,
+    // Gallery from the ScanEvent Manager, right under the partners; left out (no empty band) until something is added.
+    ...(gallery.photos.length || gallery.videos.length ? [(tone: Tone) => <GalleryBlock locale={locale} gallery={gallery} tone={tone} />] : []),
     (tone) => <VenueBlock locale={locale} tone={tone} />,
     (tone) => <FaqSection locale={locale} tone={tone} />,
   ];

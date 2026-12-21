@@ -1,0 +1,423 @@
+{
+  "lang": "ar",
+  "items": [
+    {
+      "kind": "section",
+      "title": "معلوماتك",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "prenom",
+      "label": "الاسم",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "nom",
+      "label": "اللقب",
+      "type": "text",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "email",
+      "label": "البريد الإلكتروني",
+      "type": "email",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "whatsapp",
+      "label": "الهاتف / واتساب",
+      "type": "tel",
+      "required": true,
+      "placeholder": null,
+      "options": [],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "wilaya",
+      "label": "الولاية",
+      "type": "select",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "01 - أدرار",
+          "label": "01 - أدرار"
+        },
+        {
+          "value": "02 - الشلف",
+          "label": "02 - الشلف"
+        },
+        {
+          "value": "03 - الأغواط",
+          "label": "03 - الأغواط"
+        },
+        {
+          "value": "04 - أم البواقي",
+          "label": "04 - أم البواقي"
+        },
+        {
+          "value": "05 - باتنة",
+          "label": "05 - باتنة"
+        },
+        {
+          "value": "06 - بجاية",
+          "label": "06 - بجاية"
+        },
+        {
+          "value": "07 - بسكرة",
+          "label": "07 - بسكرة"
+        },
+        {
+          "value": "08 - بشار",
+          "label": "08 - بشار"
+        },
+        {
+          "value": "09 - البليدة",
+          "label": "09 - البليدة"
+        },
+        {
+          "value": "10 - البويرة",
+          "label": "10 - البويرة"
+        },
+        {
+          "value": "11 - تمنراست",
+          "label": "11 - تمنراست"
+        },
+        {
+          "value": "12 - تبسة",
+          "label": "12 - تبسة"
+        },
+        {
+          "value": "13 - تلمسان",
+          "label": "13 - تلمسان"
+        },
+        {
+          "value": "14 - تيارت",
+          "label": "14 - تيارت"
+        },
+        {
+          "value": "15 - تيزي وزو",
+          "label": "15 - تيزي وزو"
+        },
+        {
+          "value": "16 - الجزائر",
+          "label": "16 - الجزائر"
+        },
+        {
+          "value": "17 - الجلفة",
+          "label": "17 - الجلفة"
+        },
+        {
+          "value": "18 - جيجل",
+          "label": "18 - جيجل"
+        },
+        {
+          "value": "19 - سطيف",
+          "label": "19 - سطيف"
+        },
+        {
+          "value": "20 - سعيدة",
+          "label": "20 - سعيدة"
+        },
+        {
+          "value": "21 - سكيكدة",
+          "label": "21 - سكيكدة"
+        },
+        {
+          "value": "22 - سيدي بلعباس",
+          "label": "22 - سيدي بلعباس"
+        },
+        {
+          "value": "23 - عنابة",
+          "label": "23 - عنابة"
+        },
+        {
+          "value": "24 - قالمة",
+          "label": "24 - قالمة"
+        },
+        {
+          "value": "25 - قسنطينة",
+          "label": "25 - قسنطينة"
+        },
+        {
+          "value": "26 - المدية",
+          "label": "26 - المدية"
+        },
+        {
+          "value": "27 - مستغانم",
+          "label": "27 - مستغانم"
+        },
+        {
+          "value": "28 - المسيلة",
+          "label": "28 - المسيلة"
+        },
+        {
+          "value": "29 - معسكر",
+          "label": "29 - معسكر"
+        },
+        {
+          "value": "30 - ورقلة",
+          "label": "30 - ورقلة"
+        },
+        {
+          "value": "31 - وهران",
+          "label": "31 - وهران"
+        },
+        {
+          "value": "32 - البيض",
+          "label": "32 - البيض"
+        },
+        {
+          "value": "33 - إليزي",
+          "label": "33 - إليزي"
+        },
+        {
+          "value": "34 - برج بوعريريج",
+          "label": "34 - برج بوعريريج"
+        },
+        {
+          "value": "35 - بومرداس",
+          "label": "35 - بومرداس"
+        },
+        {
+          "value": "36 - الطارف",
+          "label": "36 - الطارف"
+        },
+        {
+          "value": "37 - تندوف",
+          "label": "37 - تندوف"
+        },
+        {
+          "value": "38 - تيسمسيلت",
+          "label": "38 - تيسمسيلت"
+        },
+        {
+          "value": "39 - الوادي",
+          "label": "39 - الوادي"
+        },
+        {
+          "value": "40 - خنشلة",
+          "label": "40 - خنشلة"
+        },
+        {
+          "value": "41 - سوق أهراس",
+          "label": "41 - سوق أهراس"
+        },
+        {
+          "value": "42 - تيبازة",
+          "label": "42 - تيبازة"
+        },
+        {
+          "value": "43 - ميلة",
+          "label": "43 - ميلة"
+        },
+        {
+          "value": "44 - عين الدفلى",
+          "label": "44 - عين الدفلى"
+        },
+        {
+          "value": "45 - النعامة",
+          "label": "45 - النعامة"
+        },
+        {
+          "value": "46 - عين تموشنت",
+          "label": "46 - عين تموشنت"
+        },
+        {
+          "value": "47 - غرداية",
+          "label": "47 - غرداية"
+        },
+        {
+          "value": "48 - غليزان",
+          "label": "48 - غليزان"
+        },
+        {
+          "value": "49 - تيميمون",
+          "label": "49 - تيميمون"
+        },
+        {
+          "value": "50 - برج باجي مختار",
+          "label": "50 - برج باجي مختار"
+        },
+        {
+          "value": "51 - أولاد جلال",
+          "label": "51 - أولاد جلال"
+        },
+        {
+          "value": "52 - بني عباس",
+          "label": "52 - بني عباس"
+        },
+        {
+          "value": "53 - عين صالح",
+          "label": "53 - عين صالح"
+        },
+        {
+          "value": "54 - عين قزام",
+          "label": "54 - عين قزام"
+        },
+        {
+          "value": "55 - تقرت",
+          "label": "55 - تقرت"
+        },
+        {
+          "value": "56 - جانت",
+          "label": "56 - جانت"
+        },
+        {
+          "value": "57 - المغير",
+          "label": "57 - المغير"
+        },
+        {
+          "value": "58 - المنيعة",
+          "label": "58 - المنيعة"
+        },
+        {
+          "value": "خارج الجزائر",
+          "label": "خارج الجزائر"
+        }
+      ],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "tranche_age",
+      "label": "الفئة العمرية",
+      "type": "select",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "أقل من 18",
+          "label": "أقل من 18"
+        },
+        {
+          "value": "18–24",
+          "label": "18–24"
+        },
+        {
+          "value": "25–34",
+          "label": "25–34"
+        },
+        {
+          "value": "35–44",
+          "label": "35–44"
+        },
+        {
+          "value": "45–54",
+          "label": "45–54"
+        },
+        {
+          "value": "55 فما فوق",
+          "label": "55 فما فوق"
+        }
+      ],
+      "full": false
+    },
+    {
+      "kind": "field",
+      "name": "profil",
+      "label": "أنت…",
+      "type": "radio",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "زائر",
+          "label": "زائر"
+        },
+        {
+          "value": "موسيقي",
+          "label": "موسيقي"
+        },
+        {
+          "value": "طالب",
+          "label": "طالب"
+        },
+        {
+          "value": "محترف",
+          "label": "محترف"
+        },
+        {
+          "value": "صانع محتوى",
+          "label": "صانع محتوى"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "section",
+      "title": "زيارتك",
+      "text": null
+    },
+    {
+      "kind": "field",
+      "name": "jours_visite[]",
+      "label": "يوم/أيام الحضور",
+      "type": "checkbox",
+      "required": true,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "الخميس 07 جانفي 2027",
+          "label": "الخميس 07 جانفي 2027"
+        },
+        {
+          "value": "الجمعة 08 جانفي 2027",
+          "label": "الجمعة 08 جانفي 2027"
+        },
+        {
+          "value": "السبت 09 جانفي 2027",
+          "label": "السبت 09 جانفي 2027"
+        }
+      ],
+      "full": true
+    },
+    {
+      "kind": "field",
+      "name": "masterclasses[]",
+      "label": "الماستر كلاس التي تهمّك",
+      "type": "checkbox",
+      "required": false,
+      "placeholder": null,
+      "options": [
+        {
+          "value": "Mehdi (Groupe Nessma) · الخميس 07",
+          "label": "Mehdi (Groupe Nessma) · الخميس 07"
+        },
+        {
+          "value": "Nazim Mohammedi وYani Ait Menguelat · الجمعة 08",
+          "label": "Nazim Mohammedi وYani Ait Menguelat · الجمعة 08"
+        },
+        {
+          "value": "Kamal Aziz، مندول شعبي · السبت 09",
+          "label": "Kamal Aziz، مندول شعبي · السبت 09"
+        },
+        {
+          "value": "Lotfi Raïna Raï · السبت 09",
+          "label": "Lotfi Raïna Raï · السبت 09"
+        }
+      ],
+      "full": true
+    }
+  ],
+  "consent": {
+    "before": "أوافق على أن يعالج GuitarNA Expo بياناتي لمعالجة هذا الطلب، كما هو موضّح في إشعار الخصوصية.",
+    "link": null,
+    "after": ""
+  }
+}
