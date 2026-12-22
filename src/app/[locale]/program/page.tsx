@@ -18,7 +18,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
-  const days = await getProgramDays();   // ScanEvent Manager, static program as a fallback
+  const days = await getProgramDays();
   return (
     <>
       <EventJsonLd locale={locale} />

@@ -5,6 +5,32 @@ for (const locale of LOCALES) {
   const t = messages[locale];
 
   test.describe(`program (${locale})`, () => {
+    test("renders the complete localized schedule", async ({ page }) => {
+      await page.goto(`/${locale}/program`);
+      await settled(page);
+      const panels = page.getByRole("tabpanel", { includeHidden: true });
+      const sessionIds = [
+        ["s07_1", "s07_2", "s07_3", "s07_4"],
+        ["s08_1", "s08_2", "s08_3", "s08_4"],
+        ["s09_1", "s09_2", "s09_3", "s09_4"],
+      ] as const;
+      const slots = [
+        ["14:00", "15:00", "19:00", "19:30"],
+        ["10:00", "15:00", "19:00", "19:30"],
+        ["10:00", "15:00", "19:00", "19:30"],
+      ] as const;
+
+      for (let i = 0; i < sessionIds.length; i++) {
+        const panel = panels.nth(i);
+        await expect(panel.locator("ol > li")).toHaveCount(4);
+        for (let j = 0; j < 4; j++) {
+          await expect(panel.getByText(t.sessions[sessionIds[i]![j]!], { exact: true })).toHaveCount(1);
+          const time = locale === "fr" ? slots[i]![j]!.replace(":", "h") : slots[i]![j]!;
+          await expect(panel.getByText(time, { exact: true })).toHaveCount(1);
+        }
+      }
+    });
+
     test("day tabs below lg, three columns on desktop, keyboard works", async ({ page }, info) => {
       await page.goto(`/${locale}/program`);
       await settled(page);

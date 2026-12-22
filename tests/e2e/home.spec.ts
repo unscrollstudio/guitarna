@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { test, expect, LOCALES, messages, isMobileProject, watchPage, expectNoProblems, settled, scrollThrough } from "./helpers";
 
-// Event: 07 Jan 2027 10:00 → 09 Jan 2027 21:30, Africa/Algiers (UTC+1) = 09:00Z → 20:30Z.
-const START_UTC = "20270107T090000Z";
-const END_UTC = "20270109T203000Z";
+// Event: 07 Jan 2027 14:00 → 09 Jan 2027 19:30, Africa/Algiers (UTC+1) = 13:00Z → 18:30Z.
+const START_UTC = "20270107T130000Z";
+const END_UTC = "20270109T183000Z";
 
 for (const locale of LOCALES) {
   const t = messages[locale];
@@ -91,6 +91,22 @@ for (const locale of LOCALES) {
   });
 
   test.describe(`home sections (${locale})`, () => {
+    test("program teaser includes the opening masterclass each day", async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await settled(page);
+      const cards = page.locator('section[aria-labelledby="program-teaser"] article');
+      await expect(cards).toHaveCount(3);
+      const sessionIds = ["s07_1", "s08_1", "s09_1"] as const;
+      const slots = ["14:00", "10:00", "10:00"] as const;
+
+      for (let i = 0; i < sessionIds.length; i++) {
+        const card = cards.nth(i);
+        const time = locale === "fr" ? slots[i]!.replace(":", "h") : slots[i]!;
+        await expect(card.getByText(t.sessions[sessionIds[i]!], { exact: true })).toHaveCount(1);
+        await expect(card.getByText(time, { exact: true })).toHaveCount(1);
+      }
+    });
+
     test("marquee renders; stats end on the right numbers", async ({ page }) => {
       await page.goto(`/${locale}`);
       await settled(page);

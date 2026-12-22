@@ -113,7 +113,7 @@
     "google": "Google Agenda",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2ᵉ édition",
-    "eventDetails": "Rencontre nationale de la guitare. Jeu. 07 : 10h00–21h00 · Ven. 08 : 10h00–21h00 · Sam. 09 : 10h00–21h30. Entrée 100 % gratuite sur inscription."
+    "eventDetails": "Jeudi 07 : inauguration et démarrage de l'exposition à 14h00, Masterclass 1 à 15h00, fin de l'exposition à 19h00, concert à 19h30. Vendredi 08 : Masterclass 2 et ouverture de l'exposition à 10h00, Masterclass 3 à 15h00, fin de l'exposition à 19h00, concert à 19h30. Samedi 09 : Masterclass 4 et début de l'exposition à 10h00, Masterclass 5 à 15h00, fin de l'exposition à 19h00, concert à 19h30. Entrée gratuite sur inscription."
   },
   "days": {
     "d07": {
@@ -333,7 +333,7 @@
       },
       {
         "q": "Quand et où ?",
-        "a": "Jeudi 07 janvier 2027 de 10h00 à 21h00, vendredi 08 de 10h00 à 21h00 et samedi 09 de 10h00 à 21h30, au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
+        "a": "Jeudi 07 janvier 2027 : inauguration et début de l'exposition à 14h00, Masterclass 1 à 15h00, fin de l'exposition à 19h00 et concert à 19h30. Vendredi 08 et samedi 09 : ouverture de l'exposition à 10h00, Masterclass à 10h00 et 15h00, fin de l'exposition à 19h00 et concert à 19h30. Au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
       },
       {
         "q": "Puis-je exposer ?",

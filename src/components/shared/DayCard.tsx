@@ -6,7 +6,9 @@ import { FretDot } from "@/components/ui/FretDot";
 /** DimaJazz-style day card: big numeral, weekday, hours, headline sessions. */
 export async function DayCard({ day, locale, headlinesOnly = true }: { day: Day; locale: string; headlinesOnly?: boolean }) {
   const t = await getTranslations({ locale });
-  const sessions = headlinesOnly ? day.sessions.filter((s) => !s.types.includes("exhibition") || day.id === "d07") : day.sessions;
+  const sessions = headlinesOnly
+    ? day.sessions.filter((s) => day.id === "d07" || !s.types.includes("exhibition") || s.types.includes("masterclass"))
+    : day.sessions;
   return (
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden !rounded-[1.5rem] p-6 md:p-8">
       <div aria-hidden className="zellige pointer-events-none absolute -end-10 -top-10 size-56 rounded-full opacity-[0.09] [mask-image:radial-gradient(closest-side,black,transparent)]" />
@@ -28,10 +30,10 @@ export async function DayCard({ day, locale, headlinesOnly = true }: { day: Day;
           <li key={s.id} className="flex gap-3">
             <FretDot className="mt-2 text-emerald-500" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700 rtl:tracking-normal">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700 rtl:tracking-normal" dir={s.slot.kind === "daypart" ? undefined : "ltr"}>
                 {slotLabel(s.slot, locale, { day: t("dayparts.day"), evening: t("dayparts.evening") })}
               </p>
-              <p className="mt-0.5 leading-snug text-ink">{s.label ?? t(`sessions.${s.id}`)}</p>
+              <p className="mt-0.5 leading-snug text-ink">{t(`sessions.${s.id}`)}</p>
             </div>
           </li>
         ))}

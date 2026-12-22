@@ -95,14 +95,14 @@ export function ProgramBoard({ days = staticDays }: { days?: Day[] }) {
             <ol className="divide-y divide-ink/10">
               {d.sessions.map((s) => (
                 <li key={s.id} className="grid gap-2 py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-5">
-                  <p className="tabular pt-0.5 text-sm font-bold text-emerald-700" dir={s.slot.kind === "range" ? "ltr" : undefined}>
-                    <span className={s.slot.kind === "range" ? "inline-block" : undefined}>{slotLabel(s.slot, locale, dp)}</span>
+                  <p className="tabular pt-0.5 text-sm font-bold text-emerald-700" dir={s.slot.kind === "daypart" ? undefined : "ltr"}>
+                    <span className={s.slot.kind === "daypart" ? undefined : "inline-block"}>{slotLabel(s.slot, locale, dp)}</span>
                   </p>
                   <div>
-                    <p className="text-[1.05rem] font-semibold leading-snug">{s.label ?? t(`sessions.${s.id}`)}</p>
-                    {s.artistIds.length || s.credit ? (
+                    <p className="text-[1.05rem] font-semibold leading-snug">{t(`sessions.${s.id}`)}</p>
+                    {s.artistIds.length ? (
                       <p className="mt-1.5 text-sm text-slate">
-                        {t("programPage.with")} {s.credit ?? s.artistIds.map((a) => artistCredit(artistById[a])).join(" · ")}
+                        {t("programPage.with")} {s.artistIds.map((a) => artistCredit(artistById[a])).join(" · ")}
                       </p>
                     ) : null}
                     <div className="mt-3 flex flex-wrap gap-2">

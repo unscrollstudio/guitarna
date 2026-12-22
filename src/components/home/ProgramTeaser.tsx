@@ -9,7 +9,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 
 export async function ProgramTeaser({ locale, tone = "white" }: { locale: string; tone?: Tone }) {
   const t = await getTranslations({ locale });
-  const days = await getProgramDays();   // ScanEvent Manager, static program as a fallback
+  const days = await getProgramDays();
   return (
     <section aria-labelledby="program-teaser" className={cn("relative section-y", toneClass(tone))}>
       <div className="container-x">

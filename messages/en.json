@@ -113,7 +113,7 @@
     "google": "Google Calendar",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2nd edition",
-    "eventDetails": "The national guitar meeting. Thu 07: 10:00–21:00 · Fri 08: 10:00–21:00 · Sat 09: 10:00–21:30. Free entry, registration required."
+    "eventDetails": "Thursday 07: inauguration and exhibition start at 14:00, Masterclass 1 at 15:00, exhibition closes at 19:00, concert at 19:30. Friday 08: Masterclass 2 and exhibition open at 10:00, Masterclass 3 at 15:00, exhibition closes at 19:00, concert at 19:30. Saturday 09: Masterclass 4 and exhibition start at 10:00, Masterclass 5 at 15:00, exhibition closes at 19:00, concert at 19:30. Free entry with registration."
   },
   "days": {
     "d07": {
@@ -333,7 +333,7 @@
       },
       {
         "q": "When and where?",
-        "a": "Thursday 07 January 2027 from 10:00 to 21:00, Friday 08 from 10:00 to 21:00 and Saturday 09 from 10:00 to 21:30, at the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
+        "a": "Thursday 07 January 2027: inauguration and exhibition start at 14:00, Masterclass 1 at 15:00, exhibition closes at 19:00 and concert at 19:30. Friday 08 and Saturday 09: the exhibition opens at 10:00, Masterclasses are at 10:00 and 15:00, the exhibition closes at 19:00 and concerts are at 19:30. At the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
       },
       {
         "q": "Can I exhibit?",

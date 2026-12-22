@@ -16,5 +16,7 @@ export function formatRange(from: string, to: string, locale: string) {
 }
 
 export function slotLabel(slot: Slot, locale: string, dayparts: { day: string; evening: string }) {
-  return slot.kind === "range" ? formatRange(slot.from, slot.to, locale) : dayparts[slot.part];
+  if (slot.kind === "range") return formatRange(slot.from, slot.to, locale);
+  if (slot.kind === "time") return formatTime(slot.time, locale);
+  return dayparts[slot.part];
 }

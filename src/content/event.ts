@@ -14,18 +14,25 @@ function parseRange(s: string): { from: string; to: string } | null {
   return { from: `${m[1]!.padStart(2, "0")}:${m[2]}`, to: `${m[3]!.padStart(2, "0")}:${m[4]}` };
 }
 
+function parseTime(s: string): string | null {
+  const m = s.match(/^(\d{1,2})h(\d{2})$/);
+  if (!m) return null;
+  return `${m[1]!.padStart(2, "0")}:${m[2]}`;
+}
+
 // ---------------------------------------------------------------- event
 export const TZ_OFFSET = "+01:00"; // Africa/Algiers, no DST
 
 const programDays = src.full_program_jan_2027;
 const dayHours = programDays.map((d) => parseRange(d.hours)!);
+const finalSession = programDays[programDays.length - 1]!.sessions.at(-1)!;
 
 export const event = {
   name: src.event.name,
   editionNumber: 2,
   dates: src.event.dates_iso, // ["2027-01-07", "2027-01-08", "2027-01-09"]
   start: `${src.event.dates_iso[0]}T${dayHours[0]!.from}:00${TZ_OFFSET}`,
-  end: `${src.event.dates_iso[2]}T${dayHours[2]!.to}:00${TZ_OFFSET}`,
+  end: `${src.event.dates_iso[2]}T${parseTime(finalSession.slot)!}:00${TZ_OFFSET}`,
   setupDate: src.event.setup_date,
   teardownDate: src.event.teardown_date,
   expectedVisitors: src.event.expected_visitors,
@@ -72,7 +79,10 @@ export const venue = {
 
 // ---------------------------------------------------------------- program
 export type SessionType = "exhibition" | "masterclass" | "showcase" | "ceremony";
-export type Slot = { kind: "range"; from: string; to: string } | { kind: "daypart"; part: "day" | "evening" };
+export type Slot =
+  | { kind: "time"; time: string }
+  | { kind: "range"; from: string; to: string }
+  | { kind: "daypart"; part: "day" | "evening" };
 export type DayId = "d07" | "d08" | "d09";
 
 export interface Session {
@@ -82,10 +92,6 @@ export interface Session {
   types: SessionType[];
   artistIds: ArtistId[];
   sourceTitleFr: string;
-  /** Sessions added in the ScanEvent Manager (not in messages/*.json): title shown as entered there. */
-  label?: string;
-  /** Speakers of a Manager-only session, as a ready-made credit line. */
-  credit?: string;
 }
 export interface Day {
   id: DayId;
@@ -99,6 +105,8 @@ export interface Day {
 function toSlot(s: string): Slot {
   const r = parseRange(s);
   if (r) return { kind: "range", ...r };
+  const time = parseTime(s);
+  if (time) return { kind: "time", time };
   return { kind: "daypart", part: /soir/i.test(s) ? "evening" : "day" };
 }
 
