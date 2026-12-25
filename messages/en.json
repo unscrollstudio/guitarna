@@ -113,7 +113,7 @@
     "google": "Google Calendar",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2nd edition",
-    "eventDetails": "Thursday 07: inauguration and exhibition start at 13:00, Masterclass 1 at 15:00, exhibition closes at 19:00, concert at 19:30. Friday 08: Lead Guitar Masterclass (NA Guitar Coach) and exhibition open at 10:00, Masterclass 3 at 15:00, exhibition closes at 19:00, concert at 19:30. Saturday 09: Rhythm Guitar Masterclass (NA Guitar Coach) and exhibition start at 10:00, Mandole masterclass (Kamel Aziz) at 15:00, exhibition closes at 19:00, concert at 19:30. Free entry with registration."
+    "eventDetails": "Thursday 07: inauguration and exhibition start at 13:00, ScanEvent masterclass at 15:00, exhibition closes at 19:00, concert at 19:30. Friday 08: Rhythm Guitar Masterclass (NA Guitar Coach) and exhibition open at 10:00, Bass guitar masterclass (Toox) at 15:00, exhibition closes at 19:00, concert at 19:30. Saturday 09: Lead Guitar Masterclass (NA Guitar Coach) and exhibition start at 10:00, Mandole masterclass (Kamel Aziz) at 15:00, exhibition closes at 19:00, concert at 19:30. Free entry with registration."
   },
   "days": {
     "d07": {
@@ -149,14 +149,14 @@
   },
   "sessions": {
     "s07_1": "Opening ceremony and exhibition begins",
-    "s07_2": "Masterclass 1",
+    "s07_2": "ScanEvent masterclass",
     "s07_3": "Exhibition closes",
     "s07_4": "Concert",
-    "s08_1": "Lead Guitar Masterclass (NA Guitar Coach) and exhibition opens",
-    "s08_2": "Masterclass 3",
+    "s08_1": "Rhythm Guitar Masterclass (NA Guitar Coach) and exhibition opens",
+    "s08_2": "Bass guitar masterclass (Toox)",
     "s08_3": "Exhibition closes",
     "s08_4": "Concert",
-    "s09_1": "Rhythm Guitar Masterclass (NA Guitar Coach) and exhibition begins",
+    "s09_1": "Lead Guitar Masterclass (NA Guitar Coach) and exhibition begins",
     "s09_2": "Mandole masterclass (Kamel Aziz)",
     "s09_3": "Exhibition closes",
     "s09_4": "Concert"
@@ -328,7 +328,7 @@
       },
       {
         "q": "When and where?",
-        "a": "Thursday 07 January 2027: inauguration and exhibition start at 13:00, Masterclass 1 at 15:00, exhibition closes at 19:00 and concert at 19:30. Friday 08 and Saturday 09: the exhibition opens at 10:00, Masterclasses are at 10:00 and 15:00, the exhibition closes at 19:00 and concerts are at 19:30. At the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
+        "a": "Thursday 07 January 2027: inauguration and exhibition start at 13:00, ScanEvent masterclass at 15:00, exhibition closes at 19:00 and concert at 19:30. Friday 08 and Saturday 09: the exhibition opens at 10:00, Masterclasses are at 10:00 and 15:00, the exhibition closes at 19:00 and concerts are at 19:30. At the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
       },
       {
         "q": "Can I exhibit?",

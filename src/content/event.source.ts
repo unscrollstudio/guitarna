@@ -71,7 +71,7 @@ export const eventSource = {
         },
         {
           "slot": "15h00",
-          "title": "Masterclass 1"
+          "title": "Masterclass ScanEvent"
         },
         {
           "slot": "19h00",
@@ -90,11 +90,11 @@ export const eventSource = {
       "sessions": [
         {
           "slot": "10h00",
-          "title": "Lead Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition"
+          "title": "Rhythm Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition"
         },
         {
           "slot": "15h00",
-          "title": "Masterclass 3"
+          "title": "Masterclass de guitare basse (Toox)"
         },
         {
           "slot": "19h00",
@@ -113,7 +113,7 @@ export const eventSource = {
       "sessions": [
         {
           "slot": "10h00",
-          "title": "Rhythm Guitar Masterclass (NA Guitar Coach) et début de l'exposition"
+          "title": "Lead Guitar Masterclass (NA Guitar Coach) et début de l'exposition"
         },
         {
           "slot": "15h00",

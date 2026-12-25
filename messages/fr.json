@@ -113,7 +113,7 @@
     "google": "Google Agenda",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2ᵉ édition",
-    "eventDetails": "Jeudi 07 : inauguration et démarrage de l'exposition à 13h00, Masterclass 1 à 15h00, fin de l'exposition à 19h00, concert à 19h30. Vendredi 08 : Lead Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition à 10h00, Masterclass 3 à 15h00, fin de l'exposition à 19h00, concert à 19h30. Samedi 09 : Rhythm Guitar Masterclass (NA Guitar Coach) et début de l'exposition à 10h00, Masterclass de mandole (Kamel Aziz) à 15h00, fin de l'exposition à 19h00, concert à 19h30. Entrée gratuite sur inscription."
+    "eventDetails": "Jeudi 07 : inauguration et démarrage de l'exposition à 13h00, Masterclass ScanEvent à 15h00, fin de l'exposition à 19h00, concert à 19h30. Vendredi 08 : Rhythm Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition à 10h00, Masterclass de guitare basse (Toox) à 15h00, fin de l'exposition à 19h00, concert à 19h30. Samedi 09 : Lead Guitar Masterclass (NA Guitar Coach) et début de l'exposition à 10h00, Masterclass de mandole (Kamel Aziz) à 15h00, fin de l'exposition à 19h00, concert à 19h30. Entrée gratuite sur inscription."
   },
   "days": {
     "d07": {
@@ -149,14 +149,14 @@
   },
   "sessions": {
     "s07_1": "Inauguration et démarrage de l'exposition",
-    "s07_2": "Masterclass 1",
+    "s07_2": "Masterclass ScanEvent",
     "s07_3": "Fin de l'exposition",
     "s07_4": "Concert",
-    "s08_1": "Lead Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition",
-    "s08_2": "Masterclass 3",
+    "s08_1": "Rhythm Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition",
+    "s08_2": "Masterclass de guitare basse (Toox)",
     "s08_3": "Fin de l'exposition",
     "s08_4": "Concert",
-    "s09_1": "Rhythm Guitar Masterclass (NA Guitar Coach) et début de l'exposition",
+    "s09_1": "Lead Guitar Masterclass (NA Guitar Coach) et début de l'exposition",
     "s09_2": "Masterclass de mandole (Kamel Aziz)",
     "s09_3": "Fin de l'exposition",
     "s09_4": "Concert"
@@ -328,7 +328,7 @@
       },
       {
         "q": "Quand et où ?",
-        "a": "Jeudi 07 janvier 2027 : inauguration et début de l'exposition à 13h00, Masterclass 1 à 15h00, fin de l'exposition à 19h00 et concert à 19h30. Vendredi 08 et samedi 09 : ouverture de l'exposition à 10h00, Masterclass à 10h00 et 15h00, fin de l'exposition à 19h00 et concert à 19h30. Au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
+        "a": "Jeudi 07 janvier 2027 : inauguration et début de l'exposition à 13h00, Masterclass ScanEvent à 15h00, fin de l'exposition à 19h00 et concert à 19h30. Vendredi 08 et samedi 09 : ouverture de l'exposition à 10h00, Masterclass à 10h00 et 15h00, fin de l'exposition à 19h00 et concert à 19h30. Au Palais de la Culture Moufdi Zakaria, Kouba, Alger."
       },
       {
         "q": "Puis-je exposer ?",

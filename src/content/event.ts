@@ -174,7 +174,7 @@ export interface Artist {
 export const artists: Artist[] = [
   { id: "abidi", name: "Nacereddine Abidi", project: "NA Guitar Coach", discipline: "guitar", instrument: "electric", sessionIds: ["s08_1", "s09_1"], access: "invitation", photo: "/artists/nacereddine-abidi.webp" },
   { id: "aziz", name: "Kamel Aziz", discipline: "mandole", instrument: "mandole", sessionIds: ["s09_2"], access: "invitation", photo: "/artists/kamel-aziz.webp", photoPosition: "50% 20%" },
-  { id: "toox", name: "Tarek Bradai", project: "Toox", discipline: "bass", instrument: "electric", sessionIds: [], access: "site", photo: "/artists/tarek-bradai-toox.webp", photoPosition: "50% 35%" },
+  { id: "toox", name: "Tarek Bradai", project: "Toox", discipline: "bass", instrument: "electric", sessionIds: ["s08_2"], access: "site", photo: "/artists/tarek-bradai-toox.webp", photoPosition: "50% 35%" },
 ];
 
 export const artistById = Object.fromEntries(artists.map((a) => [a.id, a])) as Record<ArtistId, Artist>;
