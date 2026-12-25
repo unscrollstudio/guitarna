@@ -11,7 +11,7 @@
       },
       "artists": {
         "title": "Artists & masterclasses",
-        "description": "Mehdi (Groupe Nessma), Nazim Mohammedi, Yani Ait Menguelat, BB Blues, Kamal Aziz, Lotfi Raïna Raï and Raïna Raï at GuitarNA Expo 2027."
+        "description": "The GuitarNA Expo 2027 masterclass speakers: Nacereddine Abidi (NA Guitar Coach), Kamel Aziz and Tarek Bradai (Toox)."
       },
       "exhibitors": {
         "title": "Exhibitors & partners",
@@ -113,7 +113,7 @@
     "google": "Google Calendar",
     "ics": "Apple / Outlook (.ics)",
     "eventTitle": "GuitarNA Expo 2027, 2nd edition",
-    "eventDetails": "Thursday 07: inauguration and exhibition start at 14:00, Masterclass 1 at 15:00, exhibition closes at 19:00, concert at 19:30. Friday 08: Masterclass 2 and exhibition open at 10:00, Masterclass 3 at 15:00, exhibition closes at 19:00, concert at 19:30. Saturday 09: Masterclass 4 and exhibition start at 10:00, Masterclass 5 at 15:00, exhibition closes at 19:00, concert at 19:30. Free entry with registration."
+    "eventDetails": "Thursday 07: inauguration and exhibition start at 13:00, Masterclass 1 at 15:00, exhibition closes at 19:00, concert at 19:30. Friday 08: Lead Guitar Masterclass (NA Guitar Coach) and exhibition open at 10:00, Masterclass 3 at 15:00, exhibition closes at 19:00, concert at 19:30. Saturday 09: Rhythm Guitar Masterclass (NA Guitar Coach) and exhibition start at 10:00, Mandole masterclass (Kamel Aziz) at 15:00, exhibition closes at 19:00, concert at 19:30. Free entry with registration."
   },
   "days": {
     "d07": {
@@ -152,21 +152,14 @@
     "s07_2": "Masterclass 1",
     "s07_3": "Exhibition closes",
     "s07_4": "Concert",
-    "s08_1": "Masterclass 2 and exhibition opens",
+    "s08_1": "Lead Guitar Masterclass (NA Guitar Coach) and exhibition opens",
     "s08_2": "Masterclass 3",
     "s08_3": "Exhibition closes",
     "s08_4": "Concert",
-    "s09_1": "Masterclass 4 and exhibition begins",
-    "s09_2": "Masterclass 5",
+    "s09_1": "Rhythm Guitar Masterclass (NA Guitar Coach) and exhibition begins",
+    "s09_2": "Mandole masterclass (Kamel Aziz)",
     "s09_3": "Exhibition closes",
     "s09_4": "Concert"
-  },
-  "disciplines": {
-    "guitar": "Guitar",
-    "mandole": "Mandole chaâbi",
-    "flamenco": "Flamenco",
-    "blues": "Blues",
-    "rai": "Raï"
   },
   "hero": {
     "kicker": "Algiers · 2nd edition",
@@ -174,7 +167,7 @@
     "titleB": "guitar",
     "titleC": "meeting",
     "subline": "Guitar, lutherie & music technology: three days of exhibition, masterclasses and concerts.",
-    "photoAlt": "Five guitars and a mandole lined up on a zellige terrace overlooking the bay of Algiers and the Maqam Echahid",
+    "photoAlt": "GuitarNA Expo poster, 2nd edition, 07, 08 and 09 January 2027: electric guitars, an oud, a classical guitar and a mandole on a zellige terrace overlooking the bay of Algiers and the Maqam Echahid",
     "countdown": {
       "label": "Doors open in",
       "days": "days",
@@ -227,7 +220,7 @@
     "masterclasses": {
       "name": "Masterclasses",
       "code": "MCL-02",
-      "desc": "Free, hands-on transmission from recognised musicians (guitar, mandole chaâbi) and meetings between makers, musicians and visitors.",
+      "desc": "Free, hands-on transmission from recognised musicians (guitar, mandole, bass guitar) and meetings between makers, musicians and visitors.",
       "knobA": "Skill",
       "knobB": "Share",
       "cta": "See the masterclasses"
@@ -307,7 +300,9 @@
     "rg-electronics": "Exhibitor · Pedals & audio electronics",
     "echoroots": "Exhibitor · Music therapy & sound healing",
     "carafen": "Exhibitor · Mobile project & art therapy",
-    "larbaa-music": "Exhibitor · Musical instruments"
+    "larbaa-music": "Exhibitor · Musical instruments",
+    "na-guitar-coach": "Exhibitor · Guitar coaching (Nacereddine Abidi)",
+    "sound-waves": "Exhibitor · Instrument shop (@soundwaves_store)"
   },
   "venue": {
     "kicker": "Venue",
@@ -333,7 +328,7 @@
       },
       {
         "q": "When and where?",
-        "a": "Thursday 07 January 2027: inauguration and exhibition start at 14:00, Masterclass 1 at 15:00, exhibition closes at 19:00 and concert at 19:30. Friday 08 and Saturday 09: the exhibition opens at 10:00, Masterclasses are at 10:00 and 15:00, the exhibition closes at 19:00 and concerts are at 19:30. At the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
+        "a": "Thursday 07 January 2027: inauguration and exhibition start at 13:00, Masterclass 1 at 15:00, exhibition closes at 19:00 and concert at 19:30. Friday 08 and Saturday 09: the exhibition opens at 10:00, Masterclasses are at 10:00 and 15:00, the exhibition closes at 19:00 and concerts are at 19:30. At the Palais de la Culture Moufdi Zakaria in Kouba, Algiers."
       },
       {
         "q": "Can I exhibit?",
@@ -345,7 +340,7 @@
       },
       {
         "q": "Are masterclasses free?",
-        "a": "Yes. Masterclasses are free and open to registered visitors, led by recognised musicians (guitar, mandole chaâbi)."
+        "a": "Yes. The guitar (Nacereddine Abidi) and mandole (Kamel Aziz) masterclasses are by invitation; the bass guitar masterclass (Tarek Bradai, Toox) is open to visitors who register on this site."
       },
       {
         "q": "Can I come with my family?",
@@ -388,11 +383,18 @@
     "kicker": "Line-up 2027",
     "titleA": "Artists &",
     "titleB": "masterclasses",
-    "intro": "Recognised musicians share their craft in free masterclasses, then take the stage at night.",
-    "masterclasses": "Masterclasses",
-    "showcases": "Showcases & concerts",
-    "featured": "Closing night",
-    "featuredText": "The awards ceremony, then Raïna Raï close GuitarNA Expo 2027 on the main stage."
+    "intro": "Three musicians share their craft: guitar, mandole and bass guitar.",
+    "masterclasses": "Masterclass speakers",
+    "subjects": {
+      "guitar": "Guitar masterclass",
+      "mandole": "Mandole masterclass",
+      "bass": "Bass guitar masterclass"
+    },
+    "scheduleTbc": "Schedule to be confirmed",
+    "access": {
+      "invitation": "By invitation",
+      "site": "Register on this site"
+    }
   },
   "exhibitorsPage": {
     "kicker": "Exhibitors & partners",
@@ -407,6 +409,7 @@
       "pedals": "Effects pedals",
       "audio": "Audio & studio",
       "instruments": "Instruments",
+      "coaching": "Guitar coaching",
       "events": "Events",
       "wellbeing": "Wellbeing & art-therapy"
     },
@@ -805,10 +808,7 @@
       "inkind": "In-kind partnership"
     },
     "masterclassOptions": {
-      "s07_2": "Mehdi (Groupe Nessma) · Thu 07",
-      "s08_2": "Nazim Mohammedi & Yani Ait Menguelat · Fri 08",
-      "s09_2": "Kamal Aziz, mandole chaâbi · Sat 09",
-      "s09_3": "Lotfi Raïna Raï · Sat 09"
+      "toox": "Bass guitar masterclass – Tarek Bradai (Toox)"
     },
     "contactPrivacy": "We only use your details to answer your message. See our <link>privacy notice</link>."
   },

@@ -63,10 +63,10 @@ export const eventSource = {
     {
       "day_fr": "Jeudi 07 janvier 2027",
       "day_ar": "الخميس 07 جانفي 2027",
-      "hours": "14h00 – 19h00",
+      "hours": "13h00 – 19h00",
       "sessions": [
         {
-          "slot": "14h00",
+          "slot": "13h00",
           "title": "Inauguration et démarrage de l'exposition"
         },
         {
@@ -90,7 +90,7 @@ export const eventSource = {
       "sessions": [
         {
           "slot": "10h00",
-          "title": "Masterclass 2 et ouverture de l'exposition"
+          "title": "Lead Guitar Masterclass (NA Guitar Coach) et ouverture de l'exposition"
         },
         {
           "slot": "15h00",
@@ -113,11 +113,11 @@ export const eventSource = {
       "sessions": [
         {
           "slot": "10h00",
-          "title": "Masterclass 4 et début de l'exposition"
+          "title": "Rhythm Guitar Masterclass (NA Guitar Coach) et début de l'exposition"
         },
         {
           "slot": "15h00",
-          "title": "Masterclass 5"
+          "title": "Masterclass de mandole (Kamel Aziz)"
         },
         {
           "slot": "19h00",
@@ -186,6 +186,16 @@ export const eventSource = {
       "name": "Larbaa Music",
       "role": "Exposant – Instruments de musique",
       "logo": "02_Logos_Exposants_et_Partenaires/09_Larbaa_Music_Fond_Clair.png"
+    },
+    {
+      "name": "NA Guitar Coach",
+      "role": "Exposant – Coaching guitare (Nacereddine Abidi)",
+      "logo": "04_Mise_a_jour_2026-12-23/Logo_Exposant_NA_Guitar_Coach_Fond_Clair.png"
+    },
+    {
+      "name": "Sound Waves",
+      "role": "Exposant – Magasin d'instruments (@soundwaves_store)",
+      "logo": ""
     }
   ],
   "contacts": {

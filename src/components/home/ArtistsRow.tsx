@@ -10,8 +10,6 @@ import { ArrowIcon } from "@/components/ui/icons";
 /** Horizontal scroll-snap row of artist cards (behind features.showArtists). */
 export async function ArtistsRow({ locale, tone = "paper" }: { locale: string; tone?: Tone }) {
   const t = await getTranslations({ locale });
-  const order = ["mehdi", "nazim", "yani", "bbblues", "kamal", "lotfi", "rainarai"];
-  const list = order.map((id) => artists.find((a) => a.id === id)!);
   return (
     <section aria-labelledby="artists-preview" className={cn("relative overflow-hidden section-y", toneClass(tone))}>
       <DuotoneDefs />
@@ -33,7 +31,7 @@ export async function ArtistsRow({ locale, tone = "paper" }: { locale: string; t
           aria-label={t("artistsPreview.kicker")}
           data-lenis-prevent-horizontal
         >
-          {list.map((a) => (
+          {artists.map((a) => (
             <li key={a.id} className="w-[82%] max-w-[22rem] shrink-0 snap-start sm:w-[22rem]">
               <ArtistCard artist={a} locale={locale} />
             </li>

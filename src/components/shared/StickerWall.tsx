@@ -51,7 +51,11 @@ export async function StickerWall({ locale, className }: { locale: string; class
               >
                 <div className="rounded-[1.1rem] bg-white p-2 shadow-[0_14px_24px_-10px_rgb(0_0_0/0.85),0_2px_0_rgb(0_0_0/0.25)]">
                   <div className={cn("relative aspect-[5/4] overflow-hidden rounded-[0.7rem]", surface[ex.logoSurface])}>
-                    <Image src={ex.logo} alt="" fill loading="lazy" sizes="(min-width: 1024px) 200px, 45vw" className="object-contain p-2" />
+                    {ex.logo ? (
+                      <Image src={ex.logo} alt="" fill loading="lazy" sizes="(min-width: 1024px) 200px, 45vw" className="object-contain p-2" />
+                    ) : (
+                      <span className="absolute inset-0 grid place-items-center p-1 text-center text-2xl font-black uppercase leading-tight tracking-tight text-ink" dir="ltr">{ex.name}</span>
+                    )}
                   </div>
                 </div>
               </div>

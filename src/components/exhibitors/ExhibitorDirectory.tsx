@@ -39,7 +39,11 @@ export function ExhibitorDirectory() {
             <article className="card card-hover flex h-full items-center gap-5 p-5">
               <div className="shrink-0 rounded-xl border border-ink/[0.08] bg-white p-1.5">
                 <div className={cn("relative size-20 overflow-hidden rounded-lg", surface[ex.logoSurface])}>
-                  <Image src={ex.logo} alt={`${ex.name} logo`} fill sizes="80px" className="object-contain p-1.5" />
+                  {ex.logo ? (
+                      <Image src={ex.logo} alt={`${ex.name} logo`} fill sizes="80px" className="object-contain p-1.5" />
+                    ) : (
+                      <span className="absolute inset-0 grid place-items-center p-1 text-center text-sm font-black uppercase leading-tight tracking-tight text-ink" dir="ltr">{ex.name}</span>
+                    )}
                 </div>
               </div>
               <div className="min-w-0">

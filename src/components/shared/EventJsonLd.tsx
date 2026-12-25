@@ -46,7 +46,7 @@ export async function EventJsonLd({ locale }: { locale: string }) {
       validThrough: event.end,
     },
     performer: siteConfig.features.showArtists
-      ? artists.map((a) => ({ "@type": "PerformingGroup", name: artistCredit(a) }))
+      ? artists.map((a) => ({ "@type": "Person", name: artistCredit(a) }))
       : undefined,
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

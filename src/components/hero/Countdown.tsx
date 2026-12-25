@@ -10,7 +10,7 @@ type State =
   | { kind: "live"; day: number }
   | { kind: "over" };
 
-const START = Date.parse(event.start); // 2027-01-07T14:00:00+01:00
+const START = Date.parse(event.start); // 2027-01-07T13:00:00+01:00
 const END = Date.parse(event.end); // 2027-01-09T19:30:00+01:00
 const algiersDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Algiers", year: "numeric", month: "2-digit", day: "2-digit" });
 
@@ -32,7 +32,7 @@ function compute(now: number): State {
   return { kind: "over" };
 }
 
-/** Live countdown to 07 Jan 2027 14:00 (Algiers), then "Live now: Day X", then "Thank you". */
+/** Live countdown to 07 Jan 2027 13:00 (Algiers), then "Live now: Day X", then "Thank you". */
 export function Countdown({ className }: { className?: string }) {
   const t = useTranslations("hero.countdown");
   const [state, setState] = useState<State>({ kind: "pending" });

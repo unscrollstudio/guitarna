@@ -4,7 +4,7 @@
  */
 import { z } from "zod";
 import { wilayaCodes } from "@/content/wilayas";
-import { masterclassSessions } from "@/content/event";
+import { artists } from "@/content/event";
 
 export const FORM_TYPES = ["visitor", "exhibitor", "sponsor", "contact"] as const;
 export type FormType = (typeof FORM_TYPES)[number];
@@ -31,7 +31,8 @@ const wilaya = z.enum(wilayaCodes as [string, ...string[]], { error: "required" 
 export const AGE_RANGES = ["under18", "18-24", "25-34", "35-44", "45-54", "55plus"] as const;
 export const PROFILES = ["visitor", "musician", "student", "professional", "creator"] as const;
 export const DAY_IDS = ["d07", "d08", "d09"] as const;
-export const MASTERCLASS_IDS = masterclassSessions.map((s) => s.id) as [string, ...string[]];
+/** Only the masterclasses open to registration on the site (the others are by invitation). */
+export const MASTERCLASS_IDS = artists.filter((a) => a.access === "site").map((a) => a.id) as [string, ...string[]];
 export const ACTIVITIES = ["luthier", "pedals", "shop", "school", "association", "audio", "other"] as const;
 export const INTERESTS = ["premium", "official", "associate", "exclusive", "inkind"] as const;
 

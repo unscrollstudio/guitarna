@@ -117,7 +117,7 @@ Whoever builds the backend should decide how passes are checked at the entrance.
 ## Editorial rules (enforced by `npm run check:copy`)
 
 - Never mention a ministry or any "Haut Patronage". The only institution named is the **Palais de la Culture Moufdi Zakaria**.
-- Write "Mehdi (Groupe Nessma)" or "Nessma Flamenco", never the forbidden variant.
+- Never name an artist or speaker before the organiser confirms them.
 - No gold, yellow-gold or metallic gradients in the GuitarNA identity. Partner logos stay exactly as supplied: never recolour, stretch or rotate a logo.
 - Never show sponsoring pack prices.
 - The event dates are 07–09 January 2027 only.

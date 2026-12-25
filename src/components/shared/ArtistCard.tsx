@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { allSessions, type Artist } from "@/content/event";
+import { Link } from "@/i18n/navigation";
+import { days, type Artist } from "@/content/event";
 import { slotLabel } from "@/lib/format";
-import { AcousticIcon, ElectricIcon, MandoleIcon, MicIcon } from "@/components/ui/icons";
+import { AcousticIcon, ArrowIcon, ElectricIcon, MandoleIcon, MicIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
 const instrumentIcon = { acoustic: AcousticIcon, electric: ElectricIcon, mandole: MandoleIcon, mic: MicIcon } as const;
@@ -40,45 +41,60 @@ function NameLines({ name }: { name: string }) {
   );
 }
 
-export async function ArtistCard({ artist, locale, featured = false, className }: { artist: Artist; locale: string; featured?: boolean; className?: string }) {
+export async function ArtistCard({ artist, locale, className }: { artist: Artist; locale: string; className?: string }) {
   const t = await getTranslations({ locale });
-  const session = allSessions.find((s) => s.id === artist.sessionId)!;
   const Icon = instrumentIcon[artist.instrument];
-  const types = session.types.map((ty) => t(`sessionTypes.${ty}`)).join(" + ");
+  const dp = { day: t("dayparts.day"), evening: t("dayparts.evening") };
+  const slots = artist.sessionIds.map((id) => {
+    const day = days.find((d) => d.sessions.some((s) => s.id === id))!;
+    const session = day.sessions.find((s) => s.id === id)!;
+    return { id, day: `${t(`days.${day.id}.weekday`)} ${t(`days.${day.id}.date`).split(" ")[0]}`, time: slotLabel(session.slot, locale, dp) };
+  });
 
   return (
-    <article
-      className={cn(
-        "card card-hover group relative flex h-full flex-col overflow-hidden !rounded-[1.5rem]",
-        featured ? "min-h-[26rem] md:flex-row" : "min-h-[25rem]",
-        className,
-      )}
-    >
-      {artist.photo ? (
-        <div className={cn("relative overflow-hidden bg-mint-100", featured ? "aspect-[4/3] md:aspect-auto md:w-1/2" : "aspect-[4/3]")}>
-          <Image src={artist.photo} alt={artist.name} fill sizes="(min-width: 1024px) 33vw, 90vw" className="object-cover" style={{ filter: "url(#emerald-duotone) contrast(1.05)" }} />
-          <div aria-hidden className="absolute inset-0 opacity-20 mix-blend-multiply [background-image:radial-gradient(rgb(10_18_14)_1px,transparent_1.4px)] [background-size:4px_4px]" />
-        </div>
-      ) : null}
+    <article className={cn("card card-hover group relative flex h-full flex-col overflow-hidden !rounded-[1.5rem]", className)}>
+      <div className="relative aspect-square overflow-hidden bg-mint-100">
+        <Image
+          src={artist.photo}
+          alt={artist.name}
+          fill
+          sizes="(min-width: 1024px) 33vw, 90vw"
+          className="object-cover"
+          style={{ filter: "url(#emerald-duotone) contrast(1.05)", objectPosition: artist.photoPosition }}
+        />
+        <div aria-hidden className="absolute inset-0 opacity-20 mix-blend-multiply [background-image:radial-gradient(rgb(10_18_14)_1px,transparent_1.4px)] [background-size:4px_4px]" />
+      </div>
 
-      <div className={cn("relative flex flex-1 flex-col p-6 md:p-8", featured && "md:justify-between")}>
+      <div className="relative flex flex-1 flex-col p-6 md:p-8">
         <div aria-hidden className="zellige pointer-events-none absolute inset-0 opacity-[0.08] [mask-image:linear-gradient(to_bottom,transparent,black)]" />
         <div className="relative flex items-start justify-between gap-4">
-          <p className="kicker">{types}</p>
-          <Icon size={featured ? 64 : 52} className="shrink-0 text-emerald-500 transition-transform duration-500 group-hover:-rotate-6" />
+          <p className="kicker">{t(`artistsPage.subjects.${artist.discipline}`)}</p>
+          <Icon size={52} className="shrink-0 text-emerald-500 transition-transform duration-500 group-hover:-rotate-6" />
         </div>
-        <h3 className={cn("relative mt-auto pt-10 text-ink", featured ? "text-[clamp(2.75rem,6vw,5.5rem)]" : "text-[clamp(2rem,3.2vw,2.6rem)]")}>
+        <h3 className="relative mt-6 text-[clamp(2rem,3.2vw,2.6rem)] text-ink">
           <NameLines name={artist.name} />
         </h3>
         {artist.project ? <p className="relative mt-2 text-lg font-medium text-emerald-700">({artist.project})</p> : null}
-        {artist.alias ? <p className="relative text-sm text-slate">{artist.alias}</p> : null}
-        {featured ? <p className="relative mt-5 max-w-md text-slate">{t("artistsPage.featuredText")}</p> : null}
-        <p className="relative mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/[0.08] pt-5 text-sm">
-          <span className="font-semibold text-ink">{t(`disciplines.${artist.discipline}`)}</span>
-          <span className="text-slate">
-            {t(`days.${artist.dayId}.weekday`)} {t(`days.${artist.dayId}.date`).split(" ")[0]} · {slotLabel(session.slot, locale, { day: t("dayparts.day"), evening: t("dayparts.evening") })}
-          </span>
-        </p>
+        <div className="relative mt-auto pt-6">
+          <div className="border-t border-ink/[0.08] pt-5 text-sm">
+            {slots.length ? (
+              slots.map((s) => (
+                <p key={s.id} className="text-slate">
+                  {s.day} · <span dir="ltr">{s.time}</span>
+                </p>
+              ))
+            ) : (
+              <p className="text-slate">{t("artistsPage.scheduleTbc")}</p>
+            )}
+            {artist.access === "site" ? (
+              <Link href="/register" className="link-arrow mt-3">
+                {t("artistsPage.access.site")} <ArrowIcon size={16} className="flip-rtl" />
+              </Link>
+            ) : (
+              <p className="mt-3 font-semibold text-ink">{t("artistsPage.access.invitation")}</p>
+            )}
+          </div>
+        </div>
       </div>
     </article>
   );

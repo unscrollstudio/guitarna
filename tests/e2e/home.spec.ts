@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { test, expect, LOCALES, messages, isMobileProject, watchPage, expectNoProblems, settled, scrollThrough } from "./helpers";
 
-// Event: 07 Jan 2027 14:00 → 09 Jan 2027 19:30, Africa/Algiers (UTC+1) = 13:00Z → 18:30Z.
-const START_UTC = "20270107T130000Z";
+// Event: 07 Jan 2027 13:00 → 09 Jan 2027 19:30, Africa/Algiers (UTC+1) = 12:00Z → 18:30Z.
+const START_UTC = "20270107T120000Z";
 const END_UTC = "20270109T183000Z";
 
 for (const locale of LOCALES) {
@@ -97,7 +97,7 @@ for (const locale of LOCALES) {
       const cards = page.locator('section[aria-labelledby="program-teaser"] article');
       await expect(cards).toHaveCount(3);
       const sessionIds = ["s07_1", "s08_1", "s09_1"] as const;
-      const slots = ["14:00", "10:00", "10:00"] as const;
+      const slots = ["13:00", "10:00", "10:00"] as const;
 
       for (let i = 0; i < sessionIds.length; i++) {
         const card = cards.nth(i);
@@ -115,10 +115,10 @@ for (const locale of LOCALES) {
       await expect(marquee.locator("li").first()).toHaveText(new RegExp(t.marquee[0]!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
 
       const stats = page.locator('section[aria-labelledby="stats-title"]');
-      // Three ECSEL-style cards: expected visitors (1 000+), exhibitors (9), edition (2nd / 2ᵉ / 2).
+      // Three ECSEL-style cards: expected visitors (1 000+), exhibitors (11), edition (2nd / 2ᵉ / 2).
       // On phones the cards stack, so each number is scrolled into view (as a visitor would) to start its count-up.
       const numbers = stats.locator("span.tabular");
-      const expected = ["1000", "9", "2"];
+      const expected = ["1000", "11", "2"];
       await expect(numbers).toHaveCount(expected.length);
       for (let i = 0; i < expected.length; i++) {
         await numbers.nth(i).scrollIntoViewIfNeeded();

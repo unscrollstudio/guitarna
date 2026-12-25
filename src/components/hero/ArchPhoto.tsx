@@ -25,7 +25,7 @@ export function ArchPhoto({ alt, className }: { alt: string; className?: string 
           quality={85}
           sizes="(min-width: 1024px) 560px, (min-width: 640px) 520px, 92vw"
           className="object-cover"
-          style={{ objectPosition: "80% 100%" }}
+          style={{ objectPosition: "50% 50%" }}
         />
       </div>
       {/* Emerald frame following the arch (+ an echo line) */}

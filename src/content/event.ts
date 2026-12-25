@@ -150,46 +150,42 @@ export const allSessions = days.flatMap((d) => d.sessions.map((s) => ({ ...s, da
 export const masterclassSessions = allSessions.filter((s) => s.types.includes("masterclass"));
 
 // ---------------------------------------------------------------- artists
-export type ArtistId = "mehdi" | "nazim" | "yani" | "bbblues" | "kamal" | "lotfi" | "rainarai";
-export type Discipline = "guitar" | "mandole" | "flamenco" | "blues" | "rai";
+export type ArtistId = "abidi" | "aziz" | "toox";
+export type Discipline = "guitar" | "mandole" | "bass";
 export type Instrument = "acoustic" | "electric" | "mandole" | "mic";
 
+/** Masterclass speakers. Only people confirmed by the organiser may be named here. */
 export interface Artist {
   id: ArtistId;
-  /** Display name. Mehdi must always appear with "(Groupe Nessma)" or as "Nessma Flamenco". */
   name: string;
   project?: string;
-  alias?: string;
   discipline: Discipline;
   instrument: Instrument;
-  dayId: DayId;
-  sessionId: string;
-  group: "masterclass" | "showcase";
-  featured?: boolean;
-  /** Optional photo path in /public. When set, the card renders it with the emerald duotone. */
-  photo?: string;
+  /** Confirmed sessions; empty = schedule to be confirmed. */
+  sessionIds: string[];
+  /** "invitation": by invitation only. "site": visitors register on this site. */
+  access: "invitation" | "site";
+  /** Photo path in /public, rendered with the emerald duotone. */
+  photo: string;
+  /** CSS object-position of the photo in the card. */
+  photoPosition?: string;
 }
 
 export const artists: Artist[] = [
-  { id: "mehdi", name: "Mehdi", project: "Groupe Nessma", alias: "Nessma Flamenco", discipline: "flamenco", instrument: "acoustic", dayId: "d07", sessionId: "s07_2", group: "masterclass" },
-  { id: "nazim", name: "Nazim Mohammedi", project: "Babylone", discipline: "guitar", instrument: "acoustic", dayId: "d08", sessionId: "s08_2", group: "masterclass" },
-  { id: "yani", name: "Yani Ait Menguelat", project: "Freaklane", discipline: "guitar", instrument: "electric", dayId: "d08", sessionId: "s08_2", group: "masterclass" },
-  { id: "kamal", name: "Kamal Aziz", discipline: "mandole", instrument: "mandole", dayId: "d09", sessionId: "s09_2", group: "masterclass" },
-  { id: "lotfi", name: "Lotfi", project: "Raïna Raï", discipline: "guitar", instrument: "electric", dayId: "d09", sessionId: "s09_3", group: "masterclass" },
-  { id: "bbblues", name: "BB Blues & Guests", discipline: "blues", instrument: "electric", dayId: "d08", sessionId: "s08_3", group: "showcase" },
-  { id: "rainarai", name: "Raïna Raï", discipline: "rai", instrument: "mic", dayId: "d09", sessionId: "s09_4", group: "showcase", featured: true },
+  { id: "abidi", name: "Nacereddine Abidi", project: "NA Guitar Coach", discipline: "guitar", instrument: "electric", sessionIds: ["s08_1", "s09_1"], access: "invitation", photo: "/artists/nacereddine-abidi.webp" },
+  { id: "aziz", name: "Kamel Aziz", discipline: "mandole", instrument: "mandole", sessionIds: ["s09_2"], access: "invitation", photo: "/artists/kamel-aziz.webp", photoPosition: "50% 20%" },
+  { id: "toox", name: "Tarek Bradai", project: "Toox", discipline: "bass", instrument: "electric", sessionIds: [], access: "site", photo: "/artists/tarek-bradai-toox.webp", photoPosition: "50% 35%" },
 ];
 
 export const artistById = Object.fromEntries(artists.map((a) => [a.id, a])) as Record<ArtistId, Artist>;
 
-/** Full credit line, e.g. "Mehdi (Groupe Nessma) / Nessma Flamenco", "Nazim Mohammedi (Babylone)". */
+/** Full credit line, e.g. "Nacereddine Abidi (NA Guitar Coach)". */
 export function artistCredit(a: Artist): string {
-  const base = a.project ? `${a.name} (${a.project})` : a.name;
-  return a.alias ? `${base} / ${a.alias}` : base;
+  return a.project ? `${a.name} (${a.project})` : a.name;
 }
 
 // ---------------------------------------------------------------- exhibitors
-export type ExhibitorCategory = "lutherie" | "pedals" | "audio" | "instruments" | "events" | "wellbeing";
+export type ExhibitorCategory = "lutherie" | "pedals" | "audio" | "instruments" | "coaching" | "events" | "wellbeing";
 /** Surface behind the logo inside the white sticker: matches the logo file's own background. */
 export type LogoSurface = "black" | "white" | "cream" | "forest";
 
@@ -197,6 +193,7 @@ export interface Exhibitor {
   id: string;
   name: string;
   categories: ExhibitorCategory[];
+  /** Empty until the exhibitor sends a logo: the name is typeset instead. */
   logo: string;
   logoSurface: LogoSurface;
   /** Logo intrinsic size, for next/image. */
@@ -217,6 +214,12 @@ const logoBySourceFile: Record<string, Omit<Exhibitor, "name" | "categories" | "
   // The kit JSON points at the light-background file; on our dark sticker field we use the
   // official white version supplied in the same folder (no modification).
   "09_Larbaa_Music_Fond_Clair.png": { id: "larbaa-music", logo: "/exhibitors/larbaa-music.webp", logoSurface: "forest", w: 640, h: 344 },
+  "Logo_Exposant_NA_Guitar_Coach_Fond_Clair.png": { id: "na-guitar-coach", logo: "/exhibitors/na-guitar-coach.webp", logoSurface: "white", w: 506, h: 443 },
+};
+
+/** Confirmed exhibitors whose logo has not been supplied yet, by name. */
+const withoutLogo: Record<string, Omit<Exhibitor, "name" | "categories" | "url">> = {
+  "Sound Waves": { id: "sound-waves", logo: "", logoSurface: "white", w: 0, h: 0 },
 };
 
 const categoriesById: Record<string, ExhibitorCategory[]> = {
@@ -229,6 +232,8 @@ const categoriesById: Record<string, ExhibitorCategory[]> = {
   echoroots: ["wellbeing"],
   carafen: ["wellbeing"],
   "larbaa-music": ["instruments"],
+  "na-guitar-coach": ["coaching"],
+  "sound-waves": ["instruments"],
 };
 
 /** Display names: the presentation MD names the workshop "Taleb Lutherie" (Farid Taleb). */
@@ -239,8 +244,8 @@ export const exhibitors: Exhibitor[] = src.confirmed_exhibitors_and_partners
   .filter((e) => !e.logo.startsWith("01_Logos_Officiels"))
   .map((e) => {
     const file = e.logo.split("/").pop()!;
-    const base = logoBySourceFile[file];
-    if (!base) throw new Error(`Unknown exhibitor logo: ${file}`);
+    const base = logoBySourceFile[file] ?? withoutLogo[e.name];
+    if (!base) throw new Error(`Unknown exhibitor logo: ${e.name} ${file}`);
     return {
       ...base,
       name: displayName[base.id] ?? e.name,
@@ -249,7 +254,7 @@ export const exhibitors: Exhibitor[] = src.confirmed_exhibitors_and_partners
     };
   });
 
-export const exhibitorCategories: ExhibitorCategory[] = ["lutherie", "pedals", "audio", "instruments", "events", "wellbeing"];
+export const exhibitorCategories: ExhibitorCategory[] = ["lutherie", "pedals", "audio", "instruments", "coaching", "events", "wellbeing"];
 
 // ---------------------------------------------------------------- sponsoring (dossier)
 export type PackId = "premium" | "official" | "associate";

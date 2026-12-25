@@ -19,10 +19,6 @@ export default async function ArtistsPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
-  const masterclasses = artists.filter((a) => a.group === "masterclass");
-  const showcases = artists.filter((a) => a.group === "showcase" && !a.featured);
-  const featured = artists.find((a) => a.featured);
-
   return (
     <>
       <DuotoneDefs />
@@ -32,30 +28,11 @@ export default async function ArtistsPage({ params }: { params: Promise<{ locale
         <div className="container-x">
           <h2 id="mc-title" className="kicker mb-8 text-sm">{t("artistsPage.masterclasses")}</h2>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {masterclasses.map((a) => (
+            {artists.map((a) => (
               <li key={a.id}>
                 <ArtistCard artist={a} locale={locale} />
               </li>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="sc-title" className="on-paper grain relative py-16 md:py-24">
-        <div className="container-x">
-          <h2 id="sc-title" className="kicker mb-8 text-sm">{t("artistsPage.showcases")}</h2>
-          <ul className="grid gap-5 lg:grid-cols-3">
-            {showcases.map((a) => (
-              <li key={a.id}>
-                <ArtistCard artist={a} locale={locale} />
-              </li>
-            ))}
-            {featured ? (
-              <li className="lg:col-span-2">
-                <p className="kicker mb-3 !text-crimson-700">{t("artistsPage.featured")}</p>
-                <ArtistCard artist={featured} locale={locale} featured className="!border-emerald-500/50 shadow-[0_30px_70px_-34px_rgb(0_107_54/0.45)]" />
-              </li>
-            ) : null}
           </ul>
           <p className="mt-8 text-sm text-slate">{t("common.provisional")}</p>
         </div>
