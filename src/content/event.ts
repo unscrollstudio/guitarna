@@ -193,7 +193,7 @@ export interface Exhibitor {
   id: string;
   name: string;
   categories: ExhibitorCategory[];
-  /** Empty until the exhibitor sends a logo: the name is typeset instead. */
+  /** Empty when the exhibitor has no logo: the name is typeset instead. */
   logo: string;
   logoSurface: LogoSurface;
   /** Logo intrinsic size, for next/image. */
@@ -215,11 +215,18 @@ const logoBySourceFile: Record<string, Omit<Exhibitor, "name" | "categories" | "
   // official white version supplied in the same folder (no modification).
   "09_Larbaa_Music_Fond_Clair.png": { id: "larbaa-music", logo: "/exhibitors/larbaa-music.webp", logoSurface: "forest", w: 640, h: 344 },
   "Logo_Exposant_NA_Guitar_Coach_Fond_Clair.png": { id: "na-guitar-coach", logo: "/exhibitors/na-guitar-coach.webp", logoSurface: "white", w: 506, h: 443 },
+  "Logo_Sound_Waves.jpeg": { id: "sound-waves", logo: "/exhibitors/sound-waves.webp", logoSurface: "black", w: 630, h: 612 },
+  "Logo_Iham.jpeg": { id: "iham", logo: "/exhibitors/iham.webp", logoSurface: "black", w: 640, h: 309 },
 };
 
-/** Confirmed exhibitors whose logo has not been supplied yet, by name. */
+/** Confirmed exhibitors without a logo, by name. */
 const withoutLogo: Record<string, Omit<Exhibitor, "name" | "categories" | "url">> = {
-  "Sound Waves": { id: "sound-waves", logo: "", logoSurface: "white", w: 0, h: 0 },
+  "Abdelhakim's workshop": { id: "abdelhakim-workshop", logo: "", logoSurface: "white", w: 0, h: 0 },
+  "Chaffa Khaled": { id: "chaffa-khaled", logo: "", logoSurface: "white", w: 0, h: 0 },
+  "Karim Abbas Luthier": { id: "karim-abbas-luthier", logo: "", logoSurface: "white", w: 0, h: 0 },
+  "Mustapha Mouhoub": { id: "mustapha-mouhoub", logo: "", logoSurface: "white", w: 0, h: 0 },
+  "Karim Tebri": { id: "karim-tebri", logo: "", logoSurface: "white", w: 0, h: 0 },
+  "Taleb Broderie": { id: "taleb-broderie", logo: "", logoSurface: "white", w: 0, h: 0 },
 };
 
 const categoriesById: Record<string, ExhibitorCategory[]> = {
@@ -234,6 +241,7 @@ const categoriesById: Record<string, ExhibitorCategory[]> = {
   "larbaa-music": ["instruments"],
   "na-guitar-coach": ["coaching"],
   "sound-waves": ["instruments"],
+  "karim-abbas-luthier": ["lutherie"],
 };
 
 /** Display names: the presentation MD names the workshop "Taleb Lutherie" (Farid Taleb). */

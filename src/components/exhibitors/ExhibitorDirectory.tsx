@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { exhibitors, exhibitorCategories, type ExhibitorCategory, type LogoSurface } from "@/content/event";
 import { ExternalIcon } from "@/components/ui/icons";
+import { TypesetName } from "@/components/shared/TypesetName";
 import { cn } from "@/lib/cn";
 
 const surface: Record<LogoSurface, string> = { black: "bg-black", white: "bg-white", cream: "bg-[#f1e7d3]", forest: "bg-forest-900" };
@@ -42,7 +43,7 @@ export function ExhibitorDirectory() {
                   {ex.logo ? (
                       <Image src={ex.logo} alt={`${ex.name} logo`} fill sizes="80px" className="object-contain p-1.5" />
                     ) : (
-                      <span className="absolute inset-0 grid place-items-center p-1 text-center text-sm font-black uppercase leading-tight tracking-tight text-ink" dir="ltr">{ex.name}</span>
+                      <TypesetName name={ex.name} maxRem={0.875} />
                     )}
                 </div>
               </div>

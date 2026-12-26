@@ -195,6 +195,41 @@ export const eventSource = {
     {
       "name": "Sound Waves",
       "role": "Exposant – Magasin d'instruments (@soundwaves_store)",
+      "logo": "05_Mise_a_jour_2026-12-25/Logo_Sound_Waves.jpeg"
+    },
+    {
+      "name": "Iham",
+      "role": "Exposant",
+      "logo": "05_Mise_a_jour_2026-12-25/Logo_Iham.jpeg"
+    },
+    {
+      "name": "Abdelhakim's workshop",
+      "role": "Exposant",
+      "logo": ""
+    },
+    {
+      "name": "Chaffa Khaled",
+      "role": "Exposant",
+      "logo": ""
+    },
+    {
+      "name": "Karim Abbas Luthier",
+      "role": "Exposant – Lutherie",
+      "logo": ""
+    },
+    {
+      "name": "Mustapha Mouhoub",
+      "role": "Exposant",
+      "logo": ""
+    },
+    {
+      "name": "Karim Tebri",
+      "role": "Exposant",
+      "logo": ""
+    },
+    {
+      "name": "Taleb Broderie",
+      "role": "Exposant – Broderie",
       "logo": ""
     }
   ],

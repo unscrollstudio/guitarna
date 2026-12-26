@@ -115,10 +115,10 @@ for (const locale of LOCALES) {
       await expect(marquee.locator("li").first()).toHaveText(new RegExp(t.marquee[0]!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
 
       const stats = page.locator('section[aria-labelledby="stats-title"]');
-      // Three ECSEL-style cards: expected visitors (1 000+), exhibitors (11), edition (2nd / 2ᵉ / 2).
+      // Three ECSEL-style cards: expected visitors (1 000+), exhibitors (18), edition (2nd / 2ᵉ / 2).
       // On phones the cards stack, so each number is scrolled into view (as a visitor would) to start its count-up.
       const numbers = stats.locator("span.tabular");
-      const expected = ["1000", "11", "2"];
+      const expected = ["1000", "18", "2"];
       await expect(numbers).toHaveCount(expected.length);
       for (let i = 0; i < expected.length; i++) {
         await numbers.nth(i).scrollIntoViewIfNeeded();

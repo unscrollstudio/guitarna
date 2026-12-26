@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { exhibitors, type LogoSurface } from "@/content/event";
+import { TypesetName } from "@/components/shared/TypesetName";
 import { cn } from "@/lib/cn";
 
 const surface: Record<LogoSurface, string> = {
@@ -54,7 +55,7 @@ export async function StickerWall({ locale, className }: { locale: string; class
                     {ex.logo ? (
                       <Image src={ex.logo} alt="" fill loading="lazy" sizes="(min-width: 1024px) 200px, 45vw" className="object-contain p-2" />
                     ) : (
-                      <span className="absolute inset-0 grid place-items-center p-1 text-center text-2xl font-black uppercase leading-tight tracking-tight text-ink" dir="ltr">{ex.name}</span>
+                      <TypesetName name={ex.name} maxRem={1.5} />
                     )}
                   </div>
                 </div>
