@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import { getTranslations } from "next-intl/server";
-import { event, exhibitors } from "@/content/event";
+import { event } from "@/content/event";
+import { getExhibitors } from "@/lib/scanevent-companies";
 import { CountUp } from "@/components/ui/CountUp";
 import { CrowdIcon, EditionIcon, GuitarStandIcon } from "@/components/ui/icons";
 
@@ -16,6 +17,7 @@ type Icon = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
  */
 export async function KeyNumbers({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "stats" });
+  const exhibitors = await getExhibitors(locale);
   const ordinal = t("editionSuffix"); // "nd" (en), "e" (fr), "" (ar: plain "2")
   const items: { v: number; label: string; Icon: Icon; plus?: boolean; ordinal?: string }[] = [
     { v: event.expectedVisitors, label: t("visitors"), Icon: CrowdIcon, plus: true },

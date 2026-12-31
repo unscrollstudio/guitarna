@@ -19,6 +19,10 @@ export const scanevent = {
   },
   /** Photos and YouTube videos added in the Manager (Site web → Ajouter des photos / des vidéos). */
   galleryUrl: process.env.SCANEVENT_GALLERY_URL || "https://atechqrcode.com/fr/mobile/api/v1/events/gallery-public?event=137",
+  /** Partners, sponsors and exhibitors validated in the Manager (Partenaires, Sponsors, Stands). */
+  companiesUrl: process.env.SCANEVENT_COMPANIES_URL || "https://atechqrcode.com/fr/mobile/api/v1/events/exposants-public?event=137",
+  /** Seconds between two reads of the companies. */
+  companiesRevalidate: 300,
   /** Visit counter shown in the Manager (Site web → visits). Sent from the browser, production only. */
   pixelUrl: "https://scanevent.net/manager/tracking-pixel?event_id=137",
   /** Seconds between two reads of the gallery. */

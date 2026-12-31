@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+    // Logos uploaded in the ScanEvent Manager.
+    remotePatterns: [{ protocol: "https", hostname: "scanevent.net", pathname: "/manager/uploads/**" }],
   },
 };
 

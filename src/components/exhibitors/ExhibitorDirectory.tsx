@@ -2,14 +2,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { exhibitors, exhibitorCategories, type ExhibitorCategory, type LogoSurface } from "@/content/event";
+import { exhibitorCategories, type ExhibitorCategory, type LogoSurface } from "@/content/event";
 import { ExternalIcon } from "@/components/ui/icons";
 import { TypesetName } from "@/components/shared/TypesetName";
+import type { ExhibitorView } from "@/lib/scanevent-companies";
 import { cn } from "@/lib/cn";
 
 const surface: Record<LogoSurface, string> = { black: "bg-black", white: "bg-white", cream: "bg-[#f1e7d3]", forest: "bg-forest-900" };
 
-export function ExhibitorDirectory() {
+export function ExhibitorDirectory({ exhibitors }: { exhibitors: ExhibitorView[] }) {
   const t = useTranslations();
   const [filter, setFilter] = useState<ExhibitorCategory | "all">("all");
   const list = filter === "all" ? exhibitors : exhibitors.filter((e) => e.categories.includes(filter));
@@ -49,7 +50,7 @@ export function ExhibitorDirectory() {
               </div>
               <div className="min-w-0">
                 <h3 className="text-lg font-bold">{ex.name}</h3>
-                <p className="mt-1 text-sm text-slate">{t(`roles.${ex.id}`)}</p>
+                <p className="mt-1 text-sm text-slate">{ex.role}</p>
                 <p className="mt-2 flex flex-wrap gap-1.5">
                   {ex.categories.map((c) => (
                     <span key={c} className="rounded-full bg-mint-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
@@ -59,7 +60,7 @@ export function ExhibitorDirectory() {
                 </p>
                 {ex.url ? (
                   <a href={ex.url} target="_blank" rel="noopener noreferrer" className="link-arrow mt-3 text-sm">
-                    {ex.url.replace(/^https?:\/\//, "")} <ExternalIcon size={14} />
+                    {ex.url.replace(/^https?:\/\/(www\.)?|\/$/g, "")} <ExternalIcon size={14} />
                     <span className="sr-only">{t("common.opensNewTab")}</span>
                   </a>
                 ) : null}

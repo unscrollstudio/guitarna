@@ -229,7 +229,8 @@ const withoutLogo: Record<string, Omit<Exhibitor, "name" | "categories" | "url">
   "Taleb Broderie": { id: "taleb-broderie", logo: "", logoSurface: "white", w: 0, h: 0 },
 };
 
-const categoriesById: Record<string, ExhibitorCategory[]> = {
+/** Companies are listed in the ScanEvent Manager (src/lib/scanevent-companies.ts); the list below is the offline copy. */
+export const companyCategories: Record<string, ExhibitorCategory[]> = {
   "taleb-lutherie": ["lutherie"],
   plug: ["audio"],
   "local-studio": ["audio"],
@@ -242,6 +243,36 @@ const categoriesById: Record<string, ExhibitorCategory[]> = {
   "na-guitar-coach": ["coaching"],
   "sound-waves": ["instruments"],
   "karim-abbas-luthier": ["lutherie"],
+  mixili: ["audio"],
+  "broadcast-chambers": ["audio"],
+};
+
+/** Manager name (lower case, without legal form or brackets) → id of the translated role in messages/*.json → roles. */
+export const companyIdByName: Record<string, string> = {
+  "taleb lutherie": "taleb-lutherie",
+  plug: "plug",
+  "local studio sound production": "local-studio",
+  "yac events": "yac-events",
+  "sidman effects": "sidman-effects",
+  "rg electronics": "rg-electronics",
+  echoroots: "echoroots",
+  carafen: "carafen",
+  "larbaa music": "larbaa-music",
+  "na guitar coach": "na-guitar-coach",
+  "sound waves": "sound-waves",
+  iham: "iham",
+  "abdelhakim s workshop": "abdelhakim-workshop",
+  "chaffa khaled": "chaffa-khaled",
+  "karim abbas luthier": "karim-abbas-luthier",
+  "mustapha mouhoub": "mustapha-mouhoub",
+  "karim tebri": "karim-tebri",
+  "taleb broderie": "taleb-broderie",
+  mixili: "mixili",
+  "broadcast chambers algerie": "broadcast-chambers",
+  "television algerienne": "entv",
+  scanevent: "scanevent",
+  "unscroll studio": "unscroll-studio",
+  "zidny agency": "zidny",
 };
 
 /** Display names: the presentation MD names the workshop "Taleb Lutherie" (Farid Taleb). */
@@ -257,7 +288,7 @@ export const exhibitors: Exhibitor[] = src.confirmed_exhibitors_and_partners
     return {
       ...base,
       name: displayName[base.id] ?? e.name,
-      categories: categoriesById[base.id] ?? [],
+      categories: companyCategories[base.id] ?? [],
       url: urls[base.id],
     };
   });

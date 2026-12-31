@@ -1,5 +1,5 @@
 import { test, expect, LOCALES, messages, isBarProject, settled, FLAG_OFF_URL, openMenu } from "./helpers";
-import { exhibitors, exhibitorCategories } from "../../src/content/event";
+import { exhibitorCategories } from "../../src/content/event";
 
 for (const locale of LOCALES) {
   const t = messages[locale];
@@ -86,26 +86,28 @@ for (const locale of LOCALES) {
       await settled(page);
       const group = page.getByRole("group", { name: t.exhibitorsPage.filterLabel });
       const cards = page.locator('[role="group"] ~ ul > li');
-      await expect(cards).toHaveCount(exhibitors.length);
+      // The list comes from the ScanEvent Manager: the page itself gives the expected companies.
+      await expect(cards.first()).toBeVisible();
+      const total = await cards.count();
 
       for (const c of exhibitorCategories) {
         const chip = group.getByRole("button", { name: t.exhibitorsPage.filters[c], exact: true });
         await chip.click();
         await expect(chip).toHaveAttribute("aria-pressed", "true");
-        const expected = exhibitors.filter((e) => e.categories.includes(c));
-        await expect(cards, `filter ${c}`).toHaveCount(expected.length);
-        for (const e of expected) await expect(cards.getByRole("heading", { name: e.name, exact: true })).toHaveCount(1);
+        const shown = await cards.count();
+        expect(shown, `filter ${c}`).toBeLessThan(total);
+        await expect(cards.getByText(t.exhibitorsPage.filters[c], { exact: true })).toHaveCount(shown);
         await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
       }
       const all = group.getByRole("button", { name: t.exhibitorsPage.filters.all, exact: true });
       await all.click();
       await expect(all).toHaveAttribute("aria-pressed", "true");
-      await expect(cards).toHaveCount(exhibitors.length);
+      await expect(cards).toHaveCount(total);
 
       // Sticker wall: visual logos + screen-reader list, all exhibitors in both.
       const srList = page.getByRole("list", { name: t.exhibitorsBlock.listLabel });
-      await expect(srList.locator("li")).toHaveCount(exhibitors.length);
-      for (const e of exhibitors) await expect(page.locator(`img[alt*="${e.name}"]`).first()).toBeAttached();
+      await expect(srList.locator("li")).toHaveCount(total);
+      await expect(page.locator("main .on-dark ul > li")).toHaveCount(total);
     });
   });
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { exhibitors, type LogoSurface } from "@/content/event";
+import type { LogoSurface } from "@/content/event";
+import { getExhibitors } from "@/lib/scanevent-companies";
 import { TypesetName } from "@/components/shared/TypesetName";
 import { cn } from "@/lib/cn";
 
@@ -26,6 +27,7 @@ function rotationFor(id: string) {
  */
 export async function StickerWall({ locale, className }: { locale: string; className?: string }) {
   const t = await getTranslations({ locale });
+  const exhibitors = await getExhibitors(locale);
   return (
     <div className={className}>
       <div
@@ -62,7 +64,7 @@ export async function StickerWall({ locale, className }: { locale: string; class
               </div>
               <p className="mt-4 max-w-[13rem] text-center text-xs leading-snug text-mist transition-all duration-300 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
                 <span className="block font-bold text-white">{ex.name}</span>
-                {t(`roles.${ex.id}`)}
+                {ex.role}
               </p>
             </li>
           ))}
@@ -73,7 +75,7 @@ export async function StickerWall({ locale, className }: { locale: string; class
       <ul className="sr-only" aria-label={t("exhibitorsBlock.listLabel")}>
         {exhibitors.map((ex) => (
           <li key={ex.id}>
-            {ex.name}: {t(`roles.${ex.id}`)}
+            {ex.name}: {ex.role}
           </li>
         ))}
       </ul>

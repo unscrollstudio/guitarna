@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { venue } from "@/content/event";
+import { getExhibitors } from "@/lib/scanevent-companies";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { StickerWall } from "@/components/shared/StickerWall";
@@ -38,7 +39,7 @@ export default async function ExhibitorsPage({ params }: { params: Promise<{ loc
       <section aria-labelledby="dir-title" className="on-paper grain relative section-y">
         <div className="container-x">
           <h2 id="dir-title" className="display display-m mb-10"><b>{t("exhibitorsPage.directory")}</b></h2>
-          <ExhibitorDirectory />
+          <ExhibitorDirectory exhibitors={await getExhibitors(locale)} />
         </div>
       </section>
       <CtaBand title={t("exhibitorsPage.ctaTitle")} text={t("exhibitorsPage.ctaText")} href="/exhibit" cta={t("common.becomeExhibitor")} />
